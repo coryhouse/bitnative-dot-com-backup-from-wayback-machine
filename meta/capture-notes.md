@@ -76,7 +76,26 @@ find site -name "*.html" -print0 | xargs -0 sed -i '' \
   -e "s|='\./|='/|g"
 ```
 
-Affected 879 HTML files. Image-reference audit after the fix: 91 of 121 unique `/wp-content/uploads/` references resolve to files on disk; the remaining 30 are genuine Wayback coverage gaps (mostly WordPress auto-generated thumbnail variants — `cropped-*`, `*-150x150.png`, `*-1024x154.png`).
+Affected 879 HTML files.
+
+A second pass also fixed `srcset=` attributes (only `src=`/`href=` were handled in the first pass; `srcset` was rewritten by `--local` into `/www.bitnative.com/...`, with the hostname-as-directory leading slash already present). Sed pattern: `s|/www\.bitnative\.com/|/|g`.
+
+## Recovery of Jetpack Photon CDN images
+
+The WordPress site routed images through Jetpack's Photon CDN (`i0.wp.com` / `i1.wp.com` / `i2.wp.com`), which serves resized variants of bitnative.com images. The initial capture scoped CDX to `bitnative.com/*` and so missed the Photon-cached images entirely.
+
+Wayback has these images cached separately under the Photon hosts:
+- `i0.wp.com/www.bitnative.com/...`: 442 snapshots
+- `i1.wp.com/www.bitnative.com/...`: 24 snapshots
+- `i2.wp.com/www.bitnative.com/...`: 21 snapshots
+- ⇒ **62 unique bare image URLs** (excluding `?resize=...` variants).
+
+CDX manifests for these are saved to `meta/cdx-i{0,1,2}-wp-com.json`. A second-pass script identified 21 of the 62 as missing from disk and downloaded them via Wayback's `id_` raw-replay endpoint, saving each to its corresponding `wp-content/uploads/<path>`.
+
+**Image-reference audit (post-recovery):**
+- 137 unique `/wp-content/uploads/` image references in HTML (up from 121 — srcset fix exposed more).
+- 111 exist on disk (81%, up from 75%).
+- 26 still missing — almost all WordPress auto-generated thumbnail size variants (e.g., `-300x199.jpg`, `-150x150.png`, `-1024x154.png`) whose originals are also absent from Wayback. These could be re-generated locally via ImageMagick from originals where available; not done in this capture.
 
 ## Known limitations
 
