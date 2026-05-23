@@ -11,7 +11,7 @@
 <channel>
 	<title>
 	Comments on: How RESTful is Your API?	</title>
-	<atom:link href="./2012/08/26/how-restful-is-your-api/feed/index.html" rel="self" type="application/rss+xml" />
+	<atom:link href="/2012/08/26/how-restful-is-your-api/feed/index.html" rel="self" type="application/rss+xml" />
 	<link>https://www.bitnative.com/2012/08/26/how-restful-is-your-api/</link>
 	<description></description>
 	<lastBuildDate>Fri, 01 Apr 2016 23:29:17 +0000</lastBuildDate>
@@ -30,7 +30,7 @@
 		<guid isPermaLink="false">https://www.bitnative.com/?p=290#comment-492452</guid>
 
 					<description><![CDATA[Fantastic post. Another term for this &quot;pragmatic REST&quot; concept is RESOURCEful APIs. You can read about it here: https://medium.com/@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e]]></description>
-			<content:encoded><![CDATA[<p>Fantastic post. Another term for this &#8220;pragmatic REST&#8221; concept is RESOURCEful APIs. You can read about it here: <a href="./@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e/index.html" rel="nofollow ugc">https://medium.com/@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e</a></p>
+			<content:encoded><![CDATA[<p>Fantastic post. Another term for this &#8220;pragmatic REST&#8221; concept is RESOURCEful APIs. You can read about it here: <a href="/@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e/index.html" rel="nofollow ugc">https://medium.com/@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e</a></p>
 ]]></content:encoded>
 		
 			</item>
@@ -103,7 +103,7 @@
 
 Agree fully with your low opinion of an API Browser. But there&#039;s another user story where discovery is more meaningful: at the point of development. If a developer, creating his app, hits an error, or gets unexpected returns, or just loses track of &quot;what comes next,&quot; then some well-identified URLs in the response can be enough to get them back on track. At the very least, I like to return a help-docs link with any error; returning &quot;likely next steps&quot; with any success is also helpful, though a bit more speculative (you don&#039;t know what the developer is trying to do).
 This story doesn&#039;t require a custom browser/client.  In fact, this story works just fine with something as primitive as a log file!]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2012/08/26/how-restful-is-your-api/#comment-54/index.html">Chad McCallum</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2012/08/26/how-restful-is-your-api/#comment-54/index.html">Chad McCallum</a>.</p>
 <p>Agree fully with your low opinion of an API Browser. But there&#8217;s another user story where discovery is more meaningful: at the point of development. If a developer, creating his app, hits an error, or gets unexpected returns, or just loses track of &#8220;what comes next,&#8221; then some well-identified URLs in the response can be enough to get them back on track. At the very least, I like to return a help-docs link with any error; returning &#8220;likely next steps&#8221; with any success is also helpful, though a bit more speculative (you don&#8217;t know what the developer is trying to do).<br />
 This story doesn&#8217;t require a custom browser/client.  In fact, this story works just fine with something as primitive as a log file!</p>
 ]]></content:encoded>
@@ -136,7 +136,7 @@ Xlink helps reduce this ambiguity.
 But another part of the problem is, &quot;which links shall I actually represent?&quot; There are some obvious candidates … when showing a resource, include the DELETE and UPDATE links, for example. But what about relationships? What about search terms? What about properties not visible in the resource paths or descriptors (for example, in our API we allow the caller to create resources, but these must have unique names; as a helper, we provide an &quot;isNameUnique?&quot; URL -- but how is that represented, and where?)
 
 Finallly, there&#039;s the problem of &quot;what links do I want?&quot; The whole HATEOAS notion seems to be &quot;what works for web pages will work for APIs.&quot; But this is not necessarily so. Web pages have a human in the loop of every transaction. If a web page suddenly sprouts a &quot;Delete&quot; button, this human can be trusted to understand what it means, and to use it or not, as desired. But if an API originally lacks a DELETE function, and then at some point sprouts one, how does the pre-programmed client application even know to go looking for it? And DELETE is easy, a standard function; what about &quot;isNameUnique?&quot; What about &quot;search for a resource containing the string &#039;bazooka&#039;&quot;?]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2012/08/26/how-restful-is-your-api/#comment-66/index.html">Mark Baker</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2012/08/26/how-restful-is-your-api/#comment-66/index.html">Mark Baker</a>.</p>
 <p>XLink solves about half of the problem, or maybe only about one third.</p>
 <p>One third of the problem is &#8220;how are links represented.&#8221; Xlink addresses this directly. Without Xlink (and speaking my native language JSON), I might represent links as<br />
   { &#8220;rel&#8221;: &#8220;self&#8221;, &#8220;url&#8221;: &#8220;http://blah/blah&#8221;}<br />
@@ -165,7 +165,7 @@ Xlink helps reduce this ambiguity.</p>
 					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/08/26/how-restful-is-your-api/#comment-121&quot;&gt;Cory House&lt;/a&gt;.
 
 Did you profile on the RTM bits, they have been heavily optimized. I believe self-host gives you the best performance if that is what you are looking for as it&#039;s pretty raw over HTTP listener. Also you can use the OWIN support to use other OSS servers like Kayak.]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2012/08/26/how-restful-is-your-api/#comment-121/index.html">Cory House</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2012/08/26/how-restful-is-your-api/#comment-121/index.html">Cory House</a>.</p>
 <p>Did you profile on the RTM bits, they have been heavily optimized. I believe self-host gives you the best performance if that is what you are looking for as it&#8217;s pretty raw over HTTP listener. Also you can use the OWIN support to use other OSS servers like Kayak.</p>
 ]]></content:encoded>
 		
@@ -199,7 +199,7 @@ BTW, I also observed this in big shops (MS, Amazon, etc.) If you think people th
 		<guid isPermaLink="false">https://www.bitnative.com/?p=290#comment-125</guid>
 
 					<description><![CDATA[[...] at REST and why most API&#039;s deviate from the original coinage of the acronym by Roy Fielding.See on www.bitnative.com Be Sociable, Share!           [...]]]></description>
-			<content:encoded><![CDATA[<p>[&#8230;] at REST and why most API&#039;s deviate from the original coinage of the acronym by Roy Fielding.See on <a href="./index.html">http://www.bitnative.com</a> Be Sociable, Share!           [&#8230;]</p>
+			<content:encoded><![CDATA[<p>[&#8230;] at REST and why most API&#039;s deviate from the original coinage of the acronym by Roy Fielding.See on <a href="/index.html">http://www.bitnative.com</a> Be Sociable, Share!           [&#8230;]</p>
 ]]></content:encoded>
 		
 			</item>

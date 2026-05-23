@@ -11,7 +11,7 @@
 <channel>
 	<title>
 	Comments on: Writing in a Dynamic Language? Naming Matters More.	</title>
-	<atom:link href="./2013/10/18/dynamic-language-naming-matters-more/feed/index.html" rel="self" type="application/rss+xml" />
+	<atom:link href="/2013/10/18/dynamic-language-naming-matters-more/feed/index.html" rel="self" type="application/rss+xml" />
 	<link>https://www.bitnative.com/2013/10/18/dynamic-language-naming-matters-more/</link>
 	<description></description>
 	<lastBuildDate>Sat, 26 Mar 2016 22:08:47 +0000</lastBuildDate>
@@ -46,7 +46,7 @@
 					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2013/10/18/dynamic-language-naming-matters-more/#comment-6198&quot;&gt;William Bowers&lt;/a&gt;.
 
 My example was intended to be interpreted as JavaScript. I agree if in C# declaring a constant would be preferable.]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-6198/index.html">William Bowers</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-6198/index.html">William Bowers</a>.</p>
 <p>My example was intended to be interpreted as JavaScript. I agree if in C# declaring a constant would be preferable.</p>
 ]]></content:encoded>
 		
@@ -67,7 +67,7 @@ My example was intended to be interpreted as JavaScript. I agree if in C# declar
 Note that `ONE_DOZEN` wouldn&#039;t necessarily be a bad constant name (because it never changes), but it&#039;s not a good variable name because the nature of variables are that they can and will change. My rule is, if changing the value means you have to change the name for it to make sense, it&#039;s a bad name.
 
 A much better name, without knowing what those variables represent, would be something like `personCount` (using the content of the post).]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3458/index.html">Cory House</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-3458/index.html">Cory House</a>.</p>
 <p>`var oneDozen = 12;` is not preferable to `var x = 12;`. In fact, they are both bad. `x` is bad because it says nothing about the kind of data it contains (unless it&#8217;s the x point value, x axis, etc), and `oneDozen` is bad because it&#8217;s simply restating the exact data it contains.</p>
 <p>Note that `ONE_DOZEN` wouldn&#8217;t necessarily be a bad constant name (because it never changes), but it&#8217;s not a good variable name because the nature of variables are that they can and will change. My rule is, if changing the value means you have to change the name for it to make sense, it&#8217;s a bad name.</p>
 <p>A much better name, without knowing what those variables represent, would be something like `personCount` (using the content of the post).</p>
@@ -86,7 +86,7 @@ A much better name, without knowing what those variables represent, would be som
 					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2013/10/18/dynamic-language-naming-matters-more/#comment-5952&quot;&gt;Ahmed Kachkach&lt;/a&gt;.
 
 Great point Ahmed. I&#039;ve updated the post accordingly. Thanks!]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-5952/index.html">Ahmed Kachkach</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-5952/index.html">Ahmed Kachkach</a>.</p>
 <p>Great point Ahmed. I&#8217;ve updated the post accordingly. Thanks!</p>
 ]]></content:encoded>
 		
@@ -122,9 +122,9 @@ The opposite of &quot;dynamically typed&quot; is &quot;statically typed&quot;.]]
 
 					<description><![CDATA[I agree that strongly typed languages help communicate intent to the programmer by including the return type in the method definition, but I would argue that this is merely a byproduct of satisfying the compiler and should be completely unnecessary where the programmer is concerned.
 
-As a Rubyist, I would have not give the method Person.get() (or find()) another thought. I&#039;d assume it takes an integer ID as the argument and returns a person instance per the language&#039;s conventions. If not, you&#039;re doing it wrong<img src="./images/core/emoji/13.1.0/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" />. This is one of the reasons I like Ruby. Expecting Person.get() to take a phone number or ss#, per your example, would be generally be a bad assumption.
+As a Rubyist, I would have not give the method Person.get() (or find()) another thought. I&#039;d assume it takes an integer ID as the argument and returns a person instance per the language&#039;s conventions. If not, you&#039;re doing it wrong<img src="/images/core/emoji/13.1.0/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" />. This is one of the reasons I like Ruby. Expecting Person.get() to take a phone number or ss#, per your example, would be generally be a bad assumption.
 
-It would be nice to have a compiler to catch gaps in my testing suite, but why are there gaps in the first place? Renaming a method and finding an all-green test suite would probably be another you&#039;re doing it wrong<img src="./images/core/emoji/13.1.0/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> situation with a dynamic language.
+It would be nice to have a compiler to catch gaps in my testing suite, but why are there gaps in the first place? Renaming a method and finding an all-green test suite would probably be another you&#039;re doing it wrong<img src="/images/core/emoji/13.1.0/72x72/2122.png" alt="™" class="wp-smiley" style="height: 1em; max-height: 1em;" /> situation with a dynamic language.
 
 I also agree that programmers should aim for clarity over brevity. However, one of the nice things about using an opinionated language (or at least a language with a dominating opinionated framework) is that you can achieve clarity without sacrificing brevity.]]></description>
 			<content:encoded><![CDATA[<p>I agree that strongly typed languages help communicate intent to the programmer by including the return type in the method definition, but I would argue that this is merely a byproduct of satisfying the compiler and should be completely unnecessary where the programmer is concerned.</p>
@@ -148,7 +148,7 @@ I also agree that programmers should aim for clarity over brevity. However, one 
 Method overloading in dynamic languages is troublesome because one must write ad-hoc logic to sniff the parameter datatype. This gets particularly tricky when the same datatype is being passed, as in the example of passing either a phone number or a personId to a function simply called &quot;Get&quot;. Since they&#039;re both ints, how would one determine the intent? And even if one were a string and the other an int, it would require code within the function body to sniff the parameter. I consider this a strong smell. I&#039;d much prefer two separate well-named functions that handle a specific input. To avoid repeating yourself you could always have these two separate delegate to another function.
 
 Overloaded methods are less an issue in strongly typed languages since the intent is clearer with explicit parameter types and completely separate function bodies can be defined to handle each type.]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3466/index.html">arame3333</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-3466/index.html">arame3333</a>.</p>
 <p>Method overloading in dynamic languages is troublesome because one must write ad-hoc logic to sniff the parameter datatype. This gets particularly tricky when the same datatype is being passed, as in the example of passing either a phone number or a personId to a function simply called &#8220;Get&#8221;. Since they&#8217;re both ints, how would one determine the intent? And even if one were a string and the other an int, it would require code within the function body to sniff the parameter. I consider this a strong smell. I&#8217;d much prefer two separate well-named functions that handle a specific input. To avoid repeating yourself you could always have these two separate delegate to another function.</p>
 <p>Overloaded methods are less an issue in strongly typed languages since the intent is clearer with explicit parameter types and completely separate function bodies can be defined to handle each type.</p>
 ]]></content:encoded>
@@ -166,7 +166,7 @@ Overloaded methods are less an issue in strongly typed languages since the inten
 					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2013/10/18/dynamic-language-naming-matters-more/#comment-3466&quot;&gt;arame3333&lt;/a&gt;.
 
 Oh and a second point I get from your answers; it is good to have the same standards for dynamic and strongly typed languages. Seems like a good idea, but important to bear in mind in this example that what looks good in one may not look good in the other.]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3466/index.html">arame3333</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-3466/index.html">arame3333</a>.</p>
 <p>Oh and a second point I get from your answers; it is good to have the same standards for dynamic and strongly typed languages. Seems like a good idea, but important to bear in mind in this example that what looks good in one may not look good in the other.</p>
 ]]></content:encoded>
 		
@@ -207,7 +207,7 @@ is preferable to:
 &lt;code&gt;var x = 12; //one dozen &lt;/code&gt;
 
 While your solution would certainly clearly document the API, I feel comments should only be added when the code can&#039;t be sufficiently expressive on its own. I prefer James suggested approach for this reason.  Code is much more likely to be kept updated than comments and it doesn&#039;t burn another 6 lines on the screen for every function. That said, I agree your approach can be useful as long as the author doesn&#039;t stop worrying about naming things well due to over-reliance on comments.]]></description>
-			<content:encoded><![CDATA[<p>In reply to <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3435/index.html">Adam Bedell</a>.</p>
+			<content:encoded><![CDATA[<p>In reply to <a href="/2013/10/18/dynamic-language-naming-matters-more/#comment-3435/index.html">Adam Bedell</a>.</p>
 <p>Sure Adam, this would certainly help. But I&#8217;d still argue a well named function is critical. Agreed? The risk here is this comment style becoming a crutch for poor naming</p>
 <p>For example, this:</p>
 <p><code>var oneDozen = 12;</code></p>

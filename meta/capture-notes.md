@@ -59,6 +59,25 @@ Manifests:
 - **Failures (66 files):** all `xmlrpc.php` variants. WordPress's XML-RPC endpoint only accepts POST requests; the Wayback fetcher GETs them, producing a permanent 405. These are not content and not recoverable from any source.
 - **Link integrity:** `grep -r web.archive.org site/` returns zero matches — `--local` rewrote every internal reference to a relative path.
 
+## Post-capture HTML fix-up
+
+The downloader's `--local` flag produced two classes of broken references that prevented images from displaying:
+
+1. **Hostname kept as a path segment.** Absolute URLs (`https://www.bitnative.com/wp-content/uploads/...`) were rewritten to `./www.bitnative.com/wp-content/uploads/...` instead of stripping the host.
+2. **Depth-unaware relative paths.** Every reference used `./foo` regardless of the page's directory depth, so `./images/mvp.jpg` from a nested post like `/2015/08/13/post/` resolved to a path that doesn't exist.
+
+Both were fixed in a single sed pass converting all `./...` and `./www.bitnative.com/...` patterns in HTML `src=`/`href=` attributes to root-absolute (`/...`) paths. Root-absolute paths work at any depth when served via a local HTTP server.
+
+```bash
+find site -name "*.html" -print0 | xargs -0 sed -i '' \
+  -e 's|="\./www\.bitnative\.com/|="/|g' \
+  -e "s|='\./www\.bitnative\.com/|='/|g" \
+  -e 's|="\./|="/|g' \
+  -e "s|='\./|='/|g"
+```
+
+Affected 879 HTML files. Image-reference audit after the fix: 91 of 121 unique `/wp-content/uploads/` references resolve to files on disk; the remaining 30 are genuine Wayback coverage gaps (mostly WordPress auto-generated thumbnail variants — `cropped-*`, `*-150x150.png`, `*-1024x154.png`).
+
 ## Known limitations
 
 - Pages with very few captures may show their oldest available version, not the final published state.

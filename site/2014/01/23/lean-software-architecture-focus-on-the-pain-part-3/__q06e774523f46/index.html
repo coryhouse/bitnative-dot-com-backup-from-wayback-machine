@@ -26,20 +26,20 @@
 
 </script>
 <head>
-<link href='./css/index.html' rel='stylesheet' type='text/css'>
+<link href='/css/index.html' rel='stylesheet' type='text/css'>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width" />
 <title>Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3 | Bitnative by Cory House</title>
-<link rel="profile" href="./xfn/11/index.html" />
-<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
-<link rel="pingback" href="./xmlrpc.php" />
+<link rel="profile" href="/xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="/wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="/xmlrpc.php" />
 <!--[if lt IE 9]>
-<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<script src="/wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
 <![endif]-->
-<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
-<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
-<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3 Comments Feed" href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="/BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="/BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3 Comments Feed" href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/feed/index.html" />
 		<script type="text/javascript">
 			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
 			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
@@ -58,30 +58,30 @@ img.emoji {
 	padding: 0 !important;
 }
 </style>
-<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
-<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
-<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
-<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
-<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
-<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<link rel='stylesheet' id='crayon-css'  href='/wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='/wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='/wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='/wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery-migrate.min.js'></script>
 <script type='text/javascript'>
 /* <![CDATA[ */
 var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
 var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
 /* ]]> */
 </script>
-<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
-<link rel='./index.html' href='./wp-json/index.html' />
-<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
-<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
-<link rel='prev' title='Lean Software Architecture: Build The Simplest Thing &#8211; Part 2 of 3' href='./2014/01/20/lean-software-architecture-build-the-simplest-thing-part-2/index.html' />
-<link rel='next' title='Where Should an Architect Begin?' href='./2014/01/24/where-should-a-software-architect-begin/index.html' />
+<script type='text/javascript' src='/wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='/index.html' href='/wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="/wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='Lean Software Architecture: Build The Simplest Thing &#8211; Part 2 of 3' href='/2014/01/20/lean-software-architecture-build-the-simplest-thing-part-2/index.html' />
+<link rel='next' title='Where Should an Architect Begin?' href='/2014/01/24/where-should-a-software-architect-begin/index.html' />
 <meta name="generator" content="WordPress 4.4.2" />
-<link rel="canonical" href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" />
-<link rel='shortlink' href='./p2Pzx2-o4/index.html' />
+<link rel="canonical" href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" />
+<link rel='shortlink' href='/p2Pzx2-o4/index.html' />
 <meta name='robots' content='noindex,follow' />
-<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
-<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="application/json+oembed" href="/wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="/wp-json/oembed/1.0/embed" />
 <style type='text/css'>img#wpstats{display:none}</style>	<style>
 		/* Link color */
 		a,
@@ -133,12 +133,12 @@ body.custom-background { background-color: #ffffff; }
 <div id="page" class="hfeed">
 	<header id="branding" role="banner">
 			<hgroup>
-				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="/index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
 				<h2 id="site-description">Rethinking Software</h2>
 			</hgroup>
 
 			
-								<form method="get" id="searchform" action="./index.html">
+								<form method="get" id="searchform" action="/index.html">
 		<label for="s" class="assistive-text">Search</label>
 		<input type="text" class="field" name="s" id="s" placeholder="Search" />
 		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
@@ -148,7 +148,7 @@ body.custom-background { background-color: #ffffff; }
 				<h3 class="assistive-text">Main menu</h3>
 								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
 				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
-								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+								<div class="menu"><ul><li ><a href="/index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="/courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="/courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="/courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="/courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="/courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="/courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="/presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="/presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="/presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="/presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="/presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="/presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="/presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="/presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="/presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="/presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="/presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="/presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="/presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="/presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="/appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="/training/index.html">Training</a></li><li class="page_item page-item-4"><a href="/about/index.html">About</a></li><li class="page_item page-item-68"><a href="/contact/index.html">Contact</a></li></ul></div>
 			</nav><!-- #access -->
 	</header><!-- #branding -->
 
@@ -164,7 +164,7 @@ body.custom-background { background-color: #ffffff; }
 		<h1 class="entry-title">Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3</h1>
 
 				<div class="entry-meta">
-			<span class="sep">Posted on </span><a href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" title="7:01 am" rel="bookmark"><time class="entry-date" datetime="2014-01-23T07:01:46+00:00" pubdate>January 23, 2014</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			<span class="sep">Posted on </span><a href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" title="7:01 am" rel="bookmark"><time class="entry-date" datetime="2014-01-23T07:01:46+00:00" pubdate>January 23, 2014</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="/author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
 			</header><!-- .entry-header -->
 
 	<div class="entry-content">
@@ -173,24 +173,24 @@ body.custom-background { background-color: #ffffff; }
 <li>Build the simplest thing that could possibly work</li>
 <li>Focus on the pain</li>
 </ol>
-<p>In <a href="./2014/01/16/real-world-architecture-focus-on-the-pain/index.html" title="Lean Software Architecture: Focus on the Pain - Part 1 of 3">part one</a> of this series, we outlined some specific examples of complexities that today’s software architects may consider. And in <a href="./2014/01/20/lean-software-architecture-build-the-simplest-thing-part-2/index.html" title="Lean Software Architecture: Part 2 of 3" target="_blank">part two</a> of this series we defined some ground rules that help you determine if you&#8217;re building the simplest thing that could possibly work. In this final part, let&#8217;s discuss how to focus on the pain to determine when adding additional complexity to the system is justified.</p>
+<p>In <a href="/2014/01/16/real-world-architecture-focus-on-the-pain/index.html" title="Lean Software Architecture: Focus on the Pain - Part 1 of 3">part one</a> of this series, we outlined some specific examples of complexities that today’s software architects may consider. And in <a href="/2014/01/20/lean-software-architecture-build-the-simplest-thing-part-2/index.html" title="Lean Software Architecture: Part 2 of 3" target="_blank">part two</a> of this series we defined some ground rules that help you determine if you&#8217;re building the simplest thing that could possibly work. In this final part, let&#8217;s discuss how to focus on the pain to determine when adding additional complexity to the system is justified.</p>
 <p>Once you&#8217;ve selected the simplest thing that could possibly work, it&#8217;s time to start looking around for pain points. Perhaps you’re seeing redundant queries as the application grows or struggling with unit testing business logic due to tightly coupled data access. This is where abstracting data access into a separate layer can add value.</p>
-<p><a href="./wp-content/uploads/2014/01/DSC_6065.jpg"><img src="./wp-content/uploads/2014/01/DSC_6065-300x199.jpg" alt="Hammering Thumb" width="300" height="199" class="size-medium wp-image-1427" srcset="/wp-content/uploads/2014/01/DSC_6065-300x199.jpg 300w, http://www.bitnative.com/wp-content/uploads/2014/01/DSC_6065-1024x680.jpg 1024w, http://www.bitnative.com/wp-content/uploads/2014/01/DSC_6065-451x300.jpg 451w" sizes="(max-width: 300px) 100vw, 300px" /></a></p>
-<p>Perhaps your presentation layer is getting bloated with excessive amounts of logic to handle the interactions among your business logic classes. At this point creating a <a href="./eaaCatalog/serviceLayer.html" title="Service Layer" target="_blank">service layer</a> and migrating such code to this new layer can simplify your controllers. Waiting until this point avoids creating a service layer that may not be necessary or worthwhile.</p>
-<p>Maybe your data access story has grown more complex, involving multiple databases and third party services that persist data. Abstracting data access to sit behind the <a href="./eaaCatalog/repository.html" title="Repository Pattern" target="_blank">repository pattern</a> can hide this complexity behind a clean simple interface the application can leverage.</p>
+<p><a href="/wp-content/uploads/2014/01/DSC_6065.jpg"><img src="/wp-content/uploads/2014/01/DSC_6065-300x199.jpg" alt="Hammering Thumb" width="300" height="199" class="size-medium wp-image-1427" srcset="/wp-content/uploads/2014/01/DSC_6065-300x199.jpg 300w, http://www.bitnative.com/wp-content/uploads/2014/01/DSC_6065-1024x680.jpg 1024w, http://www.bitnative.com/wp-content/uploads/2014/01/DSC_6065-451x300.jpg 451w" sizes="(max-width: 300px) 100vw, 300px" /></a></p>
+<p>Perhaps your presentation layer is getting bloated with excessive amounts of logic to handle the interactions among your business logic classes. At this point creating a <a href="/eaaCatalog/serviceLayer.html" title="Service Layer" target="_blank">service layer</a> and migrating such code to this new layer can simplify your controllers. Waiting until this point avoids creating a service layer that may not be necessary or worthwhile.</p>
+<p>Maybe your data access story has grown more complex, involving multiple databases and third party services that persist data. Abstracting data access to sit behind the <a href="/eaaCatalog/repository.html" title="Repository Pattern" target="_blank">repository pattern</a> can hide this complexity behind a clean simple interface the application can leverage.</p>
 <h2>Real Craftsmen Consider the Options</h2>
 <p>Adding complexity is much like adding options on a car. There’s no best practice for selecting options. Automatic transmissions, sunroofs, and heated seats are useful to some and a total waste of money for others. They’re all useful in a certain context and their value thus lies in the eyes of the beholder. In both cars and software, the more options you check, the more money you have wrapped up. So be wary of a blind devotion to perceived &#8220;best practices&#8221; &#8211; it can lead to building more application than you need. Speculative architecture is risky for the same reason speculating in stocks is risky: The investment may sink or swim.</p>
-<p>This discussion just scratches the surface of architectural considerations. To learn more about thinking pragmatically about software architecture, check out “<a href="./training/Courses/TableOfContents/architecting-applications-dotnet/index.html" title="Architecting Application in .NET" target="_blank">Architecting Applications for the Real World in .NET</a>” on Pluralsight.</p>
-<p><a href="./wp-content/uploads/2014/01/architecture-banner.png"><img src="./wp-content/uploads/2014/01/architecture-banner.png" alt="Architecting Applications for the Real World in .NET" width="928" height="126" class="alignnone size-full wp-image-1559" srcset="/wp-content/uploads/2014/01/architecture-banner-500x67.png 500w, http://www.bitnative.com/wp-content/uploads/2014/01/architecture-banner.png 928w" sizes="(max-width: 928px) 100vw, 928px" /></a></p>
-<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-text="Lean Software Architecture: Focus On the Pain - Part 3 of 3" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+<p>This discussion just scratches the surface of architectural considerations. To learn more about thinking pragmatically about software architecture, check out “<a href="/training/Courses/TableOfContents/architecting-applications-dotnet/index.html" title="Architecting Application in .NET" target="_blank">Architecting Applications for the Real World in .NET</a>” on Pluralsight.</p>
+<p><a href="/wp-content/uploads/2014/01/architecture-banner.png"><img src="/wp-content/uploads/2014/01/architecture-banner.png" alt="Architecting Applications for the Real World in .NET" width="928" height="126" class="alignnone size-full wp-image-1559" srcset="/wp-content/uploads/2014/01/architecture-banner-500x67.png 500w, http://www.bitnative.com/wp-content/uploads/2014/01/architecture-banner.png 928w" sizes="(max-width: 928px) 100vw, 928px" /></a></p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="/share/index.html" class="twitter-share-button" data-url="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-text="Lean Software Architecture: Focus On the Pain - Part 3 of 3" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="/static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="/share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
 
 	<footer class="entry-meta">
-		This entry was posted in <a href="./category/architecture-2/index.html" rel="category tag">Architecture</a> and tagged <a href="./tag/architecture/index.html" rel="tag">Architecture</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" title="Permalink to Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3" rel="bookmark">permalink</a>.		
+		This entry was posted in <a href="/category/architecture-2/index.html" rel="category tag">Architecture</a> and tagged <a href="/tag/architecture/index.html" rel="tag">Architecture</a> by <a href="/author/admin/index.html">Cory House</a>. Bookmark the <a href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html" title="Permalink to Lean Software Architecture: Focus On the Pain &#8211; Part 3 of 3" rel="bookmark">permalink</a>.		
 			</footer><!-- .entry-meta -->
 </article><!-- #post-1492 -->
    					
 <p>
-<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="/f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
 </form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
 </p>
 
@@ -206,7 +206,7 @@ body.custom-background { background-color: #ffffff; }
 		<article id="comment-10060" class="comment">
 			<footer class="comment-meta">
 				<div class="comment-author vcard">
-					<img alt='' src='./avatar/7defe164c815cf4c58c57b7f8c88ad92/index.html' srcset='/avatar/7defe164c815cf4c58c57b7f8c88ad92/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Alan</span> on <a href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#comment-10060/index.html"><time pubdate datetime="2014-02-03T11:28:47+00:00">February 3, 2014 at 11:28 am</time></a> <span class="says">said:</span>
+					<img alt='' src='/avatar/7defe164c815cf4c58c57b7f8c88ad92/index.html' srcset='/avatar/7defe164c815cf4c58c57b7f8c88ad92/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Alan</span> on <a href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#comment-10060/index.html"><time pubdate datetime="2014-02-03T11:28:47+00:00">February 3, 2014 at 11:28 am</time></a> <span class="says">said:</span>
 									</div><!-- .comment-author .vcard -->
 
 				
@@ -219,7 +219,7 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 </div>
 
 			<div class="reply">
-				<a rel='nofollow' class='comment-reply-link' href='./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html' onclick='return addComment.moveForm( "comment-10060", "10060", "respond", "1492" )' aria-label='Reply to Alan'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+				<a rel='nofollow' class='comment-reply-link' href='/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html' onclick='return addComment.moveForm( "comment-10060", "10060", "respond", "1492" )' aria-label='Reply to Alan'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
 		</article><!-- #comment-## -->
 
 	<ul class="children">
@@ -227,17 +227,17 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 		<article id="comment-10075" class="comment">
 			<footer class="comment-meta">
 				<div class="comment-author vcard">
-					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#comment-10075/index.html"><time pubdate datetime="2014-02-03T16:47:34+00:00">February 3, 2014 at 4:47 pm</time></a> <span class="says">said:</span>
+					<img alt='' src='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='/a></span> on <a href=/index.html"/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#comment-10075/index.html"><time pubdate datetime="2014-02-03T16:47:34+00:00">February 3, 2014 at 4:47 pm</time></a> <span class="says">said:</span>
 									</div><!-- .comment-author .vcard -->
 
 				
 			</footer>
 
-			<div class="comment-content"><p>I look forward to your feedback Alan! I have a feeling I can trust you to be brutally honest! <img src="./wp-includes/images/smilies/simple-smile.png" alt=":)" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+			<div class="comment-content"><p>I look forward to your feedback Alan! I have a feeling I can trust you to be brutally honest! <img src="/wp-includes/images/smilies/simple-smile.png" alt=":)" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
 </div>
 
 			<div class="reply">
-				<a rel='nofollow' class='comment-reply-link' href='./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html' onclick='return addComment.moveForm( "comment-10075", "10075", "respond", "1492" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+				<a rel='nofollow' class='comment-reply-link' href='/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/index.html' onclick='return addComment.moveForm( "comment-10075", "10075", "respond", "1492" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
 		</article><!-- #comment-## -->
 
 	</li><!-- #comment-## -->
@@ -248,7 +248,7 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 		
 	
 					<div id="respond" class="comment-respond">
-			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-10075">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-10075">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/#respond">Cancel reply</a></small></h3>				<form action="/wp-comments-post.php" method="post" id="commentform" class="comment-form">
 					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
 <p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
 <p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
@@ -264,101 +264,101 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 		</div><!-- #primary -->
 		<div id="secondary" class="widget-area" role="complementary">
 			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
-<img src="./wp-content/uploads/2012/04/IMG_8881-002-150x150.jpg" width="100" height="100" alt="Cory House Kansas City Web Developer JavaScript C# .NET MVC" style="float:left; margin-right:10px;" title="Cory House Kansas City Web Developer JavaScript C# .NET MVC"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
-<a href="./about">About</a> | <a href="./contact">Contact</a>
+<img src="/wp-content/uploads/2012/04/IMG_8881-002-150x150.jpg" width="100" height="100" alt="Cory House Kansas City Web Developer JavaScript C# .NET MVC" style="float:left; margin-right:10px;" title="Cory House Kansas City Web Developer JavaScript C# .NET MVC"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="/a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="/about">About</a> | <a href="/contact">Contact</a>
 </p>
 
-<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+<a href="/en-us/mvp/Cory%20House-5000840/index.html"><img src="/images/mvp-logo.png" style="width: 150px;" /></a>
 
 <p>
-<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
-<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+<a href="/training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="/training/Authors/Details/cory-house/index.html"><img src="/images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
 </p>
 <p>
-<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+<img src="/images/asp-insider-logo.gif" title="ASPInsider Logo">
 </p></div>
-		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="/BitNative/index.html" target="_blank"><img src="/images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
 
-<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+<a href="/profile/view/index.html"  target="_blank"><img src="/images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
 
-<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+<a href="/housecor/index.html" target="_blank"><img src="/images/social/twitter.png" alt="@ housecor on Twitter"></a>
 
-<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+<a href="/coryhouse/index.html"><img src="/images/social/github.png" alt="Cory House on GitHub"></a>
 
 <!-- 
 <p>
-<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="/f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
 </form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
 </p> !-->
 </div>
-		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
-<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="/users/26180/cory-house/index.html">
+<img src="/users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
 </a></div>
 		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
-										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+										<a href="/2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
 						Cache Busting via Gulp.js					</a>
 									</li>
 							<li>
-										<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
+										<a href="/2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
 						Warn Users of Unsaved Changes with jQuery					</a>
 									</li>
 							<li>
-										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+										<a href="/2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
 						7 Ways to Handle Circular Dependencies in RequireJS					</a>
 									</li>
 							<li>
-										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+										<a href="/2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
 						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
 									</li>
 							<li>
-										<a href="./2012/08/26/how-restful-is-your-api/index.html" class="bump-view" data-bump-view="tp">
+										<a href="/2012/08/26/how-restful-is-your-api/index.html" class="bump-view" data-bump-view="tp">
 						How RESTful is Your API?					</a>
 									</li>
-			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
-<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
-<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
-<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
-<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
-<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
-<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
-<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
-<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
-<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
-<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
-<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
-<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
-<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
-<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
-<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
-<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
-<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
-<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
-<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
-<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
-<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
-<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
-<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
-<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
-<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
-<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
-<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
-<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
-<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
-<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
-<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
-<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
-<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
-<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
-<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
-<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
-<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
-<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
-<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
-<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
-<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
-<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
-<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
-<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='/tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='/tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='/tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='/tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='/tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='/tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='/tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='/tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='/tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='/tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='/tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='/tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='/tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='/tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='/tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='/tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='/tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='/tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='/tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='/tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='/tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='/tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='/tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='/tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='/tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='/tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='/tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='/tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='/tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='/tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='/tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='/tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='/tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='/tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='/tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='/tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='/tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='/tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='/tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='/tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='/tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='/tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='/tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='/tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='/tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
 </aside>		</div><!-- #secondary .widget-area -->
 
 	</div><!-- #main -->
@@ -368,7 +368,7 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 			
 
 			<div id="site-generator">
-								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+								<a href="/index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
 			</div>
 	</footer><!-- #colophon -->
 </div><!-- #page -->
@@ -457,7 +457,7 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 					IN.parse();
 			});
 			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
-		<form action="./2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/?replytocom=10075" method="post">
+		<form action="/2014/01/23/lean-software-architecture-focus-on-the-pain-part-3/?replytocom=10075" method="post">
 			<label for="target_email">Send to Email Address</label>
 			<input type="email" name="target_email" id="target_email" value="" />
 
@@ -471,7 +471,7 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
 			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
 			
-			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<img style="float: right; display: none" class="loading" src="/wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
 			<input type="submit" value="Send Email" class="sharing_send" />
 			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
 
@@ -485,24 +485,24 @@ Less than 3 hours? &#8230;for a *Pluralsight* course? Can&#8217;t be any good.</
 				Sorry, your blog cannot share posts by email.			</div>
 		</form>
 	</div>
-<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
-<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
-<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
-<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript' src='/wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='/wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='/wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='/js/gprofiles.js'></script>
 <script type='text/javascript'>
 /* <![CDATA[ */
 var WPGroHo = {"my_hash":""};
 /* ]]> */
 </script>
-<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
-<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript' src='/wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='/wp-includes/js/wp-embed.min.js'></script>
 <script type='text/javascript'>
 /* <![CDATA[ */
 var sharing_js_options = {"lang":"en","counts":"1"};
 /* ]]> */
 </script>
-<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
-<script type='text/javascript' src='./e-201610.js' async defer></script>
+<script type='text/javascript' src='/wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='/e-201610.js' async defer></script>
 <script type='text/javascript'>
 	_stq = window._stq || [];
 	_stq.push([ 'view', {v:'ext',j:'1:3.9.1',blog:'41843988',post:'1492',tz:'-6',srv:'www.bitnative.com'} ]);
