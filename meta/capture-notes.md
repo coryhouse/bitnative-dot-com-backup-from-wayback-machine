@@ -95,7 +95,20 @@ CDX manifests for these are saved to `meta/cdx-i{0,1,2}-wp-com.json`. A second-p
 **Image-reference audit (post-recovery):**
 - 137 unique `/wp-content/uploads/` image references in HTML (up from 121 — srcset fix exposed more).
 - 111 exist on disk (81%, up from 75%).
-- 26 still missing — almost all WordPress auto-generated thumbnail size variants (e.g., `-300x199.jpg`, `-150x150.png`, `-1024x154.png`) whose originals are also absent from Wayback. These could be re-generated locally via ImageMagick from originals where available; not done in this capture.
+
+## Thumbnail regeneration from originals
+
+WordPress generates size-suffixed thumbnail variants (e.g., `image-300x199.jpg`, `image-150x150.png`) for each uploaded image. Many of those variants were never captured by Wayback even though the originals were. They were regenerated locally from the recovered originals using ImageMagick:
+
+```
+magick <original> -resize WxH^ -gravity center -extent WxH <variant>
+```
+
+The `^` modifier in `-resize` scales so the smaller dimension fills the target box; `-extent` then center-crops to exact dimensions. This matches WordPress's default thumbnail behavior closely enough for visual fidelity.
+
+Of 104 `-WxH` variants referenced in HTML: 42 already on disk from Wayback, **59 regenerated from originals**, 3 unrecoverable (original also absent).
+
+**Final image-reference coverage: 124 of 137 on disk (90%).** The 13 still missing are genuine Wayback gaps with no recoverable source — mostly Medium-imported article images, Pluralsight course screenshots, and a banner. Recoverable only from out-of-band sources (personal backups, social media, original platforms).
 
 ## Known limitations
 
