@@ -110,6 +110,25 @@ Of 104 `-WxH` variants referenced in HTML: 42 already on disk from Wayback, **59
 
 **Final image-reference coverage: 124 of 137 on disk (90%).** The 13 still missing are genuine Wayback gaps with no recoverable source — mostly Medium-imported article images, Pluralsight course screenshots, and a banner. Recoverable only from out-of-band sources (personal backups, social media, original platforms).
 
+## External-link recovery (canonical HTML re-fetch)
+
+The `--local` rewriter also stripped hostnames from **external** absolute URLs (Pluralsight, Twitter, GitHub, Wikipedia, etc.), turning `https://pluralsight.com/library/courses/...` into `./library/courses/...` and ultimately (after the earlier sed pass) `/library/courses/...` — which resolves locally to a 404. Pre-fix audit found 580 unique broken hrefs with totals like `/BitNative/`×1155, `/en-us/`×840, `/share/`×681.
+
+Hostnames are unrecoverable from local content alone, so we re-fetched each canonical HTML page from Wayback's raw replay (`https://web.archive.org/web/<ts>id_/<original_url>`) — which serves the original HTML without any Wayback rewriting. Re-applied targeted local rewriting that only touches `bitnative.com` and Photon CDN URLs:
+
+```python
+# Strip bitnative.com hostname (internal links become root-absolute)
+html = re.sub(r'https?://(?:www\.)?bitnative\.com(/[^"\'\s<>]*)?', fix_bn, html)
+# Strip Photon prefix + query string for images
+html = re.sub(r'https?://i[012]\.wp\.com/www\.bitnative\.com(/[^"\'\s<>?]+)(?:\?[^"\'\s<>,]*)?', r'\1', html)
+```
+
+All other absolute URLs (Pluralsight, Twitter, GitHub, etc.) pass through unchanged.
+
+Worked through 255 canonical HTML pages (matched via CDX path lookup). Wayback rate-limits triggered around request ~20 with 0.3s delays; the script retries on `Connection refused` with 30s backoff and 1.5s steady-state delay between requests. Final result: **255/255 pages re-fetched and rewritten successfully**.
+
+**Out of scope for re-fetching:** 149 RSS feed pages, 28 JSON endpoints, and 1 XML page (matched in CDX but not user-facing) — their stripped-hostname state remains but doesn't affect browsing. The 582 `__q*` query-string variant directories were also skipped (planned for pruning anyway). 6 local HTML files had no clean CDX match and remain unmodified.
+
 ## Known limitations
 
 - Pages with very few captures may show their oldest available version, not the final published state.
