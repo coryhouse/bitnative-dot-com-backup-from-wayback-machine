@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="./xfn/11/index.html" />
+	<title>React Server Components in 5 Minutes &#8211; Cory House</title>
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='dns-prefetch' href='//i0.wp.com' />
+<link rel='dns-prefetch' href='//i1.wp.com' />
+<link rel='dns-prefetch' href='//i2.wp.com' />
+<link rel='dns-prefetch' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Feed" href="./feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Comments Feed" href="./comments/feed/index.html" />
+		<script>
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/13.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=5.6"}};
+			!function(e,a,t){var r,n,o,i,p=a.createElement("canvas"),s=p.getContext&&p.getContext("2d");function c(e,t){var a=String.fromCharCode;s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,e),0,0);var r=p.toDataURL();return s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,t),0,0),r===p.toDataURL()}function l(e){if(!s||!s.fillText)return!1;switch(s.textBaseline="top",s.font="600 32px Arial",e){case"flag":return!c([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])&&(!c([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!c([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]));case"emoji":return!c([55357,56424,8205,55356,57212],[55357,56424,8203,55356,57212])}return!1}function d(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(i=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},o=0;o<i.length;o++)t.supports[i[o]]=l(i[o]),t.supports.everything=t.supports.everything&&t.supports[i[o]],"flag"!==i[o]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[i[o]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(r=t.source||{}).concatemoji?d(r.concatemoji):r.wpemoji&&r.twemoji&&(d(r.twemoji),d(r.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style>
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link   rel='stylesheet' id='twentynineteen-jetpack-css'  href='./p/jetpack/8.8.2/modules/theme-tools/compat/twentynineteen.css' media='all' />
+<link   rel='stylesheet' id='wp-block-library-css'  href='./c/5.6/wp-includes/css/dist/block-library/style.min.css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify{text-align:justify;}
+</style>
+<link   rel='stylesheet' id='wp-block-library-theme-css'  href='./c/5.6/wp-includes/css/dist/block-library/theme.min.css' media='all' />
+<link   rel='stylesheet' id='twentynineteen-style-css'  href='./wp-content/themes/twentynineteen/style.css' media='all' />
+<style id='twentynineteen-style-inline-css'>
+ { clip: rect(1px, 1px, 1px, 1px); height: 1px; position: absolute; overflow: hidden; width: 1px; }
+</style>
+<link   rel='stylesheet' id='twentynineteen-print-style-css'  href='./wp-content/themes/twentynineteen/print.css' media='print' />
+<link   rel='stylesheet' id='prism-css-css'  href='./wp-content/themes/twentynineteen/prism.css' media='all' />
+<link   rel='stylesheet' id='jetpack_css-css'  href='./p/jetpack/8.8.2/css/jetpack.css' media='all' />
+<script   src='./c/5.6/wp-includes/js/jquery/jquery.min.js' id='jquery-core-js'></script>
+<script   src='./c/5.6/wp-includes/js/jquery/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<script   src='./wp-content/plugins/convertkit/resources/frontend/jquery.cookie.min.js' id='jquery-cookie-js'></script>
+<script id='convertkit-js-js-extra'>
+var ck_data = {"ajaxurl":"https:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","post_has_tag":""};
+</script>
+<script   src='./wp-content/plugins/convertkit/resources/frontend/wp-convertkit.js' id='convertkit-js-js'></script>
+<link rel="./index.html" href="./wp-json/index.html" /><link rel="alternate" type="application/json" href="./wp-json/wp/v2/posts/4154/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 5.6" />
+<link rel='shortlink' href='./p2Pzx2-150/index.html' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="canonical" href="./2021/01/24/react-server-components-in-5-minutes/index.html"/>
+
+<style type='text/css'>img#wpstats{display:none}</style><link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="32x32" />
+<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+<meta name="msapplication-TileImage" content="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+			<style type="text/css" id="wp-custom-css">
+				h1:not(.site-title):before, h2:before {
+	background: none;
+}
+
+.entry .entry-title:before {
+	background: none;
+}
+
+table td, table th {
+	border: none;
+}
+
+.entry .entry-content .wp-block-code code {
+	font-size: .8em;
+}			</style>
+		</head>
+
+<body class="post-template-default single single-post postid-4154 single-format-standard wp-custom-logo wp-embed-responsive singular image-filters-enabled">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header id="masthead" class="site-header">
+
+			<div class="site-branding-container">
+				<div class="site-branding">
+
+			<div class="site-logo"><a href="./index.html" class="custom-logo-link" rel="home"><img width="190" height="190" src="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" class="custom-logo" alt="Cory House" srcset="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" sizes="(max-width: 190px) 100vw, 190px" /></a></div>
+								<p class="site-title"><a href="./index.html" rel="home">Cory House</a></p>
+			
+				<nav id="site-navigation" class="main-navigation" aria-label="Top Menu">
+			<div class="menu-primary-navigation-container"><ul id="menu-primary-navigation" class="main-menu"><li id="menu-item-4036" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-4036"><a href="./a></li>
+<li id=/index.html"menu-item-4032" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4032"><a href="./courses/index.html">Courses</a></li>
+<li id="menu-item-4037" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4037"><a href="./training/index.html">Training</a></li>
+<li id="menu-item-4035" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4035"><a href="./presentations/index.html">Presentations</a></li>
+<li id="menu-item-4031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4031"><a href="./appearances/index.html">Appearances</a></li>
+<li id="menu-item-4034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4034"><a href="./about/index.html">About</a></li>
+</ul></div>
+			<div class="main-menu-more">
+				<ul class="main-menu">
+					<li class="menu-item menu-item-has-children">
+						<button class="submenu-expand main-menu-more-toggle is-empty" tabindex="-1"
+							aria-label="More" aria-haspopup="true" aria-expanded="false"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html"><g fill="none" fill-rule="evenodd"><path d="M0 0h24v24H0z"/><path fill="currentColor" fill-rule="nonzero" d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zM6 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></g></svg>
+						</button>
+						<ul class="sub-menu hidden-links">
+							<li class="mobile-parent-nav-menu-item">
+								<button class="menu-item-link-return"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg>Back
+								</button>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>		</nav><!-- #site-navigation -->
+		</div><!-- .site-branding -->
+			</div><!-- .site-branding-container -->
+
+					</header><!-- #masthead -->
+
+	<div id="content" class="site-content">
+
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			
+<article id="post-4154" class="post-4154 post type-post status-publish format-standard hentry category-javascript-2 category-react entry">
+		<header class="entry-header">
+		
+<h1 class="entry-title">React Server Components in 5 Minutes</h1>
+<div class="entry-meta">
+	<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/admin/index.html">Cory House</a></span></span>	<span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2021/01/24/react-server-components-in-5-minutes/index.html" rel="bookmark"><time class="entry-date published" datetime="2021-01-24T13:53:20-06:00">January 24, 2021</time><time class="updated" datetime="2021-01-24T13:53:26-06:00">January 24, 2021</time></a></span>	<span class="comment-count">
+					</span>
+	</div><!-- .entry-meta -->
+	</header>
+	
+	<div class="entry-content">
+		
+<figure class="wp-block-image size-large"><img loading="lazy" width="640" height="640" src="./www.bitnative.com/wp-content/uploads/2021/01/photo-1571786256017-aee7a0c009b6.jpeg" alt="Server rack" class="wp-image-4155" srcset="/www.bitnative.com/wp-content/uploads/2021/01/photo-1571786256017-aee7a0c009b6.jpeg" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></figure>
+
+
+
+<p>I&#8217;m excited about <a href="./blog/2020/12/21/data-fetching-with-react-server-components.html">React Server Components</a>. In this post, I will summarize the benefits and limitations in a few quick points.</p>
+
+
+
+<p>For more details, check out the Facebook team&#8217;s announcement video.</p>
+
+
+
+<figure class="wp-block-embed-youtube wp-block-embed is-type-rich is-provider-embed-handler wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe class='youtube-player' width='640' height='360' src='./embed/TQQPAU21ZUw/index.html' allowfullscreen='true' style='border:0;'></iframe></span>
+</div></figure>
+
+
+
+<h2>The Big Idea</h2>
+
+
+
+<p>Render React components in one of 3 ways:</p>
+
+
+
+<ol><li><strong>On the server</strong> &#8211; Use a .server.js extension. </li><li><strong>On the client</strong> &#8211; Use a .client extension.</li><li><strong>On both client and server </strong>&#8211; Use a plain .js extension. This is called a shared component.</li></ol>
+
+
+
+<p>So you can think of your React app as a single tree that&#8217;s a mix of client, server, and shared components.</p>
+
+
+
+<p>This currently works with Webpack and Next.js. Parcel support is coming soon.</p>
+
+
+
+<p>It&#8217;s still in research and development, but being used at Facebook in prod. Initially will be consumable solely via frameworks (since need server and routing opinions to pull this off). Longer term, no framework required.</p>
+
+
+
+<p><a href="./reactjs/server-components-demo/index.html">Demo from FB team</a></p>
+
+
+
+<p><a href="./watch/index.html">Demo with Next.js</a></p>
+
+
+
+<h2>Related React IO Packages</h2>
+
+
+
+<p>These small wrapper packages teach React how to cache results.</p>
+
+
+
+<ul><li><a href="./package/react-fetch/index.html">react-fetch</a> &#8211; Wraps fetch. Runs on client and server.</li><li><a href="./package/react-fs/index.html">react-fs</a> &#8211; Wraps Node&#8217;s fs module for reading files.</li><li><a href="./package/react-pg/index.html">react-pg</a> &#8211; Call a PostgreSQL DB from a React server component</li></ul>
+
+
+
+<p>The community is expected to contribute other similar packages soon.</p>
+
+
+
+<h2>Benefits</h2>
+
+
+
+<ol><li>Sever rendering increases performance by reducing time to first paint and reducing the amount of JS sent to (and thus parsed by) the client. Server components have zero effect on bundle size. FB is seeing an 29% reduction in bundle size.</li><li>Eliminates data fetch &#8220;waterfalls&#8221; by quickly fetching data from multiple endpoints on the server. Fetching on the server avoids multiple HTTP round-trips when one API call depends upon another.</li><li>Automatic code splitting. The client only receives dependencies that are used by client components. For example, if using a large date package like date-fns on only server components, then date-fns isn&#8217;t even in the client bundle! (you can check the sources tab to see what webpack is sending down)</li><li>When passing JSX to a client component as a prop/children, the JSX is rendered on the server. (perf win)</li><li>If a server component doesn&#8217;t end up using an imported dependency, (for example, a child component is only rendered in some cases), then the unused child component code isn&#8217;t sent to the client.</li><li>Shared components are downloaded on demand. So if rendered on the server first, the shared component is downloaded on demand when the client actually needs it.</li><li>Server components aren&#8217;t sent from the server in HTML format. Instead, they&#8217;re sent over the wire in a special format that can be streamed down to the client and woven into the existing app. So they&#8217;re compatible with Suspense.</li><li>Unlike traditional server-side rendering, client-side state is fully maintained when new server-side components are fetched. That&#8217;s the benefit of their unique over-the-wire format.</li><li>Can change data fetching paradigms in server components over time without impacting any other code (for example, call db directly vs call API vs read file)</li><li>Can choose the right component paradigm for each use case. Have heavy dependencies that are read once such as an article or a heavy date library? Use a server component. Need interactivity? Use a client component. And since there&#8217;s no technological wall, the code can be shared. So most components will likely be shared components.</li><li>Opt-in. Current way of working in React isn&#8217;t impacted or going away.</li><li>You don&#8217;t have to choose between maintainability and performance. You can have both. Render on the server for extra performance. But you need no new paradigm or duplicated client-server code to pull it off.</li></ol>
+
+
+
+<h2>Limitations</h2>
+
+
+
+<ol><li>Can&#8217;t have any interactivity in server components. So can&#8217;t have state or event listeners. Solution? Put interactivity in a client component (Server components can import client components).</li><li>Can only pass serializable props from server to client components. (so can&#8217;t pass a func as a prop from server to client because functions aren&#8217;t serializable to JSON). React will throw an error if you try.</li></ol>
+
+
+
+<p>The Next.js team is collaborating with the React team. So they&#8217;re the first framework embracing this emerging tech.</p>
+
+
+
+<figure class="wp-block-embed-youtube wp-block-embed is-type-video is-provider-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">
+<span class="embed-youtube" style="text-align:center; display: block;"><iframe class='youtube-player' width='640' height='360' src='./embed/DuSa5E-GgwU/index.html' allowfullscreen='true' style='border:0;'></iframe></span>
+</div></figure>
+
+
+
+<p><a href="./josephsavona/rfcs/blob/server-components/text/0000-server-components.md">Full RFC</a></p>
+<div class="widget_text awac-wrapper"><div class="widget_text awac widget custom_html-2"><div class="textwidget custom-html-widget"><script async data-uid="fa4587dbf5" src="./fa4587dbf5/index.js"></script></div></div></div>	</div><!-- .entry-content -->
+
+	<footer class="entry-footer">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/admin/index.html">Cory House</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2021/01/24/react-server-components-in-5-minutes/index.html" rel="bookmark"><time class="entry-date published" datetime="2021-01-24T13:53:20-06:00">January 24, 2021</time><time class="updated" datetime="2021-01-24T13:53:26-06:00">January 24, 2021</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted in</span><a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a>, <a href="./category/react/index.html" rel="category tag">React</a></span>	</footer><!-- .entry-footer -->
+
+				
+</article><!-- #post-4154 -->
+
+	<nav class="navigation post-navigation" role="navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="./2020/11/11/6-signs-a-dev-team-is-out-of-control/index.html" rel="prev"><span class="meta-nav" aria-hidden="true">Previous Post</span> <span class="screen-reader-text">Previous post:</span> <br/><span class="post-title">6 Signs a Dev Team is Out of Control</span></a></div><div class="nav-next"><a href="./2021/01/25/adding-custom-testing-library-queries/index.html" rel="next"><span class="meta-nav" aria-hidden="true">Next Post</span> <span class="screen-reader-text">Next post:</span> <br/><span class="post-title">Adding Custom Testing Library Queries</span></a></div></div>
+	</nav>
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer">
+		
+	<aside class="widget-area" role="complementary" aria-label="Footer">
+							<div class="widget-column footer-widget-1">
+					<section id="text-5" class="widget widget_text"><h2 class="widget-title">About Cory</h2>			<div class="textwidget"><p>
+<img src="./www.bitnative.com/wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House" data-recalc-dims="1"><strong>Cory House</strong> is a React and JavaScript specialist. Cory is principal consultant at <a href="./a>. I'm a <a href="./profile/author/cory-house/index.html">Pluralsight author</a>, a <a href="./en-us/mvp/Cory%20House-5000840/index.html">Microsoft MVP</a>, and an <a href="./presentations">international speaker</a>. I believe in clean code, test-driven development, and responsive web UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles.
+</p>
+
+<p>
+<a href="./profile/author/cory-house/index.html"><img src="./images/ps-logo.png" alt="Pluralsight Author Page" style="width: 175px"><br/>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+</p>
+
+<p style="margin-top: 20px">
+<a href="./en-us/mvp/Cory%20House-5000840/index.html" alt="Microsoft MVP Logo"><img src="./images/mvp.jpg" style="width: 175px" /></a>
+<p></div>
+		</section>					</div>
+					</aside><!-- .widget-area -->
+
+
+		<div class="site-info">
+										<a class="site-name" href="./index.html" rel="home">Cory House</a>,
+						&copy; 2010 - 2020 Bitnative LLC
+								</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<script   src='./p/jetpack/8.8.2/_inc/build/photon/photon.min.js' id='jetpack-photon-js'></script>
+<script   src='./wp-content/themes/twentynineteen/js/priority-menu.js' id='twentynineteen-priority-menu-js'></script>
+<script   src='./wp-content/themes/twentynineteen/js/touch-keyboard-navigation.js' id='twentynineteen-touch-navigation-js'></script>
+<script   src='./wp-content/themes/twentynineteen/prism.js' id='prism-js-js'></script>
+<script   src='./c/5.6/wp-includes/js/wp-embed.min.js' id='wp-embed-js'></script>
+<script   src='./p/jetpack/8.8.2/modules/theme-tools/responsive-videos/responsive-videos.min.js' id='jetpack-responsive-videos-min-script-js'></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script type='text/javascript' src='./e-202105.js' async='async' defer='defer'></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:8.8.2',blog:'41843988',post:'4154',tz:'-6',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '4154' ]);
+</script>
+
+</body>
+</html>
+
+<!-- Dynamic page generated in 0.807 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2021-02-01 16:48:22 -->

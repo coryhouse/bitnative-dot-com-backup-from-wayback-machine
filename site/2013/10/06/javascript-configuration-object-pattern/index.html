@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="./xfn/11/index.html" />
+	<title>JavaScript Configuration Object Pattern: JSON Saves the Day &#8211; Cory House</title>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='dns-prefetch' href='//i0.wp.com' />
+<link rel='dns-prefetch' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Feed" href="./feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Comments Feed" href="./comments/feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; JavaScript Configuration Object Pattern: JSON Saves the Day Comments Feed" href="./2013/10/06/javascript-configuration-object-pattern/feed/index.html" />
+<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.3"}};
+/*! This file is auto-generated */
+!function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<link   rel='stylesheet' id='twentynineteen-jetpack-css' href='./p/jetpack/11.2.2/modules/theme-tools/compat/twentynineteen.css' media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link   rel='stylesheet' id='wp-block-library-css' href='./c/6.8.3/wp-includes/css/dist/block-library/style.min.css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify{text-align:justify;}
+</style>
+<style id='wp-block-library-theme-inline-css'>
+.wp-block-audio :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio :where(figcaption){color:#ffffffa6}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed :where(figcaption){color:#ffffffa6}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:#ffffffa6}:root :where(.wp-block-image figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme :root :where(.wp-block-image figcaption){color:#ffffffa6}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote cite,.wp-block-pullquote footer,.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote:where(.has-text-align-right){border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote:where(.has-text-align-center){border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote:where(.is-style-plain){border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table :where(figcaption){color:#ffffffa6}.wp-block-video :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video :where(figcaption){color:#ffffffa6}.wp-block-video{margin:0 0 1em}:root :where(.wp-block-template-part.has-background){margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<link   rel='stylesheet' id='mediaelement-css' href='./c/6.8.3/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css' media='all' />
+<link   rel='stylesheet' id='wp-mediaelement-css' href='./c/6.8.3/wp-includes/js/mediaelement/wp-mediaelement.min.css' media='all' />
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #0073a8;--wp--preset--color--secondary: #005075;--wp--preset--color--dark-gray: #111;--wp--preset--color--light-gray: #767676;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 19.5px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36.5px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--normal: 22px;--wp--preset--font-size--huge: 49.5px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link   rel='stylesheet' id='twentynineteen-style-css' href='./wp-content/themes/twentynineteen/style.css' media='all' />
+<link   rel='stylesheet' id='twentynineteen-print-style-css' href='./wp-content/themes/twentynineteen/print.css' media='print' />
+<link   rel='stylesheet' id='prism-css-css' href='./wp-content/themes/twentynineteen/prism.css' media='all' />
+<link   rel='stylesheet' id='jetpack_css-css' href='./p/jetpack/11.2.2/css/jetpack.css' media='all' />
+<script   src="./c/6.8.3/wp-includes/js/jquery/jquery.min.js" id="jquery-core-js"></script>
+<script   src="./c/6.8.3/wp-includes/js/jquery/jquery-migrate.min.js" id="jquery-migrate-js"></script>
+<script   src="./wp-content/plugins/convertkit/resources/frontend/jquery.cookie.min.js" id="jquery-cookie-js"></script>
+<script id="convertkit-js-js-extra">
+var ck_data = {"ajaxurl":"https:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","post_has_tag":""};
+</script>
+<script   src="./wp-content/plugins/convertkit/resources/frontend/wp-convertkit.js" id="convertkit-js-js"></script>
+<link rel="./index.html" href="./wp-json/index.html" /><link rel="alternate" title="JSON" type="application/json" href="./wp-json/wp/v2/posts/151/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<meta name="generator" content="WordPress 6.8.3" />
+<link rel='shortlink' href='./p2Pzx2-2r/index.html' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="canonical" href="./2013/10/06/javascript-configuration-object-pattern/index.html"/>
+
+<style>img#wpstats{display:none}</style>
+	<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="32x32" />
+<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+<meta name="msapplication-TileImage" content="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-151 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-twentynineteen singular image-filters-enabled">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header id="masthead" class="site-header">
+
+			<div class="site-branding-container">
+				<div class="site-branding">
+
+			<div class="site-logo"><a href="./index.html" class="custom-logo-link" rel="home"><img width="190" height="190" src="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" class="custom-logo" alt="Cory House" decoding="async" srcset="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" sizes="(max-width: 190px) 100vw, 190px" /></a></div>
+								<p class="site-title"><a href="./index.html" rel="home">Cory House</a></p>
+			
+				<nav id="site-navigation" class="main-navigation" aria-label="Top Menu">
+			<div class="menu-primary-navigation-container"><ul id="menu-primary-navigation" class="main-menu"><li id="menu-item-4036" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-4036"><a href="./a></li>
+<li id=/index.html"menu-item-4032" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4032"><a href="./courses/index.html">Courses</a></li>
+<li id="menu-item-4037" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4037"><a href="./training/index.html">Training</a></li>
+<li id="menu-item-4035" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4035"><a href="./presentations/index.html">Presentations</a></li>
+<li id="menu-item-4031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4031"><a href="./appearances/index.html">Appearances</a></li>
+<li id="menu-item-4034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4034"><a href="./about/index.html">About</a></li>
+</ul></div>
+			<div class="main-menu-more">
+				<ul class="main-menu">
+					<li class="menu-item menu-item-has-children">
+						<button class="submenu-expand main-menu-more-toggle is-empty" tabindex="-1"
+							aria-label="More" aria-haspopup="true" aria-expanded="false"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html"><g fill="none" fill-rule="evenodd"><path d="M0 0h24v24H0z"/><path fill="currentColor" fill-rule="nonzero" d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zM6 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></g></svg>
+						</button>
+						<ul class="sub-menu hidden-links">
+							<li class="mobile-parent-nav-menu-item">
+								<button class="menu-item-link-return"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg>Back
+								</button>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>		</nav><!-- #site-navigation -->
+		</div><!-- .site-branding -->
+			</div><!-- .site-branding-container -->
+
+					</header><!-- #masthead -->
+
+	<div id="content" class="site-content">
+
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			
+<article id="post-151" class="post-151 post type-post status-publish format-standard hentry category-clean-code category-javascript-2 tag-c tag-javascript tag-json entry">
+		<header class="entry-header">
+		
+<h1 class="entry-title">JavaScript Configuration Object Pattern: JSON Saves the Day</h1>
+<div class="entry-meta">
+	<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/index.html"></a></span></span>	<span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2013/10/06/javascript-configuration-object-pattern/index.html" rel="bookmark"><time class="entry-date published" datetime="2013-10-06T12:43:22-05:00">October 6, 2013</time><time class="updated" datetime="2013-10-18T19:39:06-05:00">October 18, 2013</time></a></span>	<span class="comment-count">
+				<span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="./2013/10/06/javascript-configuration-object-pattern/#comments/index.html">13 Comments<span class="screen-reader-text"> on JavaScript Configuration Object Pattern: JSON Saves the Day</span></a></span>	</span>
+	</div><!-- .entry-meta -->
+	</header>
+	
+	<div class="entry-content">
+		<p>So you&#8217;re building a modern web app? That means you&#8217;re likely running a variety of client-side libraries and custom business logic in JavaScript. And one of the first hurdles you run into is &#8220;Hey, I need some data from the server injected in my JavaScript.&#8221; Some developers, when posed this problem, have an unproductive response: They start dynamically generating strings of JavaScript on the server so they can inject custom logic onto the page.</p>
+<p>No surprise. This is arguably the path of least resistance. But as we&#8217;ll see below, it&#8217;s toxic because it&#8217;s hard to maintain. And it&#8217;s not performant. And&#8230;okay, let&#8217;s hold off on the justification for a second and review a concrete example. </p>
+<h2>Injecting Server-side Data Into JavaScript</h2>
+<p>Imagine you&#8217;ve built a content management system that is run by multiple clients. Each client configures their Google Analytics Key within an admin console, which you then save to the database. Ultimately, this data needs to be injected into JavaScript. One approach is to build the entire Google Analytics script in a string on the server and inject it onto the page. It looks like this in C#:</p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">			string googleAnalyticsScript = @&quot;var _gaq = _gaq || [];
+				_gaq.push([&#039;_setAccount&#039;, &#039;&quot; + googleAnalyticsKey + @&quot;&#039;]);
+				_gaq.push([&#039;_trackPageview&#039;]);
+
+			  (function() {
+				var ga = document.createElement(&#039;script&#039;);
+				ga.type = &#039;text/javascript&#039;; ga.async = true;
+				ga.src = (&#039;https:&#039; == document.location.protocol ?
+				&#039;https://ssl&#039; : &#039;http://www&#039;) + &#039;.google-analytics.com/ga.js&#039;;
+				var s = document.getElementsByTagName(&#039;script&#039;)[0];
+				s.parentNode.insertBefore(ga, s);
+				})();&quot;;</pre>
+<p>Note how hard this is to read. Since the entire script is now stored in a string on the server, it&#8217;s a wall of text with no code coloring except for the googleAnalyticsKey variable that&#8217;s being injected into the script. There&#8217;s a variety of other issues with this approach that we&#8217;ll get to shortly. </p>
+<h2>Configuration Object Pattern</h2>
+<p>Thankfully, a much cleaner option exists using what I call the <strong>JavaScript configuration object pattern</strong>. Begin by placing the static JavaScript in a .js file. Use variables as placeholders for any dynamic data:</p>
+<p>[pageview url=&#8221;http://jsfiddle.net/housecor/KfZL3/embedded/js&#8221; height=&#8221;245&#8243;]</p>
+<p>Note the reference to <code>websiteSetup.GoogleAnalyticsKey</code> above on line two. Where&#8217;s that data defined? We define it separately by creating a data structure on the server and serializing it to JSON using a library. As we&#8217;re about to see, this is trivial since virtually all popular programming languages have libraries for serializing objects to JSON. Let&#8217;s take a look at how we pull this off in C#.</p>
+<p>First, define a class called WebSiteSetup with the necessary properties. In this example we only need a single property to store the Google Analytics Key, but the idea scales well if you have a complex dataset to inject.</p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">	public class WebsiteSetup
+	{
+		public string GoogleAnalyticsKey;
+	}</pre>
+<p>Alternatively, in C# you could simply serialize an anonymous type. And with a single value like this that arguably makes the most sense.</p>
+<p>Once you&#8217;ve defined your type, use a JSON serialization library on the server to convert an instance of this type into JSON. In C#, there are <a href="./index.html" title="JSON serialization libraries" target="_blank">many JSON serialization libraries</a> but in this example I&#8217;ll use <a href="./en-us/library/system.web.script.serialization.javascriptserializer.aspx" title="JavaScriptSerializer class" target="_blank">JavaScriptSerializer </a>since it&#8217;s shipped with the .NET framework.</p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">			var websiteSetup = new WebsiteSetup()
+			{
+				GoogleAnalyticsKey = &quot;GoogleAnalyticsKeyFromDatabaseSetHere&quot;
+			};
+
+			var json = new JavaScriptSerializer().Serialize(websiteSetup);</pre>
+<p>The snippet above will generate the following JSON string:</p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">&quot;{\&quot;GoogleAnalyticsKey\&quot;:\&quot;GoogleAnalyticsIdFromDatabaseSetHere\&quot;}&quot;</pre>
+<p>Now it&#8217;s just a matter of injecting this string into the head of your page. This piece will vary depending on your server-side technology, but in ASP.NET WebForms you&#8217;d do something like this:</p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">			var websiteSetup = &quot;var websiteSetup = &quot; + json + &quot;;&quot;;
+			Page.ClientScript.RegisterClientScriptBlock(this.GetType(), &quot;WebSiteSetupScript&quot;, websiteSetup, true);</pre>
+<p>The idea here is simple: inject the data that your static .js script will need into the head of your page. Just make sure this JSON is injected before your static .js script. The beauty of this approach is we&#8217;ve separated our concerns. Configuration data is separate from the definition of the static third party script. And we&#8217;ve gained many other benefits as we&#8217;ll see below.</p>
+<h2>JavaScript belongs in .JS Files</h2>
+<p>So yes, there are a few more moving parts here. And going through these extra steps to inject a single piece of data into a small script that Google provides may seem like overkill to you. But imagine you&#8217;re building client-side charts that require dozens of datapoints from the server for configuration and rendering. Then this approach really shines. </p>
+<p>Regardless, chances are you&#8217;ll need a variety of data from the server on page load for various JavaScript files. Defining a single setup object that contains all this data allows you to keep all static JavaScript within .js files. The big rule here is to <strong>stay native</strong>. By native, I mean JavaScript belongs in .js files, not some string written in a server-side language. There&#8217;s a variety of benefits to staying native by using the configuration object pattern above.</p>
+<ol>
+<li><strong>Separation of concerns</strong> &#8211; Client-side code should be written *directly* in a client-side language: JS. Avoid using a server-side language to generate JS in a string. Instead, inject dynamic JSON which should be created by serializing a server-side type with a library. This is the approach outlined above.</li>
+<li><strong>Caching </strong>&#8211; JavaScript files are cached by browsers, saving bandwidth and reducing subsequent page load times. In contrast, dynamic JS is downloaded on every server request. So strive to minimize the amount of dynamic JavaScript you send to the client by keeping static and dynamic JavaScript separate.</li>
+<li><strong>Minimizes string parsing overhead</strong> &#8211; Dynamic JavaScript requires the server to render strings of JavaScript on every page request. Rendering a small snippet of JSON that only contains the dynamic data minimizes string parsing overhead.</li>
+<li><strong>Code coloring</strong> &#8211; Note how much easier it is to read the clean native .js file than the string example we reviewed at the beginning of the post. The IDE colors variables, operators, strings, and function declarations separately which aids comprehension.</li>
+<li><strong>Syntax checking</strong> &#8211; If you make a typo writing native JavaScript, your IDE will help you out by underlining the mistake. And you can only enjoy intellisense support when writing native JavaScript in a .js file.</li>
+<li><strong>Reusable </strong>&#8211; The separate .js file makes it trivial to utilize elsewhere. JavaScript written in a string on the server-side is less likely to be reused.</li>
+<li><strong>Reduced payload</strong> &#8211; JS can be minified to save bandwidth, unified to reduce HTTP requests, and obfuscated as desired.</li>
+<li><strong>Less abstraction</strong> &#8211; Building dynamic JS via strings adds a confusing abstraction layer. The reader has to understand both the string parsing rules of the server-side language and JavaScript. This extra layer of abstraction hinders comprehension and maintenance. While the computer doesn&#8217;t mind, the maintenance programmer will certainly struggle. Remember:<br />
+<blockquote><p>Programming is the art of telling another <strong>human </strong><em> what one wants the computer to do.<br />
+Donald Knuth</p></blockquote>
+</li>
+</ol>
+<h2>StackOverflow Example</h2>
+<p>StackOverflow uses the configuration object pattern as well. Visit <a href="./a> and view source. Search for <code>StackExchange.init(</code>. They simply serialize an object to JSON so that their .JS files have the dynamic data necessary to perform the desired client-side behavior. So hey, we&#8217;re in good company here. </p>
+<h2>Clean Code is for Humans</h2>
+<p>This conversation is a sampling of the topics I cover in my <a href="/training/Courses/TableOfContents/writing-clean-code-humans/index.html" title="Clean Code: Writing Code for Humans" target="_blank">new Pluralsight course &#8220;Clean Code: Writing Code for Humans&#8221;</a>. If you&#8217;re interested in becoming a better developer and building a vocabulary for evaluating code quality, give it a look!</p>
+<p><a target="_blank" href="./training/Courses/TableOfContents/writing-clean-code-humans/index.html"><img fetchpriority="high" decoding="async" src="./www.bitnative.com/wp-content/uploads/2012/10/clean-code-banner.png" alt="Clean Code on Pluralsight" width="640" height="83" class="alignnone size-full wp-image-1136" srcset="/www.bitnative.com/wp-content/uploads/2012/10/clean-code-banner.png" sizes="(max-width: 640px) 100vw, 640px" data-recalc-dims="1" /></a></p>
+<p>Do you find this approach useful? Have another way you solve this? Chime in via the comments below.</p>
+<div class="widget_text awac-wrapper"><div class="widget_text awac widget custom_html-2"><div class="textwidget custom-html-widget"><script async data-uid="fa4587dbf5" src="./fa4587dbf5/index.js"></script></div></div></div>	</div><!-- .entry-content -->
+
+	<footer class="entry-footer">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/index.html"></a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2013/10/06/javascript-configuration-object-pattern/index.html" rel="bookmark"><time class="entry-date published" datetime="2013-10-06T12:43:22-05:00">October 6, 2013</time><time class="updated" datetime="2013-10-18T19:39:06-05:00">October 18, 2013</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted in</span><a href="./category/clean-code/index.html" rel="category tag">Clean Code</a>, <a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a></span><span class="tags-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Tags: </span><a href="./tag/c/index.html" rel="tag">C#</a>, <a href="./tag/javascript/index.html" rel="tag">JavaScript</a>, <a href="./tag/json/index.html" rel="tag">JSON</a></span>	</footer><!-- .entry-footer -->
+
+				
+</article><!-- #post-151 -->
+
+	<nav class="navigation post-navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="./2013/09/27/knockoutjs-maintain-input-focus-while-tabbing-and-rebinding/index.html" rel="prev"><span class="meta-nav" aria-hidden="true">Previous Post</span> <span class="screen-reader-text">Previous post:</span> <br/><span class="post-title">KnockoutJS: Maintain Input Focus While Tabbing and Rebinding</span></a></div><div class="nav-next"><a href="./2013/10/07/writing-code-know-your-boundaries/index.html" rel="next"><span class="meta-nav" aria-hidden="true">Next Post</span> <span class="screen-reader-text">Next post:</span> <br/><span class="post-title">Writing Code? Know Your Boundaries.</span></a></div></div>
+	</nav>
+<div id="comments" class="comments-area comments-closed">
+	<div class="comments-title-wrap">
+		<h2 class="comments-title">
+		13 replies on &ldquo;JavaScript Configuration Object Pattern: JSON Saves the Day&rdquo;		</h2><!-- .comments-title -->
+			</div><!-- .comments-title-flex -->
+			<ol class="comment-list">
+					<li id="comment-2551" class="pingback even thread-even depth-1">
+			<div class="comment-body">
+				Pingback: <a href="./2013/10/07/writing-code-know-your-boundaries/index.html" class="url" rel="ugc">Writing Code? Know Your Boundaries. | BitNative</a> 			</div>
+		</li><!-- #comment-## -->
+		<li id="comment-2600" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-2600" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/6fcaf22a89cdd8063378344c08e7d72343e1f68ea0023c58f91855c25c2a0bd8' srcset='/avatar/6fcaf22a89cdd8063378344c08e7d72343e1f68ea0023c58f91855c25c2a0bd8/index.html' class='avatar avatar-60 photo' height='60' width='60' decoding='async'/><b class="fn">Darren</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2600/index.html">
+														<time datetime="2013-10-11T13:59:58-05:00" title="October 11, 2013 at 1:59 pm">
+								October 11, 2013 at 1:59 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I think I agree with you on the general principle, but I think this isn&#8217;t a good example of this practice.  Sometimes things are so simple, it&#8217;s best to keep them simple for the sake of yourself and others.  </p>
+<p>The simplest way to handle a Google Analytics code is to copy-paste the code from Google to your website.  It&#8217;s painless, it&#8217;s easy, and everybody knows what to expect.  Even in the case of when the GA code is dynamic, we&#8217;re talking about a single string in an understandable place.  I&#8217;ve had to handle a dynamic GA code, and for fairness&#8217; sake I&#8217;ve put up a gist:</p>
+<p><a href="./darrencauthon/6939828/index.html" rel="nofollow ugc">https://gist.github.com/darrencauthon/6939828</a></p>
+<p>The thing about passing a variable through client is&#8230; I think it&#8217;s generally a pain to have to maintain things where something way over here (left hand waggling) is tied to something waaaay over there (right handle wiggling), but the only tie is in the programmer&#8217;s brain.  That&#8217;s the stuff that&#8217;s prone to break as soon as time passes and someone else jumps into the project.</p>
+<p>But beyond that&#8230; aren&#8217;t you still doing the same thing?  You don&#8217;t want to avoid string parsing overhead, but your solution still does that (var websiteSetup = &#8220;var websiteSetup = &#8221; + json + &#8220;;&#8221;;).  Plus, your solution now includes JSON parsing, which probably makes your solution slower than the original sample code.  You want less abstraction, but you created a C# class just for the passing of the string (which you serialize and pass as a string).  You want separation of concerns, but now your JS is bound to the C# class definition and you&#8217;re passing data through global JS variables.  You want JS to be in .js files, but you&#8217;re still embedding a line of JS in the header of every page.  </p>
+<p>Again, I think there&#8217;s something to be said for this pattern, and I&#8217;ve done similar sorts of things in more complex situations than this.  But for Google Analytics, I think nothing&#8217;s more reusable than the copy button they put next to every GA code that&#8217;s released.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-2630" class="comment even thread-even depth-1">
+			<article id="div-comment-2630" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2630/index.html">
+														<time datetime="2013-10-12T08:31:35-05:00" title="October 12, 2013 at 8:31 am">
+								October 12, 2013 at 8:31 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thanks for the reply Darren. I totally agree that this pattern is overkill if you only have a single value from the server to inject.  But in rich client-side applications, that’s the exception, not the rule. Most apps I write require a variety of parameters from the server injected into JavaScript.  I used a simple example here to keep the code snippets approachable.</p>
+<p>Regarding your point about copy and paste from Google being easiest, I agree. But that doesn’t support the use case I’m discussing: Dynamic settings from the server injected into static JS.</p>
+<p>If you don’t want to create a class on the server to represent the configuration object, anonymous types are an alternative in C#.</p>
+<p>And yes, anytime there’s dynamic JavaScript behavior involved, string parsing is required. The point is, string parsing is minimized by keeping as much JavaScript as possible in static .js files. Rendering a small snippet of JSON that only contains the dynamic data minimizes string parsing overhead and maximizes the amount of JavaScript that is cached by the client.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-2702" class="pingback odd alt thread-odd thread-alt depth-1">
+			<div class="comment-body">
+				Pingback: <a href="./2013/10/14/javascript-configuration-object-pattern/index.html" class="url" rel="ugc external nofollow">JavaScript Configuration Object Pattern | Flippin&#039; Awesome</a> 			</div>
+		</li><!-- #comment-## -->
+		<li id="comment-2703" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-2703" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/6fcaf22a89cdd8063378344c08e7d72343e1f68ea0023c58f91855c25c2a0bd8' srcset='/avatar/6fcaf22a89cdd8063378344c08e7d72343e1f68ea0023c58f91855c25c2a0bd8/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Darren</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2703/index.html">
+														<time datetime="2013-10-14T08:30:46-05:00" title="October 14, 2013 at 8:30 am">
+								October 14, 2013 at 8:30 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I&#8217;ve gone through a few more complex examples, and it&#8217;s been my experience that once things go farther than this simple example, the entire process can or should be entirely in JS.</p>
+<p>For example, let&#8217;s say that we need to load four complex objects as some sort of &#8220;setting&#8221; or data.  In those cases, I&#8217;ve had better success having the browser make an AJAX call to retrieve those settings on page load.  There&#8217;s one path in for the data(*), you can use common caching schemes to prevent the call on every page hit (though I&#8217;ve only really needed this on SPAs), there&#8217;s better separation of concerns (no use of the global namespace), you don&#8217;t have to do any string parsing, and you don&#8217;t have a mini race condition (better get that global set before the JS is run!).  Frameworks like MVC or Rails are great if you want to say, &#8220;Just serve this object as data on this route&#8221; as opposed to using HTML as a data transport mechanism.   </p>
+<p>I guess the general rule of thumb I have is:  Don&#8217;t dump javascript data objects in a script tag as global objects for consumption later.  </p>
+<p>(*)  I&#8217;ve seen the pattern of rendering JSON blocks on a web page a few times, and I&#8217;ve seen them blow up as soon as we get to the first bit of &#8220;dynamic&#8221; loading or refreshing.  The global object can cut off some perceived page-loading time.  We&#8217;ve always dropped the global object for an AJAX call.  But again, this is for more complex examples &#8211; not a GA code.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-2705" class="comment odd alt depth-2">
+			<article id="div-comment-2705" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2705/index.html">
+														<time datetime="2013-10-14T09:41:58-05:00" title="October 14, 2013 at 9:41 am">
+								October 14, 2013 at 9:41 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>As I&#8217;m sure you know, there&#8217;s no namespacing in JS. The example above uses poor man&#8217;s namespacing by wrapping the configuration object in an object called &#8220;webSiteSetup&#8221;. This is no more &#8220;global&#8221; than any other JS you would write in your scenario since JS provides no namespacing. Google mimics the approach I outline above, by placing their config object under window.google.</p>
+<p>The chance of a &#8220;mini race condition&#8221; is actually higher in your proposed scenario. Your AJAX call has to complete before depending code can run, so you need to use promises or callbacks to avoid a race condition in your scenario. With the configuration object pattern above, all other JS calls are simply defined below the configuration object initialization. No extra plumbing on the client is required.</p>
+<p>Finally, there&#8217;s a simple maxim at play here: The server should send required known data on page load if possible. Asking the server for data via AJAX that could have been received on page load is unnecessarily complicated and inefficient: It requires an extra unnecessary HTTP round trip and additional client-side complexity to make the call and marshal the data. </p>
+<p>So while the alternative you proposed certainly works, StackOverflow and Google use the configuration object pattern I&#8217;m discussing for good reason.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-2904" class="comment even thread-odd thread-alt depth-1 parent">
+			<article id="div-comment-2904" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/a73c70bfe46b59095422c044e805bb2f1b91f0a7af4ee470e0c82a2d68571cf1/index.html' srcset='/avatar/a73c70bfe46b59095422c044e805bb2f1b91f0a7af4ee470e0c82a2d68571cf1/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">John Doe</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2904/index.html">
+														<time datetime="2013-10-18T15:08:24-05:00" title="October 18, 2013 at 3:08 pm">
+								October 18, 2013 at 3:08 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Seems like a more convoluted way of doing what most analytics platforms already have built-in or can utilize via tag managers (like Google&#8217;s free Tag Manager).</p>
+<p><a href="./tagmanager/answer/3002596/index.html" rel="nofollow ugc">https://support.google.com/tagmanager/answer/3002596</a></p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-2936" class="comment odd alt depth-2 parent">
+			<article id="div-comment-2936" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2936/index.html">
+														<time datetime="2013-10-18T19:37:26-05:00" title="October 18, 2013 at 7:37 pm">
+								October 18, 2013 at 7:37 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Ignore Google Analytics as an example. It&#8217;s not the intended focus of this post. The point of this post is to outline a design pattern for using server-side config data to provide dynamic JavaScript behavior/configuration. Consider alternative examples. Imagine you&#8217;re building JavaScript charts or varying application behavior based on user roles. You need dynamic JavaScript data to pull this off. The question is how.</p>
+<p>The valid alternatives are:</p>
+<ol>
+<li>Dynamic JavaScript built as a string on the server </li>
+<li>Making an Ajax call upon load to get config data (which Darren already mentioned above). </li>
+</ol>
+<p>I&#8217;ve argued above that these solutions aren&#8217;t ideal, but if you have another alternative to the configuration object pattern to consider I&#8217;d love to hear it.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-3065" class="comment even depth-3 parent">
+			<article id="div-comment-3065" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/f053b0b97fa2cbc5693c241a0202de5d45c3a2c765369ee4f4177ebf71b95dd1/index.html' srcset='/avatar/f053b0b97fa2cbc5693c241a0202de5d45c3a2c765369ee4f4177ebf71b95dd1/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">JohnDoe</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-3065/index.html">
+														<time datetime="2013-10-19T11:45:14-05:00" title="October 19, 2013 at 11:45 am">
+								October 19, 2013 at 11:45 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>There&#8217;s already a standard for a JSON-style object populated with server-side data for client-side script utilization being created&#8230;</p>
+<p><a href="./2013/07/creating-standard-data-layer-for-tag.html" rel="nofollow ugc">http://analytics.blogspot.com/2013/07/creating-standard-data-layer-for-tag.html</a></p>
+<p><a href="./community/custexpdata/wiki/images/9/93/W3C_CustomerExperienceDigitalDataAcquisition_Draft_v0.5.pdf" rel="nofollow ugc">http://www.w3.org/community/custexpdata/wiki/images/9/93/W3C_CustomerExperienceDigitalDataAcquisition_Draft_v0.5.pdf</a></p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-3087" class="comment odd alt depth-4">
+			<article id="div-comment-3087" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-3087/index.html">
+														<time datetime="2013-10-19T14:05:55-05:00" title="October 19, 2013 at 2:05 pm">
+								October 19, 2013 at 2:05 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Interesting. Thanks for sharing. I follow what Google is doing in the link you provided &#8211; they&#8217;re specifying a standard way for interacting with their proprietary code via JSON. But are you clear what the intent is of the w3 document you linked to?</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-5350" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-5350" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/f8811496924282135a6b4047b3865c7a5b8907338291a4f4ff6427a3b8224865/index.html' srcset='/avatar/f8811496924282135a6b4047b3865c7a5b8907338291a4f4ff6427a3b8224865/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">GregJF</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-5350/index.html">
+														<time datetime="2013-11-13T15:55:20-06:00" title="November 13, 2013 at 3:55 pm">
+								November 13, 2013 at 3:55 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Well Cory I won&#8217;t belt you over the head for using a convoluted example (glasshouse dweller).<br />
+But I have a similar issue, to wit:<br />
+We are using AJAX to call WCF services (they could be WEB API as well) from various sub folders.<br />
+So the names or the DOM OBJECT window.location.HREF<br />
+would be :<br />
+<a href="./myVirtualDirectory/Reporting/reporting.aspx" rel="nofollow ugc">http://localhost:80/myVirtualDirectory/Reporting/reporting.aspx</a><br />
+OR<br />
+<a href="./myVirtualDirectory/Sales/sales.aspx" rel="nofollow ugc">http://localhost:80/myVirtualDirectory/Sales/sales.aspx</a><br />
+My service actually resides at:<br />
+<a href="./myVirtualDirectory/index.html" rel="nofollow ugc">http://localhost:80/myVirtualDirectory/</a><br />
+When I am calling from a &#8220;sub folder&#8221; the service cannot be found or I have to put *.svc files in parent and all sub folders.<br />
+So need all my AJAX &#8220;url&#8221; to start with<br />
+<a href="./myVirtualDirectory/index.html" rel="nofollow ugc">http://localhost:80/myVirtualDirectory/</a><br />
+Only I don&#8217;t know what myVirtualDirectory is going to be as we deploy this application to our customers.<br />
+I wrote a scriptblock for to push this out as:<br />
+var urlBase = &#8220;http://localhost:80/myVirtualDirectory/&#8221;<br />
+The code in C# was like this (abridged)<br />
+&#8220;var urlBase = &#8216;//&#8217;+window.location.host+&#8221; + Request.ApplicationName + &#8221; &#8216;/&#8217; &#8220;;<br />
+Is there a better way?</p>
+<p>Regards<br />
+GregJF</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-5409" class="comment odd alt depth-2">
+			<article id="div-comment-5409" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/10/06/javascript-configuration-object-pattern/#comment-5409/index.html">
+														<time datetime="2013-11-14T08:24:22-06:00" title="November 14, 2013 at 8:24 am">
+								November 14, 2013 at 8:24 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Hi Greg,</p>
+<p>Great question. Yep, that&#8217;s really the same idea as the configuration object, except your data isn&#8217;t wrapped in an object literal so you accept a higher risk of naming collisions.</p>
+<p>Regarding the root reason you need the path at all, I prefer to consistently deploy to the web root so that I can consistently use absolute rather than relative paths. Thus I can start all paths with /my/path and avoid the complexity of injecting a path from the server.</p>
+<p>Cory</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-331237" class="pingback even thread-odd thread-alt depth-1">
+			<div class="comment-body">
+				Pingback: <a href="./2013/10/14/javascript-configuration-object-pattern/index.html" class="url" rel="ugc external nofollow">JavaScript Configuration Object Pattern - Modern Web</a> 			</div>
+		</li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+					<p class="no-comments">
+				Comments are closed.			</p>
+			</div><!-- #comments -->
+
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer">
+		
+	<aside class="widget-area" role="complementary" aria-label="Footer">
+							<div class="widget-column footer-widget-1">
+					<section id="text-5" class="widget widget_text"><h2 class="widget-title">About Cory</h2>			<div class="textwidget"><p>
+<img src="./www.bitnative.com/wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House" data-recalc-dims="1"><strong>Cory House</strong> is a React and JavaScript specialist. Cory is principal consultant at <a href="./a>. I'm a <a href="./profile/author/cory-house/index.html">Pluralsight author</a>, a <a href="./en-us/mvp/Cory%20House-5000840/index.html">Microsoft MVP</a>, and an <a href="./presentations">international speaker</a>. I believe in clean code, test-driven development, and responsive web UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles.
+</p>
+
+<p>
+<a href="./profile/author/cory-house/index.html"><img src="./images/ps-logo.png" alt="Pluralsight Author Page" style="width: 175px"><br/>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+</p>
+
+<p style="margin-top: 20px">
+<a href="./en-us/mvp/Cory%20House-5000840/index.html" alt="Microsoft MVP Logo"><img src="./images/mvp.jpg" style="width: 175px" /></a>
+<p></div>
+		</section>					</div>
+					</aside><!-- .widget-area -->
+
+
+		<div class="site-info">
+										<a class="site-name" href="./index.html" rel="home">Cory House</a>,
+						&copy; 2010 - 2020 Bitnative LLC
+								</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/twentynineteen\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script   src="./p/jetpack/11.2.2/_inc/build/photon/photon.min.js" id="jetpack-photon-js"></script>
+<script   src="./wp-content/themes/twentynineteen/js/priority-menu.js" id="twentynineteen-priority-menu-js"></script>
+<script   src="./wp-content/themes/twentynineteen/js/touch-keyboard-navigation.js" id="twentynineteen-touch-navigation-js"></script>
+<script   src="./wp-content/themes/twentynineteen/prism.js" id="prism-js-js"></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script src='./e-202603.js' defer></script>
+<script>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:11.2.2',blog:'41843988',post:'151',tz:'-6',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '151' ]);
+</script>
+
+</body>
+</html>

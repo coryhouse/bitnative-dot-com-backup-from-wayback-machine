@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="/rss/1.0/modules/content/index.html"
+	xmlns:dc="/dc/elements/1.1/index.html"
+	xmlns:atom="/2005/Atom/index.html"
+	xmlns:sy="/rss/1.0/modules/syndication/index.html"
+	
+	>
+<channel>
+	<title>
+	Comments on: Kill the Zombies in Your Code	</title>
+	<atom:link href="./2012/10/22/kill-the-zombies-in-your-code/feed/index.html" rel="self" type="application/rss+xml" />
+	<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/</link>
+	<description>Rethinking Software</description>
+	<lastBuildDate>Mon, 27 Jul 2015 17:57:17 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.4.2</generator>
+	<item>
+		<title>
+		By: Kevin O'Shaughnessy		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-429500</link>
+
+		<dc:creator><![CDATA[Kevin O'Shaughnessy]]></dc:creator>
+		<pubDate>Mon, 27 Jul 2015 17:57:17 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-429500</guid>
+
+					<description><![CDATA[Whenever I find a lot of zombie code and the original author is not about to ask why it&#039;s there, I replace it with a one line comment like this:
+
+//KO 27/07/2015 Removed commented out function DoStuff
+
+This way if it is actually needed it can be retrieved from source control. If I see one of these comments which is several months old, I delete it because I&#039;ll be confident that the zombie won&#039;t need resurrecting.]]></description>
+			<content:encoded><![CDATA[<p>Whenever I find a lot of zombie code and the original author is not about to ask why it&#8217;s there, I replace it with a one line comment like this:</p>
+<p>//KO 27/07/2015 Removed commented out function DoStuff</p>
+<p>This way if it is actually needed it can be retrieved from source control. If I see one of these comments which is several months old, I delete it because I&#8217;ll be confident that the zombie won&#8217;t need resurrecting.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Pierre Rasmussen		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-2260</link>
+
+		<dc:creator><![CDATA[Pierre Rasmussen]]></dc:creator>
+		<pubDate>Thu, 01 Aug 2013 16:57:36 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-2260</guid>
+
+					<description><![CDATA[Great post!]]></description>
+			<content:encoded><![CDATA[<p>Great post!</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-417</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Fri, 26 Oct 2012 13:51:33 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-417</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-416&quot;&gt;jones1618&lt;/a&gt;.
+
+Regarding your first example, I actually appreciate and share your concern. As I clarified in the edit above, example code isn&#039;t zombie code. It&#039;s documentation. However, I disagree with your second example. Imagine how low the signal to noise becomes if no code is ever deleted and instead is commented out with a note that says &quot;here is the old way in case you need it.&quot; Source control is where history belongs. Cooking in a kitchen full of garbage isn&#039;t easy or pleasant. 
+
+Also, I&#039;m definitely not advocating blindly deleting commented out code everywhere. We&#039;re all professionals and need to use our best judgement. I&#039;m merely outlining some guiding principles. That&#039;s why I outlined helpful questions to ask.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-416/index.html">jones1618</a>.</p>
+<p>Regarding your first example, I actually appreciate and share your concern. As I clarified in the edit above, example code isn&#8217;t zombie code. It&#8217;s documentation. However, I disagree with your second example. Imagine how low the signal to noise becomes if no code is ever deleted and instead is commented out with a note that says &#8220;here is the old way in case you need it.&#8221; Source control is where history belongs. Cooking in a kitchen full of garbage isn&#8217;t easy or pleasant. </p>
+<p>Also, I&#8217;m definitely not advocating blindly deleting commented out code everywhere. We&#8217;re all professionals and need to use our best judgement. I&#8217;m merely outlining some guiding principles. That&#8217;s why I outlined helpful questions to ask.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: jones1618		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-416</link>
+
+		<dc:creator><![CDATA[jones1618]]></dc:creator>
+		<pubDate>Fri, 26 Oct 2012 13:32:50 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-416</guid>
+
+					<description><![CDATA[While I agree about being decisive and clear in code, your whole &quot;signal vs. noise&quot; argument breaks down because often (especially when working with legacy code) the commented out code provides clear signals like:
+
+// This code is a less than ideal hack/work-around but it really should be something like this...
+
+// Here&#039;s alternative/legacy code in case the new stuff introduces problems. It&#039;s here so you don&#039;t have to hunt for it in version control. (You&#039;re welcome)
+
+You&#039;re right that you don&#039;t need many worthless snippets of commented out code lying around but deleting them all, everywhere? No, that&#039;s more OCD and arrogant than smart.]]></description>
+			<content:encoded><![CDATA[<p>While I agree about being decisive and clear in code, your whole &#8220;signal vs. noise&#8221; argument breaks down because often (especially when working with legacy code) the commented out code provides clear signals like:</p>
+<p>// This code is a less than ideal hack/work-around but it really should be something like this&#8230;</p>
+<p>// Here&#8217;s alternative/legacy code in case the new stuff introduces problems. It&#8217;s here so you don&#8217;t have to hunt for it in version control. (You&#8217;re welcome)</p>
+<p>You&#8217;re right that you don&#8217;t need many worthless snippets of commented out code lying around but deleting them all, everywhere? No, that&#8217;s more OCD and arrogant than smart.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Marc Dix		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-383</link>
+
+		<dc:creator><![CDATA[Marc Dix]]></dc:creator>
+		<pubDate>Thu, 25 Oct 2012 07:10:49 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-383</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-370&quot;&gt;Phil&lt;/a&gt;.
+
+Even in that case the tests should be able to tell you what the algorithm does. But yes, concerning the fact that you write your code for an average of 10 people that read it in its lifetime, but that you also have to use a highly optimized version that uses up as less computing power as possible, it might be okay to show the &#039;human readable&#039; version in a comment above the highly optimized code.
+
+Really good point! Thank you Phil.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-370/index.html">Phil</a>.</p>
+<p>Even in that case the tests should be able to tell you what the algorithm does. But yes, concerning the fact that you write your code for an average of 10 people that read it in its lifetime, but that you also have to use a highly optimized version that uses up as less computing power as possible, it might be okay to show the &#8216;human readable&#8217; version in a comment above the highly optimized code.</p>
+<p>Really good point! Thank you Phil.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-373</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Wed, 24 Oct 2012 20:05:26 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-373</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-370&quot;&gt;Phil&lt;/a&gt;.
+
+I totally agree Phil. Example code is not zombie code. It’s inline documentation.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-370/index.html">Phil</a>.</p>
+<p>I totally agree Phil. Example code is not zombie code. It’s inline documentation.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Phil		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-370</link>
+
+		<dc:creator><![CDATA[Phil]]></dc:creator>
+		<pubDate>Wed, 24 Oct 2012 18:50:45 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-370</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-328&quot;&gt;Cory House&lt;/a&gt;.
+
+There is a reason to leave some code in place but commented out: a basic implementation of an algorithm whose much more complicated optimized version appears alongside it.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-328/index.html">Cory House</a>.</p>
+<p>There is a reason to leave some code in place but commented out: a basic implementation of an algorithm whose much more complicated optimized version appears alongside it.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-350</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Wed, 24 Oct 2012 13:09:41 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-350</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-341&quot;&gt;Marc Dix&lt;/a&gt;.
+
+Bingo. I couldn&#039;t agree more, especially regarding your general view on comments. I&#039;d sum up the whole of your argument as: Strive for programming style as documentation. I agree comments are a smell and I&#039;m currently finishing a blog post helping clarify what I mean by that. Thanks for clarifying!]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-341/index.html">Marc Dix</a>.</p>
+<p>Bingo. I couldn&#8217;t agree more, especially regarding your general view on comments. I&#8217;d sum up the whole of your argument as: Strive for programming style as documentation. I agree comments are a smell and I&#8217;m currently finishing a blog post helping clarify what I mean by that. Thanks for clarifying!</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Steven Sproat		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-348</link>
+
+		<dc:creator><![CDATA[Steven Sproat]]></dc:creator>
+		<pubDate>Wed, 24 Oct 2012 12:13:23 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-348</guid>
+
+					<description><![CDATA[Great article, it&#039;s a practice I&#039;ve been following since I joined my current company in April and inherited an existing ASP.NET codebase to work on.
+
+I&#039;ve stumbled across blocks of commented-out PHP pasted into the .vb files...a true wtf.]]></description>
+			<content:encoded><![CDATA[<p>Great article, it&#8217;s a practice I&#8217;ve been following since I joined my current company in April and inherited an existing ASP.NET codebase to work on.</p>
+<p>I&#8217;ve stumbled across blocks of commented-out PHP pasted into the .vb files&#8230;a true wtf.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Marc Dix		</title>
+		<link>https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-341</link>
+
+		<dc:creator><![CDATA[Marc Dix]]></dc:creator>
+		<pubDate>Wed, 24 Oct 2012 08:07:28 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=223#comment-341</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2012/10/22/kill-the-zombies-in-your-code/#comment-331&quot;&gt;Cory House&lt;/a&gt;.
+
+Of course I&#039;m not removing all comments. If I&#039;d like to do that, I&#039;d use awk and remove them automatically, but that wouldn&#039;t make much sense.
+
+Most of the time people here use the uncomment feature of their IDE to swiftly uncomment code. Detecting this is easy, because the comment has a wrong indentation. So first of all I explicitly grep for those comments (&#039;  //&#039;) and delete them.
+
+Then I grep for comments in general (&#039;//&#039; and &#039;/*&#039;) and, if they&#039;re used to comment out code, I delete them as well.
+
+
+In case you&#039;re interested in what I think of comments, read on:
+
+It&#039;s pretty easy to state &#039;comments are good, when they make sense&#039;. Of course they are, but what makes sense - for me, for you, for other devs? It differs widely. 
+
+I believe in a strict approach for such things: Comment with code,  comment with tests. If you did that and still think that you need a comment, refactor your code and try to be more expressive with your code. If you still think that you need a comment, the code might really need a comment, but it should be a comment describing WHY the code does what it does, not WHAT it does (this can be read from the code).
+
+So comments should be an exception and whenever you&#039;re writing a comment you should have a feeling of having failed expressing with code and tests.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-331/index.html">Cory House</a>.</p>
+<p>Of course I&#8217;m not removing all comments. If I&#8217;d like to do that, I&#8217;d use awk and remove them automatically, but that wouldn&#8217;t make much sense.</p>
+<p>Most of the time people here use the uncomment feature of their IDE to swiftly uncomment code. Detecting this is easy, because the comment has a wrong indentation. So first of all I explicitly grep for those comments (&#8216;  //&#8217;) and delete them.</p>
+<p>Then I grep for comments in general (&#8216;//&#8217; and &#8216;/*&#8217;) and, if they&#8217;re used to comment out code, I delete them as well.</p>
+<p>In case you&#8217;re interested in what I think of comments, read on:</p>
+<p>It&#8217;s pretty easy to state &#8216;comments are good, when they make sense&#8217;. Of course they are, but what makes sense &#8211; for me, for you, for other devs? It differs widely. </p>
+<p>I believe in a strict approach for such things: Comment with code,  comment with tests. If you did that and still think that you need a comment, refactor your code and try to be more expressive with your code. If you still think that you need a comment, the code might really need a comment, but it should be a comment describing WHY the code does what it does, not WHAT it does (this can be read from the code).</p>
+<p>So comments should be an exception and whenever you&#8217;re writing a comment you should have a feeling of having failed expressing with code and tests.</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

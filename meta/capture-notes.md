@@ -1,0 +1,73 @@
+# Capture notes
+
+## Provenance
+
+- **Source:** Internet Archive Wayback Machine (CDX server + replay).
+- **Capture date:** 2026-05-23
+- **Tool:** [`wayback_machine_downloader_straw`](https://rubygems.org/gems/wayback_machine_downloader_straw) v2.4.7 (actively-maintained fork of the unmaintained `hartator/wayback-machine-downloader`).
+- **Ruby:** 4.0.5 (Homebrew).
+
+## Command
+
+```bash
+wayback_machine_downloader https://www.bitnative.com \
+  --local \
+  --concurrency 3 \
+  --directory ./site
+```
+
+Flag rationale:
+- `--local` — rewrite URLs in the captured HTML to relative paths so the mirror browses without a server.
+- `--concurrency 3` — gentle on the Internet Archive (an initial run at concurrency 5 hit 429 rate-limit errors).
+- No `--from`/`--to` — by default the tool collapses by digest and keeps the latest capture per unique URL, which is what we want.
+- **No `--page-requisites`.** An initial attempt with this flag generated thousands of malformed CDX lookups (e.g., `https://www.bitnative.com/2020/08/19/post-slug/wp-content/themes/.../foo.css` — protocol-relative URLs resolved against the post path instead of the site root) and tripped severe rate-limiting. The site's own assets are already captured under the `bitnative.com` domain CDX, so dropping the flag keeps fidelity for 99% of assets; only cross-domain assets (Gravatar avatars, Google Fonts CDN, jQuery CDN) are lost.
+
+## Inventory (pre-capture)
+
+From the CDX server, filtered to `statuscode=200` and collapsed by `urlkey`:
+
+- **1,549** unique URLs ever captured under `bitnative.com/*`.
+- **12,986** total successful snapshots across time.
+- Mime distribution (unique URLs):
+  - 595 `text/html`
+  - 228 images (122 PNG, 97 JPEG, 9 GIF)
+  - 172 JS (140 `application/javascript` + 32 `text/javascript`)
+  - 125 `text/css`
+  - 162 `text/xml`, 95 `application/rss+xml`
+  - 133 `application/json`
+
+Earliest snapshot: **2012-08-28**. Most-recent samples in CDX: **2024-12** (200-OK).
+
+Manifests:
+- `meta/cdx-unique-urls.json` — one row per unique URL (collapsed by `urlkey`). The download target.
+- `meta/cdx-all-snapshots.json` — every successful capture across time. Reference only.
+
+## Alternatives that were ruled out
+
+- Google Cache (retired Sep 2024) and Bing Cache (retired Dec 2024).
+- `archive.today` — on-demand archive only; no broad historical coverage of this site.
+- Common Crawl — monthly crawls, sparse for low-traffic personal sites.
+- Memento aggregator (timetravel.mementoweb.org) — decommissioned Sep 2025.
+- Bluehost backups — host retention is typically ~30 days; not viable months after the loss.
+
+## Capture results
+
+- **1,499 of 1,565 expected files saved** (95.8% capture rate).
+- **106 MB on disk.**
+- **1,021 HTML pages.** Of these, 439 are canonical (no query-string variant), 582 are `__qXXX/index.html` variants — same logical page accessed via different query strings (`?replytocom=N`, `?share=email`, `?ref=...`). The variant directories can be pruned with `find site -type d -name '__q*' -exec rm -rf {} +` once the canonical pages are validated.
+- **Asset coverage:** 128 JS, 92 CSS, ~235 images (PNG/JPG/GIF/SVG), 8 PDFs, 4 fonts (TTF/EOT), 3 PPTX presentations.
+- **Failures (66 files):** all `xmlrpc.php` variants. WordPress's XML-RPC endpoint only accepts POST requests; the Wayback fetcher GETs them, producing a permanent 405. These are not content and not recoverable from any source.
+- **Link integrity:** `grep -r web.archive.org site/` returns zero matches — `--local` rewrote every internal reference to a relative path.
+
+## Known limitations
+
+- Pages with very few captures may show their oldest available version, not the final published state.
+- WordPress dynamic features (search, login, comment submission) won't function — the mirror is static.
+- Anything that was draft, password-protected, or `noindex`'d was never visible to the Wayback crawler and is not recoverable from this source.
+- Cross-domain assets (e.g., Gravatar) are fetched from Wayback if they were ever captured; otherwise links may remain broken.
+
+## Next steps (not in this capture)
+
+1. Convert the `site/` HTML to Markdown with front-matter for a static-site generator (Hugo/Jekyll/Astro). Use the URL path (`/YYYY/MM/DD/<slug>/`) for title-slug-date metadata; extract `<article>` / `.entry-content` for the body.
+2. Re-host on a DB-free static host (GitHub Pages, Netlify, Cloudflare Pages).
+3. Decide what to do with WordPress comment threads (currently embedded in each HTML page).

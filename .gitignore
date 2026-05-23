@@ -1,0 +1,8 @@
+.DS_Store
+*.swp
+*.swo
+
+# Resume-state files from wayback_machine_downloader_straw.
+# Keep the mirror itself; ignore the in-flight bookkeeping.
+.cdx.json
+.downloaded.txt

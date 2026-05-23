@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Warn Users of Unsaved Changes with jQuery | Bitnative by Cory House</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Warn Users of Unsaved Changes with jQuery Comments Feed" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/feed/index.html" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
+			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
+var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='./index.html' href='./wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='Debugging JavaScript in Chrome with frames' href='./2013/08/05/debugging-javascript-in-chrome-with-frames/index.html' />
+<link rel='next' title='KnockoutJS: Maintain Input Focus While Tabbing and Rebinding' href='./2013/09/27/knockoutjs-maintain-input-focus-while-tabbing-and-rebinding/index.html' />
+<meta name="generator" content="WordPress 4.4.2" />
+<link rel="canonical" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" />
+<link rel='shortlink' href='./p2Pzx2-eL/index.html' />
+<meta name='robots' content='noindex,follow' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<style type='text/css'>img#wpstats{display:none}</style>	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Warn Users of Unsaved Changes with jQuery" />
+<meta property="og:url" content="/2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" />
+<meta property="og:description" content="In web apps it&#8217;s helpful to warn the user if they attempt to navigate away after making changes without hitting save. But the tricky part is, how do you track when they&#8217;ve made changes?…" />
+<meta property="article:published_time" content="2013-08-20T02:09:16+00:00" />
+<meta property="article:modified_time" content="2015-04-28T16:05:05+00:00" />
+<meta property="og:site_name" content="Bitnative by Cory House" />
+<meta property="og:image" content="/wp-content/uploads/2013/08/onbeforeunload.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@housecor" />
+<meta name="twitter:card" content="summary" />
+
+<style id="custom-css-css">.highlight{border:1px solid #FCEFA1;background:rgba(247,219,70,0.09);padding:13px}a.pull-right{float:right;padding:10px 0 10px 10px}p{font-size:19px;line-height:1.5}</style>
+</head>
+
+<body class="single single-post postid-915 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Rethinking Software</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-915" class="post-915 post type-post status-publish format-standard hentry category-javascript-2 tag-javascript tag-jquery">
+	<header class="entry-header">
+		<h1 class="entry-title">Warn Users of Unsaved Changes with jQuery</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" title="9:09 pm" rel="bookmark"><time class="entry-date" datetime="2013-08-19T21:09:16+00:00" pubdate>August 19, 2013</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>In web apps it&#8217;s helpful to warn the user if they attempt to navigate away after making changes without hitting save. But the tricky part is, how do you track when they&#8217;ve made changes? This is actually pretty trivial to pull off with a little bit of jQuery.</p>
+<ol>
+<li>Leverage the &#8220;on&#8221; function to attach an event handler to any change, keyup, or keydown events for any inputs, textareas, or selects:
+<div style="border: #000080 1px solid; color: #000; font-family: Consolas, 'Courier New', Courier, Monospace; font-size: 10pt">
+<div style="background: #f3f3f3; color: #000000; max-height: 300px; overflow: auto">
+<ol start="1" style="background: #ffffff; margin: 0; padding: 0; white-space: nowrap">
+<li>$(<span style="color:#a31515">&#39;#body-content&#39;</span>).on(<span style="color:#a31515">&#39;change keyup keydown&#39;</span>, <span style="color:#a31515">&#39;input, textarea, select&#39;</span>, <span style="color:#0000ff">function</span> (e) {</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;$(<span style="color:#0000ff">this</span>).addClass(<span style="color:#a31515">&#39;changed-input&#39;</span>);</li>
+<li>});</li>
+</ol>
+</div>
+</div>
+<p>Notice that whenever one of these events occurs, the class &#8220;changed-input&#8221; is assigned to the input. This comes in handy for checking if the form is &#8220;dirty&#8221; below. Also, keep in mind that the example attaches to an element with an id of body-content, but as usual with jQuery&#8217;s &#8220;on&#8221; function, for optimal performance you should choose the most specific selector possible.</p>
+</li>
+<li>Attach to the &#8220;beforeunload&#8221; event and check if the form is dirty by seeing if any elements with a class of &#8220;changed-input&#8221; exist.
+<div style="border: #000080 1px solid; color: #000; font-family: Consolas, 'Courier New', Courier, Monospace; font-size: 10pt">
+<div style="background: #f3f3f3; color: #000000; max-height: 300px; overflow: auto">
+<ol start="1" style="background: #ffffff; margin: 0; padding: 0; white-space: nowrap">
+<li>$(window).on(<span style="color:#a31515">&#39;beforeunload&#39;</span>, <span style="color:#0000ff">function</span> () {</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;<span style="color:#0000ff">if</span> ($(<span style="color:#a31515">&#39;.changed-input&#39;</span>).length) {</li>
+<li>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#0000ff">return</span> <span style="color:#a31515">&#39;You haven&#92;&#39;t saved your changes.&#39;</span>;</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;}</li>
+<li>});</li>
+</ol>
+</div>
+</div>
+<p>When the user tries to navigate away or hit refresh, they&#8217;ll be greeted with a friendly reminder that they haven&#8217;t saved changes. The exact look and wording differs based on browser, but the string returned is displayed as part of the message. Here&#8217;s an example using the above message with Chrome.<br />
+<a href="./wp-content/uploads/2013/08/onbeforeunload.png"><img src="./wp-content/uploads/2013/08/onbeforeunload.png" alt="onbeforeunload example" width="352" height="150" class="alignnone size-full wp-image-916" /></a>
+</li>
+</ol>
+<p>Sure beats the angry phone call and superfluous tickets claiming the application didn&#8217;t save!</p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" data-text="Warn Users of Unsaved Changes with jQuery" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a> and tagged <a href="./tag/javascript/index.html" rel="tag">JavaScript</a>, <a href="./tag/jquery/index.html" rel="tag">jQuery</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" title="Permalink to Warn Users of Unsaved Changes with jQuery" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-915 -->
+   					
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p>
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			16 thoughts on &ldquo;<span>Warn Users of Unsaved Changes with jQuery</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-2344">
+		<article id="comment-2344" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/a075fe46e63429e9502315b4671c5f7d/index.html' srcset='/avatar/a075fe46e63429e9502315b4671c5f7d/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-2344/index.html"><time pubdate datetime="2013-08-28T11:44:09+00:00">August 28, 2013 at 11:44 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thanks! That&#8217;s a nice piece of code. I&#8217;ll be adding that to my current project. Lovin&#8217; the JQuery&#8230;</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-2344", "2344", "respond", "915" )' aria-label='Reply to mike'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-66877">
+		<article id="comment-66877" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/16f439a50d1b961bc8cf4c5954dcc786/index.html' srcset='/avatar/16f439a50d1b961bc8cf4c5954dcc786/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">zulqarnain</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-66877/index.html"><time pubdate datetime="2014-08-26T03:23:44+00:00">August 26, 2014 at 3:23 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>thanks, this is very helpful for me <img src="./wp-includes/images/smilies/simple-smile.png" alt=":)" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-66877", "66877", "respond", "915" )' aria-label='Reply to zulqarnain'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-300982">
+		<article id="comment-300982" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/8ecde833cf9ea4f3b14a4af5c8ebc3fd/index.html' srcset='/avatar/8ecde833cf9ea4f3b14a4af5c8ebc3fd/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Babu</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-300982/index.html"><time pubdate datetime="2015-02-11T08:24:23+00:00">February 11, 2015 at 8:24 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Does it work if we type something and revert the changes using backspace..?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-300982", "300982", "respond", "915" )' aria-label='Reply to Babu'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-300987">
+		<article id="comment-300987" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-300987/index.html"><time pubdate datetime="2015-02-11T08:28:55+00:00">February 11, 2015 at 8:28 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>It would still warn the user of unsaved changes using the implementation above. However, you could always compare to the initial value of the text field if you want to avoid false notifications in edge cases like this.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-300987", "300987", "respond", "915" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-313292">
+		<article id="comment-313292" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/2eeac1ef6a1d25f97ed7d014e875da12/index.html' srcset='/avatar/2eeac1ef6a1d25f97ed7d014e875da12/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-313292/index.html"><time pubdate datetime="2015-03-03T00:52:57+00:00">March 3, 2015 at 12:52 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Any ideas how to stop alert box appear when hitting save button?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-313292", "313292", "respond", "915" )' aria-label='Reply to Mikko'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-323953">
+		<article id="comment-323953" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-323953/index.html"><time pubdate datetime="2015-03-13T16:22:35+00:00">March 13, 2015 at 4:22 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>One approach is to simply remove the &#8220;dirty&#8221; class (which is being used to mark fields as dirty) from all inputs when save is clicked.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-323953", "323953", "respond", "915" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-358971">
+		<article id="comment-358971" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' srcset='/avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-358971/index.html"><time pubdate datetime="2015-04-27T22:58:58+00:00">April 27, 2015 at 10:58 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi,</p>
+<p>Does we have any choice to know if user clicks on the &#8220;stay on the page&#8221; or &#8221; leave the page&#8221; buttons.</p>
+<p>As i have one requirement to find these.<br />
+ Thanks for your help.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-358971", "358971", "respond", "915" )' aria-label='Reply to Viswa'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-359377">
+		<article id="comment-359377" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-359377/index.html"><time pubdate datetime="2015-04-28T11:09:16+00:00">April 28, 2015 at 11:09 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>If they choose to leave the page there&#8217;s nothing you can do. The browser will let them move on. Also note that some mobile browsers ignore the response to onbeforeunload: <a href="./en-US/docs/Web/API/WindowEventHandlers/onbeforeunload/index.html" rel="nofollow">https://developer.mozilla.org/en-US/docs/Web/API/WindowEventHandlers/onbeforeunload</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-359377", "359377", "respond", "915" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-359761">
+		<article id="comment-359761" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' srcset='/avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-359761/index.html"><time pubdate datetime="2015-04-28T23:00:59+00:00">April 28, 2015 at 11:00 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thanks for your Update , but in my case i need to do some thing if user clicks on the Stay on the page button.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-359761", "359761", "respond", "915" )' aria-label='Reply to Viswa'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-365500">
+		<article id="comment-365500" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' srcset='/avatar/cc74d71afd0dc04ecbabd6fa96d99166/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-365500/index.html"><time pubdate datetime="2015-05-06T07:58:22+00:00">May 6, 2015 at 7:58 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I am waiting for responce from past one week.</p>
+<p>Please help us <img src="./wp-includes/images/smilies/simple-smile.png" alt=":)" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-365500", "365500", "respond", "915" )' aria-label='Reply to Viswa'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-386273">
+		<article id="comment-386273" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/17d7b4a503057da699c3c9fcd20b97ba/index.html' srcset='/avatar/17d7b4a503057da699c3c9fcd20b97ba/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">A.Murugesan</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-386273/index.html"><time pubdate datetime="2015-05-27T01:22:42+00:00">May 27, 2015 at 1:22 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>The above &#8216;Warn Users of Unsaved Changes with jQuery&#8217; it was very usefull for my project. But i have one problem in this concept. when i click the save button the warning &#8216;message are you sure want to leave this page.&#8217; will show. how can i resolve without showing he alert message. pld give me a solution. thank u&#8230;&#8230;&#8230;&#8230;</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-386273", "386273", "respond", "915" )' aria-label='Reply to A.Murugesan'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-461174">
+		<article id="comment-461174" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/ae87567ae8e987b5399c5840b39b5726/index.html' srcset='/avatar/ae87567ae8e987b5399c5840b39b5726/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Tarik</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-461174/index.html"><time pubdate datetime="2015-09-22T05:31:17+00:00">September 22, 2015 at 5:31 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thank you very much for this article.<br />
+I am completely new to MVC could you please show me where to put the script and how to use it.<br />
+And if you have small example of doing this i will be very thankful.<br />
+Again thank you very much please help me because i need this logic but i do not how to implement it.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-461174", "461174", "respond", "915" )' aria-label='Reply to Tarik'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-475410">
+		<article id="comment-475410" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/246ceb85b55c5c407ad090b433931271/index.html' srcset='/avatar/246ceb85b55c5c407ad090b433931271/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Progesh</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-475410/index.html"><time pubdate datetime="2015-10-22T08:49:57+00:00">October 22, 2015 at 8:49 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>This code will not work if i changed the value temporary and back to the same value. Still it show the confirm dialog. Can any one tell me how to do that</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-475410", "475410", "respond", "915" )' aria-label='Reply to Progesh'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-488474">
+		<article id="comment-488474" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/7607c975ff52694fb6c4b45ac6493059/index.html' srcset='/avatar/7607c975ff52694fb6c4b45ac6493059/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Dalee</span> on <a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-488474/index.html"><time pubdate datetime="2016-01-08T07:38:14+00:00">January 8, 2016 at 7:38 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>To fix the Same button error message, just add $(&#8216;.changed-input&#8217;).removeClass(&#8216;changed-input&#8217;); to your submit procedure. If you don&#8217;t have one, attach it to your Save button.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html' onclick='return addComment.moveForm( "comment-488474", "488474", "respond", "915" )' aria-label='Reply to Dalee'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2016/01/26/code-snippet-of-the-day-alert-users-to-changes/index.html' rel='external nofollow' class='url'>Code snippet of the day &#8211; Alert users to changes | aaroncoates.com</a></p>
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2016/01/26/code-snippet-of-the-day-alert-users-to-changes/index.html' rel='external nofollow' class='url'>Code snippet of the day &#8211; Alert users to changes &#8211; aaroncoates.com</a></p>
+	</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+					<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-491258">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='915' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='323953' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="b27c9bf421" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog">Notify me of new posts by email.</label></p><p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="53"/></p>				</form>
+					</div><!-- #respond -->
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+
+<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+
+<p>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+</p>
+<p>
+<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+</p></div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<!-- 
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p> !-->
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
+										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+						Cache Busting via Gulp.js					</a>
+									</li>
+							<li>
+										<a href="./2016/03/29/in-defense-of-es6-classes/index.html" class="bump-view" data-bump-view="tp">
+						In Defense of ES6 Classes					</a>
+									</li>
+							<li>
+										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
+									</li>
+							<li>
+										<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
+						Warn Users of Unsaved Changes with jQuery					</a>
+									</li>
+							<li>
+										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+						7 Ways to Handle Circular Dependencies in RequireJS					</a>
+									</li>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside>		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-a075fe46e63429e9502315b4671c5f7d">
+	</div>
+	<div class="grofile-hash-map-16f439a50d1b961bc8cf4c5954dcc786">
+	</div>
+	<div class="grofile-hash-map-8ecde833cf9ea4f3b14a4af5c8ebc3fd">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-2eeac1ef6a1d25f97ed7d014e875da12">
+	</div>
+	<div class="grofile-hash-map-cc74d71afd0dc04ecbabd6fa96d99166">
+	</div>
+	<div class="grofile-hash-map-17d7b4a503057da699c3c9fcd20b97ba">
+	</div>
+	<div class="grofile-hash-map-ae87567ae8e987b5399c5840b39b5726">
+	</div>
+	<div class="grofile-hash-map-246ceb85b55c5c407ad090b433931271">
+	</div>
+	<div class="grofile-hash-map-7607c975ff52694fb6c4b45ac6493059">
+	</div>
+	</div>
+		<script type="text/javascript">
+			!function(d,s,id){
+				var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';
+				if(!d.getElementById(id)){
+					js=d.createElement(s);
+					js.id=id;js.src=p+"://platform.twitter.com/widgets.js";
+					fjs.parentNode.insertBefore(js,fjs);
+				}
+			}(document,"script","twitter-wjs");
+		</script>
+		
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"http:\/\/www.bitnative.com\/2013\/08\/19\/warn-users-of-unsaved-changes-with-jquery\/":915};
+	</script>
+			<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+						<script>
+			function renderGooglePlus1() {
+				if ( 'undefined' === typeof gapi ) {
+					return;
+				}
+
+				jQuery( '.g-plus' ).each(function() {
+					var $button = jQuery( this );
+
+					if ( ! $button.data( 'gplus-rendered' ) ) {
+						gapi.plusone.render( this, {
+							href: $button.attr( 'data-href' ),
+							size: $button.attr( 'data-size' ),
+							annotation: $button.attr( 'data-annotation' )
+						});
+
+						$button.data( 'gplus-rendered', true );
+					}
+				});
+			}
+
+			(function() {
+				var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+				po.src = '/js/plusone.js';
+				po.innerHTML = '{"parsetags": "explicit"}';
+				po.onload = renderGooglePlus1;
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			})();
+
+			jQuery( document.body ).on( 'post-load', renderGooglePlus1 );
+			</script>
+					<script type="text/javascript">
+			var windowOpen;
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				if ( 'undefined' !== typeof windowOpen ){ // If there's another sharing window open, close it.
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<div id="fb-root"></div>
+			<script>(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = '//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=249643311490&version=v2.3'; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+			<script>
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( 'undefined' !== typeof FB ) {
+					FB.XFBML.parse();
+				}
+			} );
+			</script>
+			<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '//platform.linkedin.com/in.js?async=true', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/?replytocom=323953" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="email" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="email" name="source_email" id="source_email" value="" />
+
+						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
+			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='./e-201613.js' async defer></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:3.9.4',blog:'41843988',post:'915',tz:'-5',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '915' ]);
+</script>
+<script type="text/javascript" src="//s3.amazonaws.com/scripts.hellobar.com/1f59ac330c27450e0305d7d04f6da2252a97a006.js"></script>
+</body>
+</html>

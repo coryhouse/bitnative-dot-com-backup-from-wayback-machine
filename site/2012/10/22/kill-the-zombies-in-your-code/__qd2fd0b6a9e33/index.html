@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" dir="ltr" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" dir="ltr" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" dir="ltr" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html dir="ltr" lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Kill the Zombies in Your Code | BitNative</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Kill the Zombies in Your Code Comments Feed" href="./2012/10/22/kill-the-zombies-in-your-code/feed/index.html" />
+<link rel='stylesheet' id='fb_data_style-css'  href='./wp-content/plugins/feedburner-form/control/fbstyle.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-widgets-css'  href='./wp-content/plugins/jetpack/modules/widgets/widgets.css' type='text/css' media='all' />
+<link rel='stylesheet' id='sharedaddy-css'  href='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/comment-reply.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='How RESTful is Your API?' href='./2012/08/26/how-restful-is-your-api/index.html' />
+<link rel='next' title='Are You a Resume&#8217; Driven Developer?' href='./2013/02/26/are-you-a-resume-driven-developer/index.html' />
+<meta name="generator" content="WordPress 3.4.2" />
+<link rel='canonical' href='./2012/10/22/kill-the-zombies-in-your-code/index.html' />
+<link rel='shortlink' href='./p2Pzx2-3B/index.html' />
+
+	<meta name="now-reading-version" content="4.4.3" />
+	
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Kill the Zombies in Your Code" />
+<meta property="og:url" content="/2012/10/22/kill-the-zombies-in-your-code/index.html" />
+<meta property="og:description" content="With Halloween nearly upon us, it seems appropriate to discuss a widespread problem in software development: zombie code. Nearly every codebase I work with is littered with small chunks or large sw..." />
+<meta property="og:site_name" content="BitNative" />
+<meta property="og:image" content="/images/zombie-by-aeviin-on-flickr.jpg" />
+<meta property="og:image" content="/images/nyt.jpg" />
+<meta property="og:image" content="/images/taped-switch.jpg" />
+	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-image: url("./wp-content/uploads/2012/08/low_contrast_linen.png"); background-repeat: repeat; background-position: top left; background-attachment: fixed; }
+</style>
+		<link rel="stylesheet" type="text/css" href="./index.html" />
+		</head>
+
+<body class="single single-post postid-223 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Clean Code by Cory House</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html" title="Home">Home</a></li><li class="page_item page-item-25"><a href="./portfolio/index.html">Portfolio</a></li><li class="page_item page-item-36"><a href="./reading-list/index.html">Reading</a></li><li class="page_item page-item-23"><a href="./presentations/index.html">Presentations</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-223" class="post-223 post type-post status-publish format-standard hentry category-clean-code tag-clean-code tag-comments tag-signal-to-noise tag-technical-debt">
+	<header class="entry-header">
+		<h1 class="entry-title">Kill the Zombies in Your Code</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2012/10/22/kill-the-zombies-in-your-code/index.html" title="10:00 pm" rel="bookmark"><time class="entry-date" datetime="2012-10-22T22:00:41+00:00" pubdate>October 22, 2012</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>With Halloween nearly upon us, it seems appropriate to discuss a widespread problem in software development: zombie code. Nearly every codebase I work with is littered with small chunks or large swaths of commented out code. <strong>This is zombie Code.</strong></p>
+<p><code>//Turning this feature off for now. Jimmy was clearly drinking when he wrote this.<br />
+//Imagine horrible crimes against code here...but at least it's commented out...</code></p>
+<p>So why call it zombie code? Well, zombies aren&#8217;t really dead. As horror movies have taught us, though zombies appear to be dead, they&#8217;re still alive enough to haunt us. In the same way, zombie code straddles the line between alive and dead&#8230;just waiting for a chance to ruin your day. Commented out code is alive because it&#8217;s in the current codebase. Programmers interact with it during maintenance and refactoring, often by simply scrolling quickly past or stumbling across it in a keyword search. But the code is also dead because it&#8217;s not executed in production. Thus, it&#8217;s a zombie that should be buried, pronto.</p>
+<h2>Today&#8217;s Code Never Really Dies</h2>
+<p>I propose there are two root causes for the ongoing scourge of zombie code: Laziness and risk aversion. Lazy developers get attached to code. They lack the strength of conviction and sense of purpose required to delete unnecessary code, so they hoard it in comments instead where it can live to haunt another day. Code must be deleted regularly because great developers know that <a href="./articles/2007/04/16/code-is-a-liability/index.html" title="Code is a Liability" target="_blank">code is a liability</a>. Less is more. And yes, <strong>commented out code is still code</strong>.</p>
+<p>Lazy developers may argue that they comment out code &#8220;just in case&#8221; it might be useful to someone later. This does us all a disservice. It speaks to risk aversion and a lack of appreciation for the benefits of source control. With source control, deleted code never really dies. It&#8217;s merely buried alive. Thus, commenting out code is weak sauce. </p>
+<p><img src="./images/zombie-by-aeviin-on-flickr.jpg" alt="Zombie - By aeviin on Flickr" /></p>
+<p>Commented out code is just as useless to the application as deleted code. Straddling the fence creates technical debt in the form of zombie code that will haunt your team later. Be decisive. Delete it.</p>
+<h2>Improved Signal To Noise</h2>
+<p>When writing code, we must strive to keep our signal to noise as high as possible. This aids in comprehension, speeds reading, and helps protect us from creating buggy code due to misunderstanding. Zombie code is directly opposed to comprehension. It slows reading and maintenance because less actual production code is on the screen at any given time. It&#8217;s visual noise because it&#8217;s unclear if one should read it at all. For some reason we often accept this compromise as developers, but we&#8217;d never accept such sloppiness in the real world. Imagine if the New York Times looked like this.</p>
+<p><img src="./images/nyt.jpg" alt="nyt snippet commented" /></p>
+<p>Notice how reading the text doesn&#8217;t flow? The increased noise hurts comprehension. And it&#8217;s difficult to ignore the commented section even though it&#8217;s likely irrelevant, or worse misleading and incorrect. One could argue that source code isn&#8217;t the finished product, so a comparison to a finished publication is apples and oranges. But we must remember that every line of code written will be <a href="./archives/fire-your-best-people-reward-the-%22lazy%22-ones.html" title="Code is read/maintained an average of 10 times" target="_blank">read an average of ten times</a>. So yes, our readership is smaller than the Times, but it&#8217;s an important readership with a loyal following. It&#8217;s <em>us</em>. Knuth sums up this concern perfectly.</p>
+<blockquote><p>&#8220;Programming is the art of telling another human what one wants the computer to do.&#8221; Donald Knuth</p></blockquote>
+<p>Zombie code makes the story unclear. Should a programmer spend time reading the commented out code or not?</p>
+<h2>Ambiguity Hinders Debugging</h2>
+<p>Commented code creates ambiguity about whether the code should have been commented at all. Imagine you&#8217;re a maintenance programmer who stumbles across a swath of zombie code around an area where a bug has been reported. The programmer&#8217;s job is now much harder. The commented code must be read and comprehended to determine its potential impact. Was the code accidentally commented out for testing and never reverted? Perhaps the person who commented it out can be of help. Who was that? An investigation ensues. This additional ambiguity takes time to resolve and adds mental weight to what could otherwise be a simple debugging process.</p>
+<h2>Keyword Search Optimization</h2>
+<p>In larger code bases, grep/find in files can be a lifesaver for hunting down specific pieces of code. However, if the code base is littered with zombie code, chances are many hits will contain commented code. It&#8217;s just noise. And wasted time.</p>
+<h2>Simpler Refactoring</h2>
+<p>Refactoring is <a href="./watch/index.html" title="Therapeutic Refactoring" target="_blank">good for the soul</a>. We should be honoring the <a href="./wiki/index.php/The_Boy_Scout_Rule" target="_blank">boy scout rule</a> and regularly leaving the code a little better than we found it. However, when a class or method contains a chunk of zombie code, things get tricky. If I refactor this section, do I need to consider this commented out code? Will it be turned back on soon? How will it interact with my new implementation? These are questions maintenance programmers shouldn&#8217;t have to ask. </p>
+<p>Furthermore, integrated refactoring tools won&#8217;t make corresponding changes to commented out code at all. Thus, as methods, variables, and classes are renamed and signatures are changed, the commented code falls behind. When commented out code is resurrected, it&#8217;s highly likely the app won&#8217;t even compile.</p>
+<h2>Any Exceptions?</h2>
+<p>Nope. See that was easy. And definitive. One could argue &#8220;I&#8217;m commenting this section out for now because I plan to uncomment it again soon.&#8221; Okay, say you&#8217;re house-sitting. You walk in the living room and see this:</p>
+<p><img src="./images/taped-switch.jpg" alt="Taped switch" /></p>
+<p>Imagine your inner dialogue. It&#8217;s a nice house, but that&#8217;s ugly and odd. I need to turn on the light, but what&#8217;s with the tape? What would happen if I removed the tape and turned it on? You&#8217;ll likely decide to call the owner. &#8220;Oh, I put in a ceiling fan but it wobbles and crashes to the floor when I turn it on. I&#8217;ll fix it&#8230;at some point.&#8221; Yeah, sure you will. Until then, the bizarre taped switch remains. We don&#8217;t accept disabled half-baked features in our homes, why should we do so in the code we support?</p>
+<p>To clarify, commented out code is zombie code that should deleted, regardless of quality. Code is either in production, or it&#8217;s not. Zombie code sits at some scary point in between. If code is commented out, then it&#8217;s likely not done. Often a configuration switch or logic fork is needed so the code is only exercised when appropriate. Delete the code and open a ticket to assure the necessary work is completed. In that ticket, include a reference to the commit where the code was deleted. Alternatively, move the work to a dedicated branch where it should stay until fully fleshed out. In the meantime, maintenance work will not be impeded by the ambiguity.</p>
+<h2>A Mental Checklist</h2>
+<p>If you&#8217;re about to comment out code, ask yourself:</p>
+<ul>
+<li>When, if ever, would this be uncommented?</li>
+<li>Can I delete this and simply get it from source control later if necessary?</li>
+<li>Is this incomplete work that should be rolled back and worked via a branch?</li>
+<li>Is this a feature that should be enabled/disabled via configuration?</li>
+<li>Did I refactor out the need for this code?</li>
+</ul>
+<p>Let&#8217;s make this the first annual Halloween zombie code hunt. </p>
+<div class="highlight">
+<strong>Edit:</strong> There&#8217;s some great conversation on this post on <a href="./r/programming/comments/11xaxn/kill_the_zombies_in_your_code_commented_out_code/index.html" title="Reddit" target="_blank">Reddit</a>. After reading the comments, I&#8217;ve made some changes. </p>
+<ol>
+<li>I removed the paragraph on compilation times/page loads. The points were valid. Many seemed to misunderstand it as a broader mandate to remove all comments which wasn&#8217;t intended. It was a distraction from the stronger core points above.</li>
+<li><strong>I am all for commenting code</strong> where it makes sense. This post is about the problems caused by lazily commenting out <strong> buggy, incomplete, or no longer relevant source code</strong> rather than doing the right thing. Comments are helpful. Commented out source code is not.</li>
+<li>Example code is not zombie code. It’s inline documentation. But yes, unit testing/external documentation are arguably preferable alternatives.</li>
+</div>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><div class="twitter_button"><iframe allowtransparency="true" frameborder="0" scrolling="no" src="./widgets/tweet_button.html" style="width:101px; height:20px;"></iframe></div></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plusone" data-size="medium" data-callback="sharing_plusone" data-href="/2012/10/22/kill-the-zombies-in-your-code/index.html"></div></div></li><li class="share-facebook"><div class="like_button"><iframe src="./plugins/like.php" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:96px; height:21px;" allowTransparency="true"></iframe></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-tumblr"><a target="" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url("./v1/share_2.png") top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-end"></li><li class="share-email"><a rel="nofollow" class="share-email sd-button" href="./2012/10/22/kill-the-zombies-in-your-code/index.html" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2012/10/22/kill-the-zombies-in-your-code/index.html" data-counter="right"></script></div></li><li class="share-end"></li><li class="share-end"></li></ul></div></div><div class="sharing-clear"></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/clean-code/index.html" title="View all posts in Clean Code" rel="category tag">Clean Code</a> and tagged <a href="./tag/clean-code/index.html" rel="tag">Clean Code</a>, <a href="./tag/comments/index.html" rel="tag">comments</a>, <a href="./tag/signal-to-noise/index.html" rel="tag">Signal to noise</a>, <a href="./tag/technical-debt/index.html" rel="tag">Technical Debt</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2012/10/22/kill-the-zombies-in-your-code/index.html" title="Permalink to Kill the Zombies in Your Code" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-223 -->
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			14 thoughts on &ldquo;<span>Kill the Zombies in Your Code</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-309">
+		<article id="comment-309" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/500bb751ca2bc688a67ebe9d3ee14c34/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Riccardo</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-309/index.html"><time pubdate datetime="2012-10-23T08:33:23+00:00">October 23, 2012 at 8:33 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great post!<br />
+Until today, when I came across commented code I just thought &#8220;Don&#8217;t this people know how to use source control?&#8221;.<br />
+Now I know I should think much worse about them, they are actually doing serious damage around!</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-320">
+		<article id="comment-320" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e765dabd183329c4618ff65f1de69180/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Andres</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-320/index.html"><time pubdate datetime="2012-10-23T12:48:57+00:00">October 23, 2012 at 12:48 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>You make some good points, but you never really address any valid reasons for commenting out code. Sometimes, one does want to comment out a section of code and possibly uncomment it later. You even hint at this possibility:<br />
+&#8220;When commented out code is resurrected, it’s highly likely the app won’t even compile.&#8221;<br />
+Do you have any data or anecdotal evidence to suggest that commented out code does not get uncommented often enough to have to consider that against your arguments?</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-328">
+		<article id="comment-328" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-328/index.html"><time pubdate datetime="2012-10-23T16:10:20+00:00">October 23, 2012 at 4:10 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Andres. I see your point that I glossed over the reasons for commenting out code. </p>
+<p>If a feature is no longer necessary, obviously deletion is the proper approach. </p>
+<p>If the current implementation is buggy and must be disabled, or work was started but never finished, the code should be removed and worked in a branch.</p>
+<p>Finally, if the code shouldn&#8217;t be run now but is complete and needs to run later, then a configuration setting should be created and used to enable the feature when desired.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment odd alt depth-3" id="li-comment-370">
+		<article id="comment-370" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/6fa53387482c3f831262d20dbb372b2e/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-370/index.html"><time pubdate datetime="2012-10-24T13:50:45+00:00">October 24, 2012 at 1:50 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>There is a reason to leave some code in place but commented out: a basic implementation of an algorithm whose much more complicated optimized version appears alongside it.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment byuser comment-author-admin bypostauthor even depth-4" id="li-comment-373">
+		<article id="comment-373" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-373/index.html"><time pubdate datetime="2012-10-24T15:05:26+00:00">October 24, 2012 at 3:05 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I totally agree Phil. Example code is not zombie code. It’s inline documentation.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+	<li class="comment odd alt depth-4" id="li-comment-383">
+		<article id="comment-383" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/acd5cb154a1a8c7aaeeec6d225b6aab4/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Marc Dix</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-383/index.html"><time pubdate datetime="2012-10-25T02:10:49+00:00">October 25, 2012 at 2:10 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Even in that case the tests should be able to tell you what the algorithm does. But yes, concerning the fact that you write your code for an average of 10 people that read it in its lifetime, but that you also have to use a highly optimized version that uses up as less computing power as possible, it might be okay to show the &#8216;human readable&#8217; version in a comment above the highly optimized code.</p>
+<p>Really good point! Thank you Phil.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+	<li class="comment even thread-even depth-1" id="li-comment-326">
+		<article id="comment-326" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/acd5cb154a1a8c7aaeeec6d225b6aab4/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Marc Dix</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-326/index.html"><time pubdate datetime="2012-10-23T15:19:43+00:00">October 23, 2012 at 3:19 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good article Cory. We&#8217;re working with Git: whenever I see commented out code lines, I just delete them and commit it as &#8216;cleanup&#8217;. I also, once in a while, grep for &#8216;//&#8217; and &#8216;/*&#8217; and remove everything I find. Nobody ever complained, so I guess nobody seems to miss the code. Well, my tires are flat from time to time but&#8230; nah, just kiddin&#8217;. <img src='./wp-includes/images/smilies/icon_wink.gif' alt=';)' class='wp-smiley' /> </p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-331">
+		<article id="comment-331" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-331/index.html"><time pubdate datetime="2012-10-23T16:30:55+00:00">October 23, 2012 at 4:30 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Woah, so you flat remove all comments in code? To clarify this post isn&#8217;t against comments. I&#8217;m a believer in comments when they make sense. Or are you saying you review each search hit and only remove commented code?</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment even depth-3" id="li-comment-341">
+		<article id="comment-341" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/acd5cb154a1a8c7aaeeec6d225b6aab4/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Marc Dix</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-341/index.html"><time pubdate datetime="2012-10-24T03:07:28+00:00">October 24, 2012 at 3:07 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Of course I&#8217;m not removing all comments. If I&#8217;d like to do that, I&#8217;d use awk and remove them automatically, but that wouldn&#8217;t make much sense.</p>
+<p>Most of the time people here use the uncomment feature of their IDE to swiftly uncomment code. Detecting this is easy, because the comment has a wrong indentation. So first of all I explicitly grep for those comments (&#8216;  //&#8217;) and delete them.</p>
+<p>Then I grep for comments in general (&#8216;//&#8217; and &#8216;/*&#8217;) and, if they&#8217;re used to comment out code, I delete them as well.</p>
+<p>In case you&#8217;re interested in what I think of comments, read on:</p>
+<p>It&#8217;s pretty easy to state &#8216;comments are good, when they make sense&#8217;. Of course they are, but what makes sense &#8211; for me, for you, for other devs? It differs widely. </p>
+<p>I believe in a strict approach for such things: Comment with code,  comment with tests. If you did that and still think that you need a comment, refactor your code and try to be more expressive with your code. If you still think that you need a comment, the code might really need a comment, but it should be a comment describing WHY the code does what it does, not WHAT it does (this can be read from the code).</p>
+<p>So comments should be an exception and whenever you&#8217;re writing a comment you should have a feeling of having failed expressing with code and tests.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-4" id="li-comment-350">
+		<article id="comment-350" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-350/index.html"><time pubdate datetime="2012-10-24T08:09:41+00:00">October 24, 2012 at 8:09 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Bingo. I couldn&#8217;t agree more, especially regarding your general view on comments. I&#8217;d sum up the whole of your argument as: Strive for programming style as documentation. I agree comments are a smell and I&#8217;m currently finishing a blog post helping clarify what I mean by that. Thanks for clarifying!</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-329">
+		<article id="comment-329" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e70d3453d63c0b4609327275d237f368/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Greg Askew</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-329/index.html"><time pubdate datetime="2012-10-23T16:22:49+00:00">October 23, 2012 at 4:22 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Awesome zombie.  I just found my new pic for random embedding in long email threads.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+	<li class="comment odd alt thread-even depth-1" id="li-comment-348">
+		<article id="comment-348" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/ebfce5189677ef31c4b9a532b2bd1ffe/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-348/index.html"><time pubdate datetime="2012-10-24T07:13:23+00:00">October 24, 2012 at 7:13 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great article, it&#8217;s a practice I&#8217;ve been following since I joined my current company in April and inherited an existing ASP.NET codebase to work on.</p>
+<p>I&#8217;ve stumbled across blocks of commented-out PHP pasted into the .vb files&#8230;a true wtf.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-416">
+		<article id="comment-416" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/678dc4466407cd866688115d2f587556/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">jones1618</span> on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-416/index.html"><time pubdate datetime="2012-10-26T08:32:50+00:00">October 26, 2012 at 8:32 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>While I agree about being decisive and clear in code, your whole &#8220;signal vs. noise&#8221; argument breaks down because often (especially when working with legacy code) the commented out code provides clear signals like:</p>
+<p>// This code is a less than ideal hack/work-around but it really should be something like this&#8230;</p>
+<p>// Here&#8217;s alternative/legacy code in case the new stuff introduces problems. It&#8217;s here so you don&#8217;t have to hunt for it in version control. (You&#8217;re welcome)</p>
+<p>You&#8217;re right that you don&#8217;t need many worthless snippets of commented out code lying around but deleting them all, everywhere? No, that&#8217;s more OCD and arrogant than smart.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class='children'>
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-417">
+		<article id="comment-417" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-417/index.html"><time pubdate datetime="2012-10-26T08:51:33+00:00">October 26, 2012 at 8:51 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Regarding your first example, I actually appreciate and share your concern. As I clarified in the edit above, example code isn&#8217;t zombie code. It&#8217;s documentation. However, I disagree with your second example. Imagine how low the signal to noise becomes if no code is ever deleted and instead is commented out with a note that says &#8220;here is the old way in case you need it.&#8221; Source control is where history belongs. Cooking in a kitchen full of garbage isn&#8217;t easy or pleasant. </p>
+<p>Also, I&#8217;m definitely not advocating blindly deleting commented out code everywhere. We&#8217;re all professionals and need to use our best judgement. I&#8217;m merely outlining some guiding principles. That&#8217;s why I outlined helpful questions to ask.</p>
+</div>
+
+			<div class="reply">
+							</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li>
+</ul>
+</li>
+		</ol>
+
+		
+	
+									
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./images/cory.png" width="100" height="100" alt="Cory House Kansas City Web Developer C# .NET MVC jQuery" style="float:left; margin-right:10px;"><strong>Cory House</strong> is a web developer in Kansas City, an independent consultant, avid tech reader, conference speaker, and dev team manager. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+</div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Follow me</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./u/0/104997628038333365690/posts/index.html" target="_blank"><img src="./images/social/google-plus.png" alt="Google Plus"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<p><a href="./f/f.fbz"><img src="./images/email-icon-trans.png"> Get email when I post</a></p>
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter-2" class="widget widget_twitter"><h3 class="widget-title"><a href='./housecor/index.html'>Recent Tweets</a></h3><ul class='tweets'>
+			<li>
+				When in Doubt, Iterate Faster. Love it. <a href="./When-in-Doubt-Iterate-Faster/index.html"> softwaredev.quora.com/When-in-Doubt-…</a> <a href='./search/index.html'>#agile</a> <a href='./search/index.html'>#lean</a> 				<a href="./housecor/statuses/309517274862206976/index.html" class="timesince">3&nbsp;days&nbsp;ago</a>
+			</li>
+
+			
+			<li>
+				Who would have thought Amazon&#039;s mega dropdown uses algebra for a snappy <a href='./search/index.html'>#UI</a>? Slick. <a href="./post/44698559168/breaking-down-amazons-mega-dropdown/index.html"> bjk5.com/post/446985591…</a> 				<a href="./housecor/statuses/309341682602741760/index.html" class="timesince">3&nbsp;days&nbsp;ago</a>
+			</li>
+
+			
+			<li>
+				Blogged: Are you a resume driven developer? <a href="./2013/02/26/are-you-a-resume-driven-developer/index.html"> bitnative.com/2013/02/26/are…</a> 				<a href="./housecor/statuses/307849956872577024/index.html" class="timesince">1&nbsp;week&nbsp;ago</a>
+			</li>
+
+			</ul></aside>		<aside id="recent-posts-2" class="widget widget_recent_entries">		<h3 class="widget-title">Recent Posts</h3>		<ul>
+				<li><a href="./2013/02/26/are-you-a-resume-driven-developer/index.html" title="Are You a Resume&#8217; Driven Developer?">Are You a Resume&#8217; Driven Developer?</a></li>
+				<li><a href="./2012/10/22/kill-the-zombies-in-your-code/index.html" title="Kill the Zombies in Your Code">Kill the Zombies in Your Code</a></li>
+				<li><a href="./2012/08/26/how-restful-is-your-api/index.html" title="How RESTful is Your API?">How RESTful is Your API?</a></li>
+				<li><a href="./2012/05/22/prototype-driven-development/index.html" title="The Joy of Prototype Driven Development">The Joy of Prototype Driven Development</a></li>
+				<li><a href="./2012/05/01/locate-current-file-in-solution-explorer/index.html" title="Visual Studio Tip: Locate Current File in Solution Explorer on Demand">Visual Studio Tip: Locate Current File in Solution Explorer on Demand</a></li>
+				</ul>
+		</aside><aside id="recent-comments-2" class="widget widget_recent_comments"><h3 class="widget-title">Recent Comments</h3><ul id="recentcomments"><li class="recentcomments"><a href='./a> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-417/index.html">Kill the Zombies in Your Code</a></li><li class="recentcomments">jones1618 on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-416/index.html">Kill the Zombies in Your Code</a></li><li class="recentcomments">Marc Dix on <a href="./2012/10/22/kill-the-zombies-in-your-code/#comment-383/index.html">Kill the Zombies in Your Code</a></li><li class="recentcomments"><a href='./a> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-373/index.html">Kill the Zombies in Your Code</a></li><li class="recentcomments"><a href='./a> on <a href=/index.html"/2012/10/22/kill-the-zombies-in-your-code/#comment-370/index.html">Kill the Zombies in Your Code</a></li></ul></aside><aside id="reading-2" class="widget widget_reading"><h3 class="widget-title">Now Reading</h3>
+	<!-- ISBN: 032154420X -->
+		<div class='currentlyreading' id='currenlyreading-ISBN032154420X'>
+			<a href='./books/index.html'><img class='currentlyreading' id='currenlyreading-ISBN032154420X-img' style='-moz-box-shadow: #CCC 5px 5px 5px; -webkit-box-shadow: #CCC 5px 5px 5px; -khtml-box-shadow: #CCC 5px 5px 5px; box-shadow: #CCC 5px 5px 5px;' src='./books/index.html' alt='ISBN: 032154420X' title='ISBN: 032154420X'/></a>
+		</div>
+</aside><aside id="linkcat-2" class="widget widget_links"><h3 class="widget-title">Blogroll</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="./a></li>
+<li><a href=/index.html"./index.html" title="Dodgy Coder Blog" target="_blank">Dodgy Coder</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/b/ericlippert/index.html" title="Eric Lippert&#8217;s Blog" target="_blank">Fabulous Adventures in Coding</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/articles.html" title="Essays by Paul Graham" target="_blank">Paul Graham</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/scottgu/index.html" title="Scott Guthrie&#8217;s Blog">Scott Guthrie</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/svn/index.html" title="37Signals blog">Signal vs. Noise</a></li>
+<li><a href="./index.html" title="Ted Dziuba&#8217;s Blog" target="_blank">Ted Dziuba</a></li>
+
+	</ul>
+</aside>
+		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy;2013 Cory House</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-500bb751ca2bc688a67ebe9d3ee14c34">
+	</div>
+	<div class="grofile-hash-map-e765dabd183329c4618ff65f1de69180">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-6fa53387482c3f831262d20dbb372b2e">
+	</div>
+	<div class="grofile-hash-map-acd5cb154a1a8c7aaeeec6d225b6aab4">
+	</div>
+	<div class="grofile-hash-map-e70d3453d63c0b4609327275d237f368">
+	</div>
+	<div class="grofile-hash-map-ebfce5189677ef31c4b9a532b2bd1ffe">
+	</div>
+	<div class="grofile-hash-map-678dc4466407cd866688115d2f587556">
+	</div>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+		<script type="text/javascript" charset="utf-8">
+		jQuery(document).ready(function(){
+			jQuery( 'a.share-twitter' ).click(function(){
+				window.open( jQuery(this).attr( 'href' ), 'wpcomtwitter', 'menubar=1,resizable=1,width=600,height=350' );
+				return false;
+			});
+		});
+		</script>
+					<script type="text/javascript" charset="utf-8">
+				function sharing_plusone( obj ) { 
+					jQuery.ajax( {
+						url: '/2012/10/22/kill-the-zombies-in-your-code/index.html',
+						type: 'POST',
+						data: obj
+					} );
+				}
+			</script>
+			<script type="text/javascript" src="./js/plusone.js"></script> 		<script type="text/javascript" charset="utf-8">
+		jQuery(document).ready(function(){
+			jQuery( 'a.share-facebook' ).click(function(){
+				window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<script type="text/javascript" src="./v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="text" name="target_email" id="target_email" value="" />
+			
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+				
+				<label for="source_email">Your Email Address</label>
+				<input type="text" name="source_email" id="source_email" value="" />
+
+						
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a href="#cancel" class="sharing_cancel">Cancel</a>
+			
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+			
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type="text/javascript" src="//platform.linkedin.com/in.js"></script><script type='text/javascript' src='./widgets.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+
+	<script src="./e-201310.js" type="text/javascript"></script>
+	<script type="text/javascript">
+	st_go({v:'ext',j:'1:2.0.4',blog:'41843988',post:'223',tz:'-6'});
+	var load_cmc = function(){linktracker_init(41843988,223,2);};
+	if ( typeof addLoadEvent != 'undefined' ) addLoadEvent(load_cmc);
+	else load_cmc();
+	</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://www.bitnative.com/wp-sitemap.xml
+
+Sitemap: https://www.bitnative.com/sitemap.xml

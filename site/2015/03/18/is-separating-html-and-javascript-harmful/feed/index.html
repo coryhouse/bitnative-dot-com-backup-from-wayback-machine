@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="/rss/1.0/modules/content/index.html"
+	xmlns:dc="/dc/elements/1.1/index.html"
+	xmlns:atom="/2005/Atom/index.html"
+	xmlns:sy="/rss/1.0/modules/syndication/index.html"
+	
+	xmlns:georss="/georss/index.html"
+	xmlns:geo="/2003/01/geo/wgs84_pos#/index.html"
+	
+	>
+<channel>
+	<title>
+	Comments on: Is Separating HTML and JavaScript Harmful?	</title>
+	<atom:link href="./2015/03/18/is-separating-html-and-javascript-harmful/feed/index.html" rel="self" type="application/rss+xml" />
+	<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/</link>
+	<description></description>
+	<lastBuildDate>Wed, 27 Jan 2016 12:55:42 +0000</lastBuildDate>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.5.3</generator>
+	<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-489701</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Wed, 27 Jan 2016 12:55:42 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-489701</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-489658&quot;&gt;Steve&lt;/a&gt;.
+
+&quot;HTML should work without javascript&quot;
+
+React can indeed do so by being rendered first on the server (Isomorphically/Universally). When done so, no accessibility is sacrificed. That said, the choice to support people running without JS is up to the business. Utilizing progressive enhancement techniques is far from free. For many applications that sit behind a login, supporting those with JS off doesn&#039;t pay off enough to justify the cost. And despite your claim, separating HTML doesn&#039;t speed the dev process. Quite the opposite - One must carefully keep the HTML and JS in sync without a strongly typed interface which leads to higher mental load and cryptic run-time failures. In a new world that is embracing component-based decomposition, splitting on technologies for work sharing purposes no longer makes sense.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2015/03/18/is-separating-html-and-javascript-harmful/#comment-489658/index.html">Steve</a>.</p>
+<p>&#8220;HTML should work without javascript&#8221;</p>
+<p>React can indeed do so by being rendered first on the server (Isomorphically/Universally). When done so, no accessibility is sacrificed. That said, the choice to support people running without JS is up to the business. Utilizing progressive enhancement techniques is far from free. For many applications that sit behind a login, supporting those with JS off doesn&#8217;t pay off enough to justify the cost. And despite your claim, separating HTML doesn&#8217;t speed the dev process. Quite the opposite &#8211; One must carefully keep the HTML and JS in sync without a strongly typed interface which leads to higher mental load and cryptic run-time failures. In a new world that is embracing component-based decomposition, splitting on technologies for work sharing purposes no longer makes sense.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Steve		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-489658</link>
+
+		<dc:creator><![CDATA[Steve]]></dc:creator>
+		<pubDate>Tue, 26 Jan 2016 10:04:15 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-489658</guid>
+
+					<description><![CDATA[Hi
+
+I think you have really made a valid point about html and javascript are intertwined. I love your article, from the beginning and right up to this line. &quot;Contrast this experience with React&quot;. The rest unfortunately I believe is misguided. 
+
+HTML should work without javascript, and that is more important than the problem of dealing with some modifications of html and javascript manipulation.I will tell you why:
+
+There are two advantages to this. 
+1) It automatically makes the site mostly accessible (disclaimer - most, not all ). Reducing extra aria, reducing extra accessible data information and updates, simplifying the architecture. 
+2) It speeds up the development process, and this can be an expensive time. None javascripters, ba&#039;s, project managers, simpler automation scripts, and any other user can follow the happy path journey of the website during development and not to be blocked by unfinished javascript. (Note: Unfinished is pretty much most of the development phase , through regular updates, change requests, edgecases etc). 
+
+That is why javascript is separated from it and that is why it became popular to separate the technologies.
+
+Now though, with the introduction of data binding, we have an additional problem. There are many frameworks that exist now - and that means more learning, and less time being good at the thing we knew how to do - fluency in javascript, and fluency in dom manipulation and fluency in styling.]]></description>
+			<content:encoded><![CDATA[<p>Hi</p>
+<p>I think you have really made a valid point about html and javascript are intertwined. I love your article, from the beginning and right up to this line. &#8220;Contrast this experience with React&#8221;. The rest unfortunately I believe is misguided. </p>
+<p>HTML should work without javascript, and that is more important than the problem of dealing with some modifications of html and javascript manipulation.I will tell you why:</p>
+<p>There are two advantages to this.<br />
+1) It automatically makes the site mostly accessible (disclaimer &#8211; most, not all ). Reducing extra aria, reducing extra accessible data information and updates, simplifying the architecture.<br />
+2) It speeds up the development process, and this can be an expensive time. None javascripters, ba&#8217;s, project managers, simpler automation scripts, and any other user can follow the happy path journey of the website during development and not to be blocked by unfinished javascript. (Note: Unfinished is pretty much most of the development phase , through regular updates, change requests, edgecases etc). </p>
+<p>That is why javascript is separated from it and that is why it became popular to separate the technologies.</p>
+<p>Now though, with the introduction of data binding, we have an additional problem. There are many frameworks that exist now &#8211; and that means more learning, and less time being good at the thing we knew how to do &#8211; fluency in javascript, and fluency in dom manipulation and fluency in styling.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-456315</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2015 21:32:22 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-456315</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-456098&quot;&gt;Mike&lt;/a&gt;.
+
+With React, separation of concerns is provided at the component level. Each component is autonomous and provides a clear interface. I find component-based decomposition more useful because the separate HTML and JS files in other frameworks must move in lockstep anyway.
+
+Regarding reuse, well designed components are of course reusable. And you could enjoy the same &quot;viewmodel&quot; or &quot;view&quot; reuse via React if desired.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2015/03/18/is-separating-html-and-javascript-harmful/#comment-456098/index.html">Mike</a>.</p>
+<p>With React, separation of concerns is provided at the component level. Each component is autonomous and provides a clear interface. I find component-based decomposition more useful because the separate HTML and JS files in other frameworks must move in lockstep anyway.</p>
+<p>Regarding reuse, well designed components are of course reusable. And you could enjoy the same &#8220;viewmodel&#8221; or &#8220;view&#8221; reuse via React if desired.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Mike		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-456098</link>
+
+		<dc:creator><![CDATA[Mike]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2015 11:15:19 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-456098</guid>
+
+					<description><![CDATA[How could &quot;having the model and markup in the same file be preferable&quot;?
+
+Why reinvent and break the already existing separation of concerns given by HTML and JS?
+
+What about reusability and extensibility?
+What if I want to reuse a view-model for a different view or extend an existing view-model and use it for a different view?]]></description>
+			<content:encoded><![CDATA[<p>How could &#8220;having the model and markup in the same file be preferable&#8221;?</p>
+<p>Why reinvent and break the already existing separation of concerns given by HTML and JS?</p>
+<p>What about reusability and extensibility?<br />
+What if I want to reuse a view-model for a different view or extend an existing view-model and use it for a different view?</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-331994</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Sat, 21 Mar 2015 12:45:05 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-331994</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-331839&quot;&gt;Thomas Eyde&lt;/a&gt;.
+
+Since JSX looks almost identical to HTML, I don&#039;t see a big problem. While you&#039;re sharing a common concern, I&#039;ve already read accounts of devs working with designers who had no issues training the designers on the minor differences. In KO and Angular designers have to understand proprietary tags such as ng-repeat and data-repeat, etc. In React, they have to understand class is now className, and for is HtmlFor. It&#039;s a pretty shallow learning curve on either side.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2015/03/18/is-separating-html-and-javascript-harmful/#comment-331839/index.html">Thomas Eyde</a>.</p>
+<p>Since JSX looks almost identical to HTML, I don&#8217;t see a big problem. While you&#8217;re sharing a common concern, I&#8217;ve already read accounts of devs working with designers who had no issues training the designers on the minor differences. In KO and Angular designers have to understand proprietary tags such as ng-repeat and data-repeat, etc. In React, they have to understand class is now className, and for is HtmlFor. It&#8217;s a pretty shallow learning curve on either side.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Cory House		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-331993</link>
+
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Sat, 21 Mar 2015 12:41:15 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-331993</guid>
+
+					<description><![CDATA[In reply to &lt;a href=&quot;https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-330058&quot;&gt;Charles Cooper&lt;/a&gt;.
+
+Thanks for the comment. I agree that the KO data-binding pattern is effective and works well. I&#039;ve just found that having the model and markup in the same file is preferable for reasons outlined above.]]></description>
+			<content:encoded><![CDATA[<p>In reply to <a href="./2015/03/18/is-separating-html-and-javascript-harmful/#comment-330058/index.html">Charles Cooper</a>.</p>
+<p>Thanks for the comment. I agree that the KO data-binding pattern is effective and works well. I&#8217;ve just found that having the model and markup in the same file is preferable for reasons outlined above.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Thomas Eyde		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-331839</link>
+
+		<dc:creator><![CDATA[Thomas Eyde]]></dc:creator>
+		<pubDate>Sat, 21 Mar 2015 08:58:42 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-331839</guid>
+
+					<description><![CDATA[But doesn&#039;t this approach break down when working with designers? 
+
+The markup is now buried in some code which is hard for designers to read. There&#039;s also a disconnect between css classes used and where they are declared. 
+
+With markup and code in separate files, I can open them in two windows and position them side by side. I can&#039;t do that when they are in the same file.
+
+I use knockout to update my html and take care to only bind to properties. Anything resembling logic is moved behind a computed property.
+
+There will always be something which need to be in sync between markup and code. The easiest fix is to keep both files next to each other. 
+
+There are many good things in React, but inlining html in code isn&#039;t one of them.]]></description>
+			<content:encoded><![CDATA[<p>But doesn&#8217;t this approach break down when working with designers? </p>
+<p>The markup is now buried in some code which is hard for designers to read. There&#8217;s also a disconnect between css classes used and where they are declared. </p>
+<p>With markup and code in separate files, I can open them in two windows and position them side by side. I can&#8217;t do that when they are in the same file.</p>
+<p>I use knockout to update my html and take care to only bind to properties. Anything resembling logic is moved behind a computed property.</p>
+<p>There will always be something which need to be in sync between markup and code. The easiest fix is to keep both files next to each other. </p>
+<p>There are many good things in React, but inlining html in code isn&#8217;t one of them.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Charles Cooper		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-330058</link>
+
+		<dc:creator><![CDATA[Charles Cooper]]></dc:creator>
+		<pubDate>Thu, 19 Mar 2015 18:06:40 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-330058</guid>
+
+					<description><![CDATA[I don&#039;t see a problem with the current usage of MVVM vis a vis Knockout et al. You can see which elements are affected in the html due to the data-bind attribute without ever looking at the js file. There&#039;s very little you need to do on a page that can&#039;t be handled using this pattern.]]></description>
+			<content:encoded><![CDATA[<p>I don&#8217;t see a problem with the current usage of MVVM vis a vis Knockout et al. You can see which elements are affected in the html due to the data-bind attribute without ever looking at the js file. There&#8217;s very little you need to do on a page that can&#8217;t be handled using this pattern.</p>
+]]></content:encoded>
+		
+			</item>
+		<item>
+		<title>
+		By: Nik		</title>
+		<link>https://www.bitnative.com/2015/03/18/is-separating-html-and-javascript-harmful/#comment-328816</link>
+
+		<dc:creator><![CDATA[Nik]]></dc:creator>
+		<pubDate>Wed, 18 Mar 2015 17:13:28 +0000</pubDate>
+		<guid isPermaLink="false">https://www.bitnative.com/?p=2461#comment-328816</guid>
+
+					<description><![CDATA[Good post Corey.
+
+JSX is interesting, and more successful in my mind because it&#039;s putting declarative markup into procedural code. Littering HTML with JavaScript was unsightly and difficult to maintain, and I think one of the motivating factors behind unobtrusive JS. Re-said: a little HTML in JS is much better than a little JS in HTML.
+
+Also of note, this isn&#039;t the first time that &quot;outside concerns&quot; were moved into imperative code. Declarative stored procs have been assimilated into C# without any consternation. The reality is, you can do it however pleases you, and that&#039;s what *really* matters.]]></description>
+			<content:encoded><![CDATA[<p>Good post Corey.</p>
+<p>JSX is interesting, and more successful in my mind because it&#8217;s putting declarative markup into procedural code. Littering HTML with JavaScript was unsightly and difficult to maintain, and I think one of the motivating factors behind unobtrusive JS. Re-said: a little HTML in JS is much better than a little JS in HTML.</p>
+<p>Also of note, this isn&#8217;t the first time that &#8220;outside concerns&#8221; were moved into imperative code. Declarative stored procs have been assimilated into C# without any consternation. The reality is, you can do it however pleases you, and that&#8217;s what *really* matters.</p>
+]]></content:encoded>
+		
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>7 Ways to Handle Circular Dependencies in RequireJS | Bitnative by Cory House</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; 7 Ways to Handle Circular Dependencies in RequireJS Comments Feed" href="./2015/02/03/circular-dependencies-in-requirejs/feed/index.html" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
+			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='crayon-theme-classic-css'  href='./wp-content/plugins/crayon-syntax-highlighter/themes/classic/classic.css' type='text/css' media='all' />
+<link rel='stylesheet' id='crayon-font-monaco-css'  href='./wp-content/plugins/crayon-syntax-highlighter/fonts/monaco.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
+var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='./index.html' href='./wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='Cache Busting via Gulp.js' href='./2015/01/25/cache-busting-via-gulp-js/index.html' />
+<link rel='next' title='Is Separating HTML and JavaScript Harmful?' href='./2015/03/18/is-separating-html-and-javascript-harmful/index.html' />
+<meta name="generator" content="WordPress 4.4.2" />
+<link rel="canonical" href="./2015/02/03/circular-dependencies-in-requirejs/index.html" />
+<link rel='shortlink' href='./p2Pzx2-Cw/index.html' />
+<meta name='robots' content='noindex,follow' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<style type='text/css'>img#wpstats{display:none}</style>	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="7 Ways to Handle Circular Dependencies in RequireJS" />
+<meta property="og:url" content="/2015/02/03/circular-dependencies-in-requirejs/index.html" />
+<meta property="og:description" content="When working with RequireJS, you&#8217;re likely to run across two modules that need to reference each other. When you create a circular reference using the standard RequireJS define statement on b…" />
+<meta property="article:published_time" content="2015-02-03T14:21:10+00:00" />
+<meta property="article:modified_time" content="2015-02-03T14:38:51+00:00" />
+<meta property="og:site_name" content="Bitnative by Cory House" />
+<meta property="og:image" content="/i/blank.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@housecor" />
+<meta name="twitter:card" content="summary" />
+
+<style id="custom-css-css">.highlight{border:1px solid #FCEFA1;background:rgba(247,219,70,0.09);padding:13px}a.pull-right{float:right;padding:10px 0 10px 10px}p{font-size:19px;line-height:1.5}</style>
+</head>
+
+<body class="single single-post postid-2388 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Rethinking Software</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-2388" class="post-2388 post type-post status-publish format-standard hentry category-architecture-2 category-javascript-2 tag-javascript tag-requirejs">
+	<header class="entry-header">
+		<h1 class="entry-title">7 Ways to Handle Circular Dependencies in RequireJS</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" title="8:21 am" rel="bookmark"><time class="entry-date" datetime="2015-02-03T08:21:10+00:00" pubdate>February 3, 2015</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>When working with RequireJS, you&#8217;re likely to run across two modules that need to reference each other. When you create a circular reference using the standard RequireJS define statement on both sides, the module that&#8217;s loaded last fails and is thus undefined. This is confusing since the syntax looks valid, but the declared dependency is ultimately undefined. Here&#8217;s a quick example of a circular dependency to clarify:</p>
+<p>Imagine you have a &#8220;user&#8221; module that references a &#8220;cart&#8221; module. The cart module needs a reference to the user module to determine where the user lives in order to calculate taxes.</p>
+<p><strong>Cart.js:</strong><br />
+<script src="./coryhouse/1f925fa4aec1d8978346.js"></script>A separate module called &#8220;user&#8221; needs a reference to &#8220;cart&#8221; in order to show a cart icon with the number of items next to it. <strong>User.js</strong><script src="./coryhouse/f93feadd6a0de6808f7c.js"></script></p>
+<p>So in this example, the cart and user modules have circular references. Thankfully, there&#8217;s a variety of ways you can handle circular references when working with RequireJS.</p>
+<h2>1. Use the Inline Require Syntax</h2>
+<p>The simplest way to handle circular references is to update one of the two modules to use the following syntax instead of the traditional dependency array approach:</p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56fd814997bbf193879425" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+var cart = require(&amp;quot;cart&amp;quot;);</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56fd814997bbf193879425-1">1</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56fd814997bbf193879425-1"><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">cart</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-e">require</span><span class="crayon-sy">(</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-v">cart</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">)</span><span class="crayon-sy">;</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0010 seconds] -->
+<p>So given the above example, you could update the cart.js module to use the inline require syntax like this:<br />
+<script src="./coryhouse/7334587ca39f67dc34d4.js"></script></p>
+<p>This approach is <a href="./docs/api.html#circular">outlined in RequireJS&#8217; documentation</a>. The advantage is it&#8217;s simple and obvious. But that&#8217;s where the benefits end.</p>
+<p>This approach hinders automated unit testing. You can&#8217;t test modules that use this pattern in isolation because the inline require syntax assumes the module has already been loaded by another module. Remember, to use this syntax the module must have already been loaded elsewhere. If it hasn&#8217;t already been loaded by another module, then RequireJS will throw an error. This leads to the other downside of this approach: It assumes that modules are loaded in a certain order. This syntax is effectively saying &#8220;Before this module can be loaded, the module that I&#8217;m referencing inline must have already been loaded.&#8221; Of course, this dependency isn&#8217;t clear until you understand the implications of this syntax. Due to these downsides, this simple approach should be avoided.</p>
+<h2>2. Utilize the Publish-Subcribe Pattern</h2>
+<p>When two modules need to communicate and interact with one another, the <a href="./en-us/magazine/hh201955.aspx" target="_blank">publish-subscribe</a> (aka pub/sub) pattern a simple and popular approach. This pattern allows two modules to interact in a loosely coupled manner by publishing and subscribing to events. When an event occurs in module a, module b is notified and can thus respond or stay in sync as desired.</p>
+<p>There are simple libraries for implementing the pub/sub pattern in various frameworks such as Knockout&#8217;s <a href="./rniemeyer/knockout-postbox/index.html">Postbox</a> and <a href="./package/angular-pubsub/index.html">Angular PubSub</a> for AngularJS, or <a href="./cowboy/jquery-tiny-pubsub/index.html">this tiny library for jQuery users</a>.</p>
+<p>The advantage of this approach is loose coupling. Two modules can interact without having any direct references to each other. This means you can test each module in isolation. However, this loose coupling comes with a cost: Changes in one module can ripple throughout the system in ways that are hard to predict. Since there&#8217;s no explicit connection between the two (or more) modules that are interacting with one another, it can be difficult to understand how and why the system responds when a given piece of data changes.</p>
+<h2>3. Pass Data into the Constructor</h2>
+<p>Often a circular reference is introduced so that some specific data in module A is available in module B. The easiest way to resolve this issue is to use approach #1 outlined above, but as we already discussed, that approach should be avoided. A superior approach is to pass the data module B desires into module B&#8217;s constructor or initialization function. This scenario assumes that module A calls module B and requires some data from module A. In this approach module A calls an initialization function on module B to pass in the necessary data. This approach honors established object-oriented principles by assuring the constructor clearly conveys the necessary parameters for instantiating the module.</p>
+<h2>4. Unify Closely Related Modules</h2>
+<p>Often a circular reference is simply a sign of a design problem. Before attempting the other approaches, consider whether the two interacting modules should be unified. The obvious advantage to this approach is it resolves a fundamental design flaw rather than masking the issue using the other approaches outlined in this post. Of course, you have to consider carefully whether unifying truly produces a superior design. Is it practical to interact with a single larger module? Does it still have a clear single responsibility? Does unifying the two modules impact the UI design? These are questions to consider before implementing this approach.</p>
+<h2>5. Pass a Function Reference into the Constructor</h2>
+<p>If module B simply needs to be able to call a method on module A, then module A can pass a reference to the desired function into the constructor of Module B. This scenario assumes module A initializes module B, so the downside is it assumes a coupling between the two modules. Any modules that initialize module B would need access to the data in module A. Thus, this approach is typically only practical when there&#8217;s a single caller to module B.</p>
+<h2>6. Move Logic / Data to One Side</h2>
+<p>In some cases the data or method that necessitates the circular reference can simply be moved to the other side. For example, consider whether the responsibilities in module A that depend upon logic in module B could simply be moved to module B. Or vice versa. Sometimes a circular reference simply stems from placing the logic in the wrong spot.</p>
+<h2>7. Create a Business Object / Service</h2>
+<p>Creating separate business objects or services is a useful way to eliminate circular dependencies as well. The two modules that rely upon the same methods can now both reference the business object instead. This eliminates the circular reference and creates a clean, simple business object that can typically be easily tested in isolation. A common scenario for this approach is when two viewmodels interact with one another. The common logic can be refactored to a business object so that they both rely on the business object instead.</p>
+<p>How do you handle circular dependencies? Chime in via the comments below.</p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2015/02/03/circular-dependencies-in-requirejs/index.html" data-text="7 Ways to Handle Circular Dependencies in RequireJS" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2015/02/03/circular-dependencies-in-requirejs/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2015/02/03/circular-dependencies-in-requirejs/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2015/02/03/circular-dependencies-in-requirejs/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2015/02/03/circular-dependencies-in-requirejs/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/architecture-2/index.html" rel="category tag">Architecture</a>, <a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a> and tagged <a href="./tag/javascript/index.html" rel="tag">JavaScript</a>, <a href="./tag/requirejs/index.html" rel="tag">requirejs</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" title="Permalink to 7 Ways to Handle Circular Dependencies in RequireJS" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-2388 -->
+   					
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p>
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			3 thoughts on &ldquo;<span>7 Ways to Handle Circular Dependencies in RequireJS</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-348246">
+		<article id="comment-348246" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/a69d9bab84c8c91d41e9aa87348c4921/index.html' srcset='/avatar/a69d9bab84c8c91d41e9aa87348c4921/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./HydTechie/index.html' rel='external nofollow' class='url'>HydTechie (@HydTechie)</a></span> on <a href="./2015/02/03/circular-dependencies-in-requirejs/#comment-348246/index.html"><time pubdate datetime="2015-04-13T04:55:01+00:00">April 13, 2015 at 4:55 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>How do we apply approach #7 on clientside (browser)?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2015/02/03/circular-dependencies-in-requirejs/index.html' onclick='return addComment.moveForm( "comment-348246", "348246", "respond", "2388" )' aria-label='Reply to HydTechie (@HydTechie)'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-348280">
+		<article id="comment-348280" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2015/02/03/circular-dependencies-in-requirejs/#comment-348280/index.html"><time pubdate datetime="2015-04-13T08:03:29+00:00">April 13, 2015 at 8:03 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good question. I simply create separate .js files for each business object. Just like business objects on the server, these files contain code that handles a specific business domain. Once the data and logic is in a single, centralized spot like this that has no dependencies on other files, then you no longer have to deal with circular references. Every other file in the system could rely upon this file since the business object itself has no dependencies. Hope that helps.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2015/02/03/circular-dependencies-in-requirejs/index.html' onclick='return addComment.moveForm( "comment-348280", "348280", "respond", "2388" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-486786">
+		<article id="comment-486786" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/4eb60148dd85e6eebdc81ae86c5946c3/index.html' srcset='/avatar/4eb60148dd85e6eebdc81ae86c5946c3/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Jens</span> on <a href="./2015/02/03/circular-dependencies-in-requirejs/#comment-486786/index.html"><time pubdate datetime="2015-12-15T13:30:11+00:00">December 15, 2015 at 1:30 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thank you. This was quite useful, to me. I currently have circular dependencies in my project and I was looking for ways to break them.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2015/02/03/circular-dependencies-in-requirejs/index.html' onclick='return addComment.moveForm( "comment-486786", "486786", "respond", "2388" )' aria-label='Reply to Jens'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+					<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-486786">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2015/02/03/circular-dependencies-in-requirejs/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='2388' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='348280' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="2f6240219b" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog">Notify me of new posts by email.</label></p><p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="117"/></p>				</form>
+					</div><!-- #respond -->
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+
+<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+
+<p>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+</p>
+<p>
+<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+</p></div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<!-- 
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p> !-->
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
+										<a href="./2016/03/29/in-defense-of-es6-classes/index.html" class="bump-view" data-bump-view="tp">
+						In Defense of ES6 Classes					</a>
+									</li>
+							<li>
+										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+						Cache Busting via Gulp.js					</a>
+									</li>
+							<li>
+										<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
+						Warn Users of Unsaved Changes with jQuery					</a>
+									</li>
+							<li>
+										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
+									</li>
+							<li>
+										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+						7 Ways to Handle Circular Dependencies in RequireJS					</a>
+									</li>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside>		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-a69d9bab84c8c91d41e9aa87348c4921">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-4eb60148dd85e6eebdc81ae86c5946c3">
+	</div>
+	</div>
+		<script type="text/javascript">
+			!function(d,s,id){
+				var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';
+				if(!d.getElementById(id)){
+					js=d.createElement(s);
+					js.id=id;js.src=p+"://platform.twitter.com/widgets.js";
+					fjs.parentNode.insertBefore(js,fjs);
+				}
+			}(document,"script","twitter-wjs");
+		</script>
+		
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"http:\/\/www.bitnative.com\/2015\/02\/03\/circular-dependencies-in-requirejs\/":2388};
+	</script>
+			<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+						<script>
+			function renderGooglePlus1() {
+				if ( 'undefined' === typeof gapi ) {
+					return;
+				}
+
+				jQuery( '.g-plus' ).each(function() {
+					var $button = jQuery( this );
+
+					if ( ! $button.data( 'gplus-rendered' ) ) {
+						gapi.plusone.render( this, {
+							href: $button.attr( 'data-href' ),
+							size: $button.attr( 'data-size' ),
+							annotation: $button.attr( 'data-annotation' )
+						});
+
+						$button.data( 'gplus-rendered', true );
+					}
+				});
+			}
+
+			(function() {
+				var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+				po.src = '/js/plusone.js';
+				po.innerHTML = '{"parsetags": "explicit"}';
+				po.onload = renderGooglePlus1;
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			})();
+
+			jQuery( document.body ).on( 'post-load', renderGooglePlus1 );
+			</script>
+					<script type="text/javascript">
+			var windowOpen;
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				if ( 'undefined' !== typeof windowOpen ){ // If there's another sharing window open, close it.
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<div id="fb-root"></div>
+			<script>(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = '//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=249643311490&version=v2.3'; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+			<script>
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( 'undefined' !== typeof FB ) {
+					FB.XFBML.parse();
+				}
+			} );
+			</script>
+			<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '//platform.linkedin.com/in.js?async=true', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2015/02/03/circular-dependencies-in-requirejs/?replytocom=348280" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="email" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="email" name="source_email" id="source_email" value="" />
+
+						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
+			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='./e-201613.js' async defer></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:3.9.4',blog:'41843988',post:'2388',tz:'-5',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '2388' ]);
+</script>
+<script type="text/javascript" src="//s3.amazonaws.com/scripts.hellobar.com/1f59ac330c27450e0305d7d04f6da2252a97a006.js"></script>
+</body>
+</html>

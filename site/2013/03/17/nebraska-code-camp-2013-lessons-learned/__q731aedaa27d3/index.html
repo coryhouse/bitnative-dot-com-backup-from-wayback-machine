@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Nebraska Code Camp 2013 &#8211; Lessons Learned | Bitnative by Cory House</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Nebraska Code Camp 2013 &#8211; Lessons Learned Comments Feed" href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/feed/index.html" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
+			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
+var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='./index.html' href='./wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='Are You a Resume&#8217; Driven Developer?' href='./2013/02/26/are-you-a-resume-driven-developer/index.html' />
+<link rel='next' title='Serializing Knockout ViewModels to JSON: Quotes matter' href='./2013/04/08/serializing-knockout-viewmodels-to-json-quotes-matter/index.html' />
+<meta name="generator" content="WordPress 4.4.2" />
+<link rel="canonical" href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" />
+<link rel='shortlink' href='./p2Pzx2-ca/index.html' />
+<meta name='robots' content='noindex,follow' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<style type='text/css'>img#wpstats{display:none}</style>	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Nebraska Code Camp 2013 &#8211; Lessons Learned" />
+<meta property="og:url" content="/2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" />
+<meta property="og:description" content="Rethinking Enterprise &#8211; Ted Neward Ted started the day off with a bang. He has a knack for pulling in interesting tidbits from other disciplines and weaving their implications into a developm…" />
+<meta property="article:published_time" content="2013-03-17T05:29:01+00:00" />
+<meta property="article:modified_time" content="2014-01-16T03:28:28+00:00" />
+<meta property="og:site_name" content="Bitnative by Cory House" />
+<meta property="og:image" content="/i/blank.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@housecor" />
+<meta name="twitter:card" content="summary" />
+
+<style id="custom-css-css">.highlight{border:1px solid #FCEFA1;background:rgba(247,219,70,0.09);padding:13px}a.pull-right{float:right;padding:10px 0 10px 10px}p{font-size:19px;line-height:1.5}</style>
+</head>
+
+<body class="single single-post postid-754 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Rethinking Software</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-754" class="post-754 post type-post status-publish format-standard hentry category-conference">
+	<header class="entry-header">
+		<h1 class="entry-title">Nebraska Code Camp 2013 &#8211; Lessons Learned</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" title="12:29 am" rel="bookmark"><time class="entry-date" datetime="2013-03-17T00:29:01+00:00" pubdate>March 17, 2013</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<h2>Rethinking Enterprise &#8211; <a href="./tedneward/index.html" title="Ted Neward" target="_blank">Ted Neward</a></h2>
+<p>Ted started the day off with a bang. He has a knack for pulling in interesting tidbits from other disciplines and weaving their implications into a development related story. In our textbooks, &#8220;the problem and its solution are never far apart.&#8221; The implication on how we think about software and big questions is simple: We tend to try solving problems using the latest technology we&#8217;ve learned. His example of coming back from training on ASP.Net MVC to hear your boss ask for a WoW clone was hilarious. </p>
+<p>The discussion on the problem with best practices really resonated with me. </p>
+<blockquote><p>Targeting best practices is a recipe for mediocrity. They&#8217;re best practices because everyone is doing them. And there&#8217;s no such thing as a best practice anyway. It&#8217;s all about context. Even breathing isn&#8217;t a best practice. Try breathing underwater!</p></blockquote>
+<p>Pro tip: If you see Ted speak, have your phone ready to take a picture of his final reference slide. After hearing his excellent &#8220;Iconoclast&#8221; keynote and KCDC 2012, I read a few of the books he referenced. The guy knows how to pick some fine dead trees. </p>
+<h2>5years6figures &#8211; <a href="./dustinson/index.html" title="Dustin Thostenson" target="_blank">Dustin Thostenson</a></h2>
+<p>Dustin&#8217;s cleverly titled session was eerily similar in a few spots to my upcoming &#8220;Becoming an Outlier&#8221; talk that I&#8217;m preparing for <a href="./a>. He used unique and colorful imagery throughout his slides and provided some great pointers for people at all stages in their career. I particularly enjoyed his insight on being independent. Dustin recommended dropping the taboo on talking money with friends &#8211; he discusses it openly with fellow indies to help each other assure their rates remain in-sync with the market. To reflect the importance of this point, he showed a slide with a pile of hamburgers on one side, and steak on the other. His point: You want to be viewed as the steak, not the hamburger, and if you don&#8217;t charge a premium price, how do they know you&#8217;re a premium product"/jprichardson/index.html" title="JP Richardson" target="_blank">JP Richardson</a></h2>
+<p>I&#8217;ve been watching screencasts on Angular over the last month, so I&#8217;ve been looking forward to seeing JP present this session. He didn&#8217;t disappoint. JP was honest that Angular is highly opinionated and requires ng- prefixes all over your markup, but that&#8217;s okay with me. Its exceedingly &#8220;magical&#8221;, but I must admit the resulting simplicity is compelling. </p>
+<p>He moved through steps in his code via a command line app that I believe he wrote. This was a really cool alternative to live coding. The results were instant, much like a cooking show that pulls cooked brownies out of the oven after merely mixing the ingredients. I also admired his use of an iPad for his notes while using his laptop to display his deck and code samples. And his example app was sufficiently real-world and extremely polished looking for a demo thanks to Twitter Bootstrap and his eye for detail. This was one of the most technically polished and code heavy presentations I&#8217;ve had the pleasure of attending. Bravo JP!</p>
+<h2>Tool or Die &#8211; <a href="./zachleat/index.html" title="Zach Leatherman" target="_blank">Zach Leatherman</a></h2>
+<p>Zach ran through a wide variety of web dev related tips and tools, focusing heavily on markup, text manipulation, and advanced CSS. I&#8217;m ashamed to admit that I&#8217;ve been using the &#8220;wrong&#8221; quotes all these years. Zach pointed out this common problem and how much using the &#8220;right&#8221; quotes improves readability. He pointed out a great option for testing in older browsers using a web app called <a href="./a>. This is a boon for poor souls like me who need a way to test IE8 on Windows8 and are cursed with a processor that doesn&#8217;t support Hyper-V. </p>
+<p>I learned Firefox re-evaluates media queries on viewport resize. Chrome doesn&#8217;t.  Firefox also shows what font was ultimately applied within Firebug. Chrome doesn&#8217;t do this either. Firefox isn&#8217;t the cool kid on the block anymore, but glad to see it continues to be competitive. Zach laid out his presentation in a unique way, relying totally on hand-made lean HTML markup that slowly blossomed as he walked us through topics. I really enjoyed this iterative and novel approach &#8211; it was the perfect choice for such a markup heavy session.</p>
+<h2>iOS Programming for the .Net Web Guy &#8211; <a href="/leebrandt/index.html" title="Lee Brandt" target="_blank">Lee Brandt</a></h2>
+<p>My compadre&#8217; (and chauffeur to Lincoln) Lee Brandt stepped into the Lion&#8217;s den by presenting to a room full of .Net devs on iOS and XCode. Lee is always fun to watch because his passion for coding and transparent demeanor. Lee contrasted various pieces of XCode with Visual Studio and walked us through explanations of Objective C&#8217;s syntax in comparison to C#. I learned XCode is wicked intimidating looking at first blush, but he pointed out that Visual Studio is no less complicated &#8211; it just hides the complexity from us initially by collapsing more panels. </p>
+<p>Lee was honest that static methods in Objective C seem to be just like C#&#8217;s, even though various confusing blog posts try to make it sound different. It&#8217;s really refreshing to see such a seasoned veteran admit to some confusion as he&#8217;s ramping up on a totally new paradigm. Thankfully someone jumped in with the answer: Static in Objective C means the method has file scope. Lee&#8217;s always eager to know the answer, and that&#8217;s how you get where he&#8217;s gotten. Years of checking your ego at the door and asking the right questions transform average devs into coding powerhouses.</p>
+<h2>Embarrassing Coupling Problem? Let&#8217;s solve that with Dependency Injection</h2>
+<p>I closed out the day by presenting my talk on DI. I received a number of great questions and feedback along the way. This was my first chance to apply various public speaking techniques I learned from <a href="./Speak-Win-Present-Power-Situation/dp/0814401570/index.html">Speak to Win</a>. This is an excellent book that&#8217;s chock full of concrete tips to improve your effectiveness as a public speaker. I focused on drastically simplifying my slides and instead focusing on good eye contact with my audience. The beauty of this approach is you can read when the audience is confused, excited, or bored and adjust accordingly. </p>
+<p>It&#8217;s a load of fun presenting to such an engaged audience. I was really excited to see a nearly full room of people who have never used an IoC container, but were eager to learn. I love teaching and speaking&#8230;perhaps even more than coding. Attempting to hold a crowds attention is a curious challenge, but a total rush when you succeed. And much like coding, it scales.</p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" data-text="Nebraska Code Camp 2013 - Lessons Learned" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/conference/index.html" rel="category tag">Conference</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html" title="Permalink to Nebraska Code Camp 2013 &#8211; Lessons Learned" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-754 -->
+   					
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p>
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			5 thoughts on &ldquo;<span>Nebraska Code Camp 2013 &#8211; Lessons Learned</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-1005">
+		<article id="comment-1005" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e1899004c71c7043343196103e210be3/index.html' srcset='/avatar/e1899004c71c7043343196103e210be3/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/03/17/nebraska-code-camp-2013-lessons-learned/#comment-1005/index.html"><time pubdate datetime="2013-03-17T19:03:28+00:00">March 17, 2013 at 7:03 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>“re-evaluates media queries on viewport resize”</p>
+<p>Actually that should be “re-evaluates media queries on zoom”</p>
+<p>Sorry if I misspoke!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html' onclick='return addComment.moveForm( "comment-1005", "1005", "respond", "754" )' aria-label='Reply to Zach Leatherman'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./web/tool-or-die/index.html' rel='external nofollow' class='url'>Tool or Die, A Web Developer’s Workflow</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-1011">
+		<article id="comment-1011" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/9bf4f3fd82d5f98bfa0125c6368768b9/index.html' srcset='/avatar/9bf4f3fd82d5f98bfa0125c6368768b9/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Kailash Rajwani</span> on <a href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/#comment-1011/index.html"><time pubdate datetime="2013-03-19T21:16:08+00:00">March 19, 2013 at 9:16 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Cory,</p>
+<p>I really enjoyed your presentation on DI. You presented very well all the concepts.</p>
+<p>Could you please share your presentation with us?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html' onclick='return addComment.moveForm( "comment-1011", "1011", "respond", "754" )' aria-label='Reply to Kailash Rajwani'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-1012">
+		<article id="comment-1012" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/03/17/nebraska-code-camp-2013-lessons-learned/#comment-1012/index.html"><time pubdate datetime="2013-03-19T22:43:30+00:00">March 19, 2013 at 10:43 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Kailash, I just posted links to the slides and code on the presentations page. Thanks for the feedback!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html' onclick='return addComment.moveForm( "comment-1012", "1012", "respond", "754" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-3" id="li-comment-1013">
+		<article id="comment-1013" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/9bf4f3fd82d5f98bfa0125c6368768b9/index.html' srcset='/avatar/9bf4f3fd82d5f98bfa0125c6368768b9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Kailash Rajwani</span> on <a href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/#comment-1013/index.html"><time pubdate datetime="2013-03-19T23:09:47+00:00">March 19, 2013 at 11:09 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thanks Cory.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/03/17/nebraska-code-camp-2013-lessons-learned/index.html' onclick='return addComment.moveForm( "comment-1013", "1013", "respond", "754" )' aria-label='Reply to Kailash Rajwani'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+					<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-1013">Kailash Rajwani</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2013/03/17/nebraska-code-camp-2013-lessons-learned/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='754' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='1013' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="81b9e27ca8" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog">Notify me of new posts by email.</label></p><p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="0"/></p>				</form>
+					</div><!-- #respond -->
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+
+<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+
+<p>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+</p>
+<p>
+<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+</p></div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<!-- 
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p> !-->
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
+										<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
+						Warn Users of Unsaved Changes with jQuery					</a>
+									</li>
+							<li>
+										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+						Cache Busting via Gulp.js					</a>
+									</li>
+							<li>
+										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+						7 Ways to Handle Circular Dependencies in RequireJS					</a>
+									</li>
+							<li>
+										<a href="./2013/02/26/are-you-a-resume-driven-developer/index.html" class="bump-view" data-bump-view="tp">
+						Are You a Resume&#039; Driven Developer?					</a>
+									</li>
+							<li>
+										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
+									</li>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside>		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-e1899004c71c7043343196103e210be3">
+	</div>
+	<div class="grofile-hash-map-9bf4f3fd82d5f98bfa0125c6368768b9">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	</div>
+		<script type="text/javascript">
+			!function(d,s,id){
+				var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';
+				if(!d.getElementById(id)){
+					js=d.createElement(s);
+					js.id=id;js.src=p+"://platform.twitter.com/widgets.js";
+					fjs.parentNode.insertBefore(js,fjs);
+				}
+			}(document,"script","twitter-wjs");
+		</script>
+		
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"http:\/\/www.bitnative.com\/2013\/03\/17\/nebraska-code-camp-2013-lessons-learned\/":754};
+	</script>
+			<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+						<script>
+			function renderGooglePlus1() {
+				if ( 'undefined' === typeof gapi ) {
+					return;
+				}
+
+				jQuery( '.g-plus' ).each(function() {
+					var $button = jQuery( this );
+
+					if ( ! $button.data( 'gplus-rendered' ) ) {
+						gapi.plusone.render( this, {
+							href: $button.attr( 'data-href' ),
+							size: $button.attr( 'data-size' ),
+							annotation: $button.attr( 'data-annotation' )
+						});
+
+						$button.data( 'gplus-rendered', true );
+					}
+				});
+			}
+
+			(function() {
+				var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+				po.src = '/js/plusone.js';
+				po.innerHTML = '{"parsetags": "explicit"}';
+				po.onload = renderGooglePlus1;
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			})();
+
+			jQuery( document.body ).on( 'post-load', renderGooglePlus1 );
+			</script>
+					<script type="text/javascript">
+			var windowOpen;
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				if ( 'undefined' !== typeof windowOpen ){ // If there's another sharing window open, close it.
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<div id="fb-root"></div>
+			<script>(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = '//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=249643311490&version=v2.3'; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+			<script>
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( 'undefined' !== typeof FB ) {
+					FB.XFBML.parse();
+				}
+			} );
+			</script>
+			<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '//platform.linkedin.com/in.js?async=true', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2013/03/17/nebraska-code-camp-2013-lessons-learned/?replytocom=1013" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="email" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="email" name="source_email" id="source_email" value="" />
+
+						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
+			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='./e-201615.js' async defer></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:3.9.4',blog:'41843988',post:'754',tz:'-5',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '754' ]);
+</script>
+<script type="text/javascript" src="//s3.amazonaws.com/scripts.hellobar.com/1f59ac330c27450e0305d7d04f6da2252a97a006.js"></script>
+</body>
+</html>

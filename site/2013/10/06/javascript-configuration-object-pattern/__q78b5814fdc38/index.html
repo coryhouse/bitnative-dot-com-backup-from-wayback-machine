@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>JavaScript Configuration Object Pattern: JSON Saves the Day | Bitnative by Cory House</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; JavaScript Configuration Object Pattern: JSON Saves the Day Comments Feed" href="./2013/10/06/javascript-configuration-object-pattern/feed/index.html" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
+			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='crayon-theme-classic-css'  href='./wp-content/plugins/crayon-syntax-highlighter/themes/classic/classic.css' type='text/css' media='all' />
+<link rel='stylesheet' id='crayon-font-monaco-css'  href='./wp-content/plugins/crayon-syntax-highlighter/fonts/monaco.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
+var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='./index.html' href='./wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='KnockoutJS: Maintain Input Focus While Tabbing and Rebinding' href='./2013/09/27/knockoutjs-maintain-input-focus-while-tabbing-and-rebinding/index.html' />
+<link rel='next' title='Writing Code? Know Your Boundaries.' href='./2013/10/07/writing-code-know-your-boundaries/index.html' />
+<meta name="generator" content="WordPress 4.4.2" />
+<link rel="canonical" href="./2013/10/06/javascript-configuration-object-pattern/index.html" />
+<link rel='shortlink' href='./p2Pzx2-2r/index.html' />
+<meta name='robots' content='noindex,follow' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<style type='text/css'>img#wpstats{display:none}</style>	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="JavaScript Configuration Object Pattern: JSON Saves the Day" />
+<meta property="og:url" content="/2013/10/06/javascript-configuration-object-pattern/index.html" />
+<meta property="og:description" content="So you&#8217;re building a modern web app? That means you&#8217;re likely running a variety of client-side libraries and custom business logic in JavaScript. And one of the first hurdles you run in…" />
+<meta property="article:published_time" content="2013-10-06T17:43:22+00:00" />
+<meta property="article:modified_time" content="2013-10-19T00:39:06+00:00" />
+<meta property="og:site_name" content="Bitnative by Cory House" />
+<meta property="og:image" content="/wp-content/uploads/2012/10/clean-code-banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@housecor" />
+<meta name="twitter:card" content="summary" />
+
+<style id="custom-css-css">.highlight{border:1px solid #FCEFA1;background:rgba(247,219,70,0.09);padding:13px}a.pull-right{float:right;padding:10px 0 10px 10px}p{font-size:19px;line-height:1.5}</style>
+</head>
+
+<body class="single single-post postid-151 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Rethinking Software</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-151" class="post-151 post type-post status-publish format-standard hentry category-clean-code category-javascript-2 tag-c tag-javascript tag-json">
+	<header class="entry-header">
+		<h1 class="entry-title">JavaScript Configuration Object Pattern: JSON Saves the Day</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2013/10/06/javascript-configuration-object-pattern/index.html" title="12:43 pm" rel="bookmark"><time class="entry-date" datetime="2013-10-06T12:43:22+00:00" pubdate>October 6, 2013</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>So you&#8217;re building a modern web app? That means you&#8217;re likely running a variety of client-side libraries and custom business logic in JavaScript. And one of the first hurdles you run into is &#8220;Hey, I need some data from the server injected in my JavaScript.&#8221; Some developers, when posed this problem, have an unproductive response: They start dynamically generating strings of JavaScript on the server so they can inject custom logic onto the page.</p>
+<p>No surprise. This is arguably the path of least resistance. But as we&#8217;ll see below, it&#8217;s toxic because it&#8217;s hard to maintain. And it&#8217;s not performant. And&#8230;okay, let&#8217;s hold off on the justification for a second and review a concrete example. </p>
+<h2>Injecting Server-side Data Into JavaScript</h2>
+<p>Imagine you&#8217;ve built a content management system that is run by multiple clients. Each client configures their Google Analytics Key within an admin console, which you then save to the database. Ultimately, this data needs to be injected into JavaScript. One approach is to build the entire Google Analytics script in a string on the server and inject it onto the page. It looks like this in C#:</p>
+<p></p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56de8b6532ff3179025193" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+; html-script: false ]			string googleAnalyticsScript = @&amp;quot;var _gaq = _gaq || [];
+				_gaq.push([&amp;#039;_setAccount&amp;#039;, &amp;#039;&amp;quot; + googleAnalyticsKey + @&amp;quot;&amp;#039;]);
+				_gaq.push([&amp;#039;_trackPageview&amp;#039;]);
+
+			  (function() {
+				var ga = document.createElement(&amp;#039;script&amp;#039;);
+				ga.type = &amp;#039;text/javascript&amp;#039;; ga.async = true;
+				ga.src = (&amp;#039;https:&amp;#039; == document.location.protocol ?
+				&amp;#039;https://ssl&amp;#039; : &amp;#039;http://www&amp;#039;) + &amp;#039;.google-analytics.com/ga.js&amp;#039;;
+				var s = document.getElementsByTagName(&amp;#039;script&amp;#039;)[0];
+				s.parentNode.insertBefore(ga, s);
+				})();&amp;quot;;</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-1">1</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-2">2</div><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-3">3</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-4">4</div><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-5">5</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-6">6</div><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-7">7</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-8">8</div><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-9">9</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-10">10</div><div class="crayon-num" data-line="crayon-56de8b6532ff3179025193-11">11</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6532ff3179025193-12">12</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56de8b6532ff3179025193-1"><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-v">html</span><span class="crayon-o">-</span><span class="crayon-v">script</span><span class="crayon-o">:</span><span class="crayon-h"> </span><span class="crayon-t">false</span><span class="crayon-h"> </span><span class="crayon-sy">]</span><span class="crayon-h">			</span><span class="crayon-t">string</span><span class="crayon-h"> </span><span class="crayon-v">googleAnalyticsScript</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-sy">@</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">_gaq</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-v">_gaq</span><span class="crayon-h"> </span><span class="crayon-o">||</span><span class="crayon-h"> </span><span class="crayon-sy">[</span><span class="crayon-sy">]</span><span class="crayon-sy">;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-2"><span class="crayon-h">				</span><span class="crayon-v">_gaq</span><span class="crayon-sy">.</span><span class="crayon-e">push</span><span class="crayon-sy">(</span><span class="crayon-sy">[</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;_setAccount&amp;#039;, &amp;#039;&amp;quot; + googleAnalyticsKey + @&amp;quot;&amp;#039;]);</span></div><div class="crayon-line" id="crayon-56de8b6532ff3179025193-3"><span class="crayon-h">				</span><span class="crayon-v">_gaq</span><span class="crayon-sy">.</span><span class="crayon-e">push</span><span class="crayon-sy">(</span><span class="crayon-sy">[</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;_trackPageview&amp;#039;]);</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-4">&nbsp;</div><div class="crayon-line" id="crayon-56de8b6532ff3179025193-5"><span class="crayon-h">			&nbsp;&nbsp;</span><span class="crayon-sy">(</span><span class="crayon-t">function</span><span class="crayon-sy">(</span><span class="crayon-sy">)</span><span class="crayon-h"> </span><span class="crayon-sy">{</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-6"><span class="crayon-h">				</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">ga</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-v">document</span><span class="crayon-sy">.</span><span class="crayon-e">createElement</span><span class="crayon-sy">(</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;script&amp;#039;);</span></div><div class="crayon-line" id="crayon-56de8b6532ff3179025193-7"><span class="crayon-h">				</span><span class="crayon-v">ga</span><span class="crayon-sy">.</span><span class="crayon-v">type</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;text/javascript&amp;#039;; ga.async = true;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-8"><span class="crayon-h">				</span><span class="crayon-v">ga</span><span class="crayon-sy">.</span><span class="crayon-v">src</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-sy">(</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;https:&amp;#039; == document.location.protocol ?</span></div><div class="crayon-line" id="crayon-56de8b6532ff3179025193-9"><span class="crayon-h">				</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;https://ssl&amp;#039; : &amp;#039;http://www&amp;#039;) + &amp;#039;.google-analytics.com/ga.js&amp;#039;;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-10"><span class="crayon-h">				</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">s</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-v">document</span><span class="crayon-sy">.</span><span class="crayon-e">getElementsByTagName</span><span class="crayon-sy">(</span><span class="crayon-o">&amp;</span><span class="crayon-p">#039;script&amp;#039;)[0];</span></div><div class="crayon-line" id="crayon-56de8b6532ff3179025193-11"><span class="crayon-h">				</span><span class="crayon-v">s</span><span class="crayon-sy">.</span><span class="crayon-v">parentNode</span><span class="crayon-sy">.</span><span class="crayon-e">insertBefore</span><span class="crayon-sy">(</span><span class="crayon-v">ga</span><span class="crayon-sy">,</span><span class="crayon-h"> </span><span class="crayon-v">s</span><span class="crayon-sy">)</span><span class="crayon-sy">;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6532ff3179025193-12"><span class="crayon-h">				</span><span class="crayon-sy">}</span><span class="crayon-sy">)</span><span class="crayon-sy">(</span><span class="crayon-sy">)</span><span class="crayon-sy">;</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">;</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0042 seconds] -->
+<p></p>
+<p>Note how hard this is to read. Since the entire script is now stored in a string on the server, it&#8217;s a wall of text with no code coloring except for the googleAnalyticsKey variable that&#8217;s being injected into the script. There&#8217;s a variety of other issues with this approach that we&#8217;ll get to shortly. </p>
+<h2>Configuration Object Pattern</h2>
+<p>Thankfully, a much cleaner option exists using what I call the <strong>JavaScript configuration object pattern</strong>. Begin by placing the static JavaScript in a .js file. Use variables as placeholders for any dynamic data:</p>
+<p>[pageview url=&#8221;http://jsfiddle.net/housecor/KfZL3/embedded/js&#8221; height=&#8221;245&#8243;]</p>
+<p>Note the reference to <code>websiteSetup.GoogleAnalyticsKey</code> above on line two. Where&#8217;s that data defined? We define it separately by creating a data structure on the server and serializing it to JSON using a library. As we&#8217;re about to see, this is trivial since virtually all popular programming languages have libraries for serializing objects to JSON. Let&#8217;s take a look at how we pull this off in C#.</p>
+<p>First, define a class called WebSiteSetup with the necessary properties. In this example we only need a single property to store the Google Analytics Key, but the idea scales well if you have a complex dataset to inject.</p>
+<p></p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56de8b6533014942148596" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+; html-script: false ]	public class WebsiteSetup
+	{
+		public string GoogleAnalyticsKey;
+	}</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56de8b6533014942148596-1">1</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533014942148596-2">2</div><div class="crayon-num" data-line="crayon-56de8b6533014942148596-3">3</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533014942148596-4">4</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56de8b6533014942148596-1"><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-v">html</span><span class="crayon-o">-</span><span class="crayon-v">script</span><span class="crayon-o">:</span><span class="crayon-h"> </span><span class="crayon-t">false</span><span class="crayon-h"> </span><span class="crayon-sy">]</span><span class="crayon-h">	</span><span class="crayon-m">public</span><span class="crayon-h"> </span><span class="crayon-t">class</span><span class="crayon-h"> </span><span class="crayon-e">WebsiteSetup</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533014942148596-2"><span class="crayon-h">	</span><span class="crayon-sy">{</span></div><div class="crayon-line" id="crayon-56de8b6533014942148596-3"><span class="crayon-h">		</span><span class="crayon-m">public</span><span class="crayon-h"> </span><span class="crayon-t">string</span><span class="crayon-h"> </span><span class="crayon-v">GoogleAnalyticsKey</span><span class="crayon-sy">;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533014942148596-4"><span class="crayon-h">	</span><span class="crayon-sy">}</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0015 seconds] -->
+<p></p>
+<p>Alternatively, in C# you could simply serialize an anonymous type. And with a single value like this that arguably makes the most sense.</p>
+<p>Once you&#8217;ve defined your type, use a JSON serialization library on the server to convert an instance of this type into JSON. In C#, there are <a href="./index.html" title="JSON serialization libraries" target="_blank">many JSON serialization libraries</a> but in this example I&#8217;ll use <a href="./en-us/library/system.web.script.serialization.javascriptserializer.aspx" title="JavaScriptSerializer class" target="_blank">JavaScriptSerializer </a>since it&#8217;s shipped with the .NET framework.</p>
+<p></p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56de8b6533022956484612" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+; html-script: false ]			var websiteSetup = new WebsiteSetup()
+			{
+				GoogleAnalyticsKey = &amp;quot;GoogleAnalyticsKeyFromDatabaseSetHere&amp;quot;
+			};
+
+			var json = new JavaScriptSerializer().Serialize(websiteSetup);</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56de8b6533022956484612-1">1</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533022956484612-2">2</div><div class="crayon-num" data-line="crayon-56de8b6533022956484612-3">3</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533022956484612-4">4</div><div class="crayon-num" data-line="crayon-56de8b6533022956484612-5">5</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533022956484612-6">6</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56de8b6533022956484612-1"><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-v">html</span><span class="crayon-o">-</span><span class="crayon-v">script</span><span class="crayon-o">:</span><span class="crayon-h"> </span><span class="crayon-t">false</span><span class="crayon-h"> </span><span class="crayon-sy">]</span><span class="crayon-h">			</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">websiteSetup</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-r">new</span><span class="crayon-h"> </span><span class="crayon-e">WebsiteSetup</span><span class="crayon-sy">(</span><span class="crayon-sy">)</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533022956484612-2"><span class="crayon-h">			</span><span class="crayon-sy">{</span></div><div class="crayon-line" id="crayon-56de8b6533022956484612-3"><span class="crayon-h">				</span><span class="crayon-v">GoogleAnalyticsKey</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-v">GoogleAnalyticsKeyFromDatabaseSetHere</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533022956484612-4"><span class="crayon-h">			</span><span class="crayon-sy">}</span><span class="crayon-sy">;</span></div><div class="crayon-line" id="crayon-56de8b6533022956484612-5">&nbsp;</div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533022956484612-6"><span class="crayon-h">			</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">json</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-r">new</span><span class="crayon-h"> </span><span class="crayon-e">JavaScriptSerializer</span><span class="crayon-sy">(</span><span class="crayon-sy">)</span><span class="crayon-sy">.</span><span class="crayon-e">Serialize</span><span class="crayon-sy">(</span><span class="crayon-v">websiteSetup</span><span class="crayon-sy">)</span><span class="crayon-sy">;</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0020 seconds] -->
+<p></p>
+<p>The snippet above will generate the following JSON string:</p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56de8b653302d908927786" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+; html-script: false ]&amp;quot;{\&amp;quot;GoogleAnalyticsKey\&amp;quot;:\&amp;quot;GoogleAnalyticsIdFromDatabaseSetHere\&amp;quot;}&amp;quot;</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56de8b653302d908927786-1">1</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56de8b653302d908927786-1"><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-v">html</span><span class="crayon-o">-</span><span class="crayon-v">script</span><span class="crayon-o">:</span><span class="crayon-h"> </span><span class="crayon-t">false</span><span class="crayon-h"> </span><span class="crayon-sy">]</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">{</span><span class="crayon-sy">\</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-v">GoogleAnalyticsKey</span><span class="crayon-sy">\</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-o">:</span><span class="crayon-sy">\</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-v">GoogleAnalyticsIdFromDatabaseSetHere</span><span class="crayon-sy">\</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">}</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0013 seconds] -->
+<p></p>
+<p>Now it&#8217;s just a matter of injecting this string into the head of your page. This piece will vary depending on your server-side technology, but in ASP.NET WebForms you&#8217;d do something like this:</p>
+<p></p><!-- Crayon Syntax Highlighter v_2.7.2_beta -->
+
+		<div id="crayon-56de8b6533038641595392" class="crayon-syntax crayon-theme-classic crayon-font-monaco crayon-os-pc print-yes notranslate" data-settings=" minimize scroll-mouseover" style=" margin-top: 12px; margin-bottom: 12px; font-size: 12px !important; line-height: 15px !important;">
+		
+			<div class="crayon-toolbar" data-settings=" mouseover overlay hide delay" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><span class="crayon-title"></span>
+			<div class="crayon-tools" style="font-size: 12px !important;height: 18px !important; line-height: 18px !important;"><div class="crayon-button crayon-nums-button" title="Toggle Line Numbers"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-plain-button" title="Toggle Plain Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-wrap-button" title="Toggle Line Wrap"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-expand-button" title="Expand Code"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-copy-button" title="Copy"><div class="crayon-button-icon"></div></div><div class="crayon-button crayon-popup-button" title="Open Code In New Window"><div class="crayon-button-icon"></div></div></div></div>
+			<div class="crayon-info" style="min-height: 16.8px !important; line-height: 16.8px !important;"></div>
+			<div class="crayon-plain-wrap"><textarea wrap="soft" class="crayon-plain print-no" data-settings="dblclick" readonly style="-moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4; font-size: 12px !important; line-height: 15px !important;">
+; html-script: false ]			var websiteSetup = &amp;quot;var websiteSetup = &amp;quot; + json + &amp;quot;;&amp;quot;;
+			Page.ClientScript.RegisterClientScriptBlock(this.GetType(), &amp;quot;WebSiteSetupScript&amp;quot;, websiteSetup, true);</textarea></div>
+			<div class="crayon-main" style="">
+				<table class="crayon-table">
+					<tr class="crayon-row">
+				<td class="crayon-nums " data-settings="show">
+					<div class="crayon-nums-content" style="font-size: 12px !important; line-height: 15px !important;"><div class="crayon-num" data-line="crayon-56de8b6533038641595392-1">1</div><div class="crayon-num crayon-striped-num" data-line="crayon-56de8b6533038641595392-2">2</div></div>
+				</td>
+						<td class="crayon-code"><div class="crayon-pre" style="font-size: 12px !important; line-height: 15px !important; -moz-tab-size:4; -o-tab-size:4; -webkit-tab-size:4; tab-size:4;"><div class="crayon-line" id="crayon-56de8b6533038641595392-1"><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-v">html</span><span class="crayon-o">-</span><span class="crayon-v">script</span><span class="crayon-o">:</span><span class="crayon-h"> </span><span class="crayon-t">false</span><span class="crayon-h"> </span><span class="crayon-sy">]</span><span class="crayon-h">			</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">websiteSetup</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-t">var</span><span class="crayon-h"> </span><span class="crayon-v">websiteSetup</span><span class="crayon-h"> </span><span class="crayon-o">=</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-h"> </span><span class="crayon-o">+</span><span class="crayon-h"> </span><span class="crayon-v">json</span><span class="crayon-h"> </span><span class="crayon-o">+</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">;</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">;</span></div><div class="crayon-line crayon-striped-line" id="crayon-56de8b6533038641595392-2"><span class="crayon-h">			</span><span class="crayon-v">Page</span><span class="crayon-sy">.</span><span class="crayon-v">ClientScript</span><span class="crayon-sy">.</span><span class="crayon-e">RegisterClientScriptBlock</span><span class="crayon-sy">(</span><span class="crayon-r">this</span><span class="crayon-sy">.</span><span class="crayon-e">GetType</span><span class="crayon-sy">(</span><span class="crayon-sy">)</span><span class="crayon-sy">,</span><span class="crayon-h"> </span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-v">WebSiteSetupScript</span><span class="crayon-o">&amp;</span><span class="crayon-v">quot</span><span class="crayon-sy">;</span><span class="crayon-sy">,</span><span class="crayon-h"> </span><span class="crayon-v">websiteSetup</span><span class="crayon-sy">,</span><span class="crayon-h"> </span><span class="crayon-t">true</span><span class="crayon-sy">)</span><span class="crayon-sy">;</span></div></div></td>
+					</tr>
+				</table>
+			</div>
+		</div>
+<!-- [Format Time: 0.0023 seconds] -->
+<p></p>
+<p>The idea here is simple: inject the data that your static .js script will need into the head of your page. Just make sure this JSON is injected before your static .js script. The beauty of this approach is we&#8217;ve separated our concerns. Configuration data is separate from the definition of the static third party script. And we&#8217;ve gained many other benefits as we&#8217;ll see below.</p>
+<h2>JavaScript belongs in .JS Files</h2>
+<p>So yes, there are a few more moving parts here. And going through these extra steps to inject a single piece of data into a small script that Google provides may seem like overkill to you. But imagine you&#8217;re building client-side charts that require dozens of datapoints from the server for configuration and rendering. Then this approach really shines. </p>
+<p>Regardless, chances are you&#8217;ll need a variety of data from the server on page load for various JavaScript files. Defining a single setup object that contains all this data allows you to keep all static JavaScript within .js files. The big rule here is to <strong>stay native</strong>. By native, I mean JavaScript belongs in .js files, not some string written in a server-side language. There&#8217;s a variety of benefits to staying native by using the configuration object pattern above.</p>
+<ol>
+<li><strong>Separation of concerns</strong> &#8211; Client-side code should be written *directly* in a client-side language: JS. Avoid using a server-side language to generate JS in a string. Instead, inject dynamic JSON which should be created by serializing a server-side type with a library. This is the approach outlined above.</li>
+<li><strong>Caching </strong>&#8211; JavaScript files are cached by browsers, saving bandwidth and reducing subsequent page load times. In contrast, dynamic JS is downloaded on every server request. So strive to minimize the amount of dynamic JavaScript you send to the client by keeping static and dynamic JavaScript separate.</li>
+<li><strong>Minimizes string parsing overhead</strong> &#8211; Dynamic JavaScript requires the server to render strings of JavaScript on every page request. Rendering a small snippet of JSON that only contains the dynamic data minimizes string parsing overhead.</li>
+<li><strong>Code coloring</strong> &#8211; Note how much easier it is to read the clean native .js file than the string example we reviewed at the beginning of the post. The IDE colors variables, operators, strings, and function declarations separately which aids comprehension.</li>
+<li><strong>Syntax checking</strong> &#8211; If you make a typo writing native JavaScript, your IDE will help you out by underlining the mistake. And you can only enjoy intellisense support when writing native JavaScript in a .js file.</li>
+<li><strong>Reusable </strong>&#8211; The separate .js file makes it trivial to utilize elsewhere. JavaScript written in a string on the server-side is less likely to be reused.</li>
+<li><strong>Reduced payload</strong> &#8211; JS can be minified to save bandwidth, unified to reduce HTTP requests, and obfuscated as desired.</li>
+<li><strong>Less abstraction</strong> &#8211; Building dynamic JS via strings adds a confusing abstraction layer. The reader has to understand both the string parsing rules of the server-side language and JavaScript. This extra layer of abstraction hinders comprehension and maintenance. While the computer doesn&#8217;t mind, the maintenance programmer will certainly struggle. Remember:<br />
+<blockquote><p>Programming is the art of telling another <strong>human </strong><em> what one wants the computer to do.<br />
+Donald Knuth</p></blockquote>
+</li>
+</ol>
+<h2>StackOverflow Example</h2>
+<p>StackOverflow uses the configuration object pattern as well. Visit <a href="./a> and view source. Search for <code>StackExchange.init(</code>. They simply serialize an object to JSON so that their .JS files have the dynamic data necessary to perform the desired client-side behavior. So hey, we&#8217;re in good company here. </p>
+<h2>Clean Code is for Humans</h2>
+<p>This conversation is a sampling of the topics I cover in my <a href="/training/Courses/TableOfContents/writing-clean-code-humans/index.html" title="Clean Code: Writing Code for Humans" target="_blank">new Pluralsight course &#8220;Clean Code: Writing Code for Humans&#8221;</a>. If you&#8217;re interested in becoming a better developer and building a vocabulary for evaluating code quality, give it a look!</p>
+<p><a target="_blank" href="./training/Courses/TableOfContents/writing-clean-code-humans/index.html"><img src="./wp-content/uploads/2012/10/clean-code-banner.png" alt="Clean Code on Pluralsight" width="928" height="120" class="alignnone size-full wp-image-1136" srcset="/wp-content/uploads/2012/10/clean-code-banner-300x39.png 300w, http://www.bitnative.com/wp-content/uploads/2012/10/clean-code-banner-500x65.png 500w, http://www.bitnative.com/wp-content/uploads/2012/10/clean-code-banner.png 928w" sizes="(max-width: 928px) 100vw, 928px" /></a></p>
+<p>Do you find this approach useful? Have another way you solve this? Chime in via the comments below.</p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2013/10/06/javascript-configuration-object-pattern/index.html" data-text="JavaScript Configuration Object Pattern: JSON Saves the Day" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2013/10/06/javascript-configuration-object-pattern/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2013/10/06/javascript-configuration-object-pattern/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2013/10/06/javascript-configuration-object-pattern/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2013/10/06/javascript-configuration-object-pattern/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/clean-code/index.html" rel="category tag">Clean Code</a>, <a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a> and tagged <a href="./tag/c/index.html" rel="tag">C#</a>, <a href="./tag/javascript/index.html" rel="tag">JavaScript</a>, <a href="./tag/json/index.html" rel="tag">JSON</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2013/10/06/javascript-configuration-object-pattern/index.html" title="Permalink to JavaScript Configuration Object Pattern: JSON Saves the Day" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-151 -->
+   					
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p>
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			13 thoughts on &ldquo;<span>JavaScript Configuration Object Pattern: JSON Saves the Day</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="post pingback">
+		<p>Pingback: <a href='./2013/10/07/writing-code-know-your-boundaries/index.html' rel='external nofollow' class='url'>Writing Code? Know Your Boundaries. | BitNative</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-2600">
+		<article id="comment-2600" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/9d445d5f15aa234369e9bce08abf4d65/index.html' srcset='/avatar/9d445d5f15aa234369e9bce08abf4d65/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-2600/index.html"><time pubdate datetime="2013-10-11T13:59:58+00:00">October 11, 2013 at 1:59 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I think I agree with you on the general principle, but I think this isn&#8217;t a good example of this practice.  Sometimes things are so simple, it&#8217;s best to keep them simple for the sake of yourself and others.  </p>
+<p>The simplest way to handle a Google Analytics code is to copy-paste the code from Google to your website.  It&#8217;s painless, it&#8217;s easy, and everybody knows what to expect.  Even in the case of when the GA code is dynamic, we&#8217;re talking about a single string in an understandable place.  I&#8217;ve had to handle a dynamic GA code, and for fairness&#8217; sake I&#8217;ve put up a gist:</p>
+<p><a href="./darrencauthon/6939828/index.html" rel="nofollow">https://gist.github.com/darrencauthon/6939828</a></p>
+<p>The thing about passing a variable through client is&#8230; I think it&#8217;s generally a pain to have to maintain things where something way over here (left hand waggling) is tied to something waaaay over there (right handle wiggling), but the only tie is in the programmer&#8217;s brain.  That&#8217;s the stuff that&#8217;s prone to break as soon as time passes and someone else jumps into the project.</p>
+<p>But beyond that&#8230; aren&#8217;t you still doing the same thing?  You don&#8217;t want to avoid string parsing overhead, but your solution still does that (var websiteSetup = &#8220;var websiteSetup = &#8221; + json + &#8220;;&#8221;;).  Plus, your solution now includes JSON parsing, which probably makes your solution slower than the original sample code.  You want less abstraction, but you created a C# class just for the passing of the string (which you serialize and pass as a string).  You want separation of concerns, but now your JS is bound to the C# class definition and you&#8217;re passing data through global JS variables.  You want JS to be in .js files, but you&#8217;re still embedding a line of JS in the header of every page.  </p>
+<p>Again, I think there&#8217;s something to be said for this pattern, and I&#8217;ve done similar sorts of things in more complex situations than this.  But for Google Analytics, I think nothing&#8217;s more reusable than the copy button they put next to every GA code that&#8217;s released.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2600", "2600", "respond", "151" )' aria-label='Reply to Darren'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment byuser comment-author-admin bypostauthor odd alt thread-odd thread-alt depth-1" id="li-comment-2630">
+		<article id="comment-2630" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-2630/index.html"><time pubdate datetime="2013-10-12T08:31:35+00:00">October 12, 2013 at 8:31 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Thanks for the reply Darren. I totally agree that this pattern is overkill if you only have a single value from the server to inject.  But in rich client-side applications, that’s the exception, not the rule. Most apps I write require a variety of parameters from the server injected into JavaScript.  I used a simple example here to keep the code snippets approachable.</p>
+<p>Regarding your point about copy and paste from Google being easiest, I agree. But that doesn’t support the use case I’m discussing: Dynamic settings from the server injected into static JS.</p>
+<p>If you don’t want to create a class on the server to represent the configuration object, anonymous types are an alternative in C#.</p>
+<p>And yes, anytime there’s dynamic JavaScript behavior involved, string parsing is required. The point is, string parsing is minimized by keeping as much JavaScript as possible in static .js files. Rendering a small snippet of JSON that only contains the dynamic data minimizes string parsing overhead and maximizes the amount of JavaScript that is cached by the client.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2630", "2630", "respond", "151" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2013/10/14/javascript-configuration-object-pattern/index.html' rel='external nofollow' class='url'>JavaScript Configuration Object Pattern | Flippin&#039; Awesome</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-2703">
+		<article id="comment-2703" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/9d445d5f15aa234369e9bce08abf4d65/index.html' srcset='/avatar/9d445d5f15aa234369e9bce08abf4d65/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-2703/index.html"><time pubdate datetime="2013-10-14T08:30:46+00:00">October 14, 2013 at 8:30 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I&#8217;ve gone through a few more complex examples, and it&#8217;s been my experience that once things go farther than this simple example, the entire process can or should be entirely in JS.</p>
+<p>For example, let&#8217;s say that we need to load four complex objects as some sort of &#8220;setting&#8221; or data.  In those cases, I&#8217;ve had better success having the browser make an AJAX call to retrieve those settings on page load.  There&#8217;s one path in for the data(*), you can use common caching schemes to prevent the call on every page hit (though I&#8217;ve only really needed this on SPAs), there&#8217;s better separation of concerns (no use of the global namespace), you don&#8217;t have to do any string parsing, and you don&#8217;t have a mini race condition (better get that global set before the JS is run!).  Frameworks like MVC or Rails are great if you want to say, &#8220;Just serve this object as data on this route&#8221; as opposed to using HTML as a data transport mechanism.   </p>
+<p>I guess the general rule of thumb I have is:  Don&#8217;t dump javascript data objects in a script tag as global objects for consumption later.  </p>
+<p>(*)  I&#8217;ve seen the pattern of rendering JSON blocks on a web page a few times, and I&#8217;ve seen them blow up as soon as we get to the first bit of &#8220;dynamic&#8221; loading or refreshing.  The global object can cut off some perceived page-loading time.  We&#8217;ve always dropped the global object for an AJAX call.  But again, this is for more complex examples &#8211; not a GA code.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2703", "2703", "respond", "151" )' aria-label='Reply to Darren'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-2705">
+		<article id="comment-2705" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-2705/index.html"><time pubdate datetime="2013-10-14T09:41:58+00:00">October 14, 2013 at 9:41 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>As I&#8217;m sure you know, there&#8217;s no namespacing in JS. The example above uses poor man&#8217;s namespacing by wrapping the configuration object in an object called &#8220;webSiteSetup&#8221;. This is no more &#8220;global&#8221; than any other JS you would write in your scenario since JS provides no namespacing. Google mimics the approach I outline above, by placing their config object under window.google.</p>
+<p>The chance of a &#8220;mini race condition&#8221; is actually higher in your proposed scenario. Your AJAX call has to complete before depending code can run, so you need to use promises or callbacks to avoid a race condition in your scenario. With the configuration object pattern above, all other JS calls are simply defined below the configuration object initialization. No extra plumbing on the client is required.</p>
+<p>Finally, there&#8217;s a simple maxim at play here: The server should send required known data on page load if possible. Asking the server for data via AJAX that could have been received on page load is unnecessarily complicated and inefficient: It requires an extra unnecessary HTTP round trip and additional client-side complexity to make the call and marshal the data. </p>
+<p>So while the alternative you proposed certainly works, StackOverflow and Google use the configuration object pattern I&#8217;m discussing for good reason.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2705", "2705", "respond", "151" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-2904">
+		<article id="comment-2904" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/193f00a63f87163ed42681dc628b7a5d/index.html' srcset='/avatar/193f00a63f87163ed42681dc628b7a5d/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">John Doe</span> on <a href="./2013/10/06/javascript-configuration-object-pattern/#comment-2904/index.html"><time pubdate datetime="2013-10-18T15:08:24+00:00">October 18, 2013 at 3:08 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Seems like a more convoluted way of doing what most analytics platforms already have built-in or can utilize via tag managers (like Google&#8217;s free Tag Manager).</p>
+<p><a href="./tagmanager/answer/3002596/index.html" rel="nofollow">https://support.google.com/tagmanager/answer/3002596</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2904", "2904", "respond", "151" )' aria-label='Reply to John Doe'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-2936">
+		<article id="comment-2936" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-2936/index.html"><time pubdate datetime="2013-10-18T19:37:26+00:00">October 18, 2013 at 7:37 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Ignore Google Analytics as an example. It&#8217;s not the intended focus of this post. The point of this post is to outline a design pattern for using server-side config data to provide dynamic JavaScript behavior/configuration. Consider alternative examples. Imagine you&#8217;re building JavaScript charts or varying application behavior based on user roles. You need dynamic JavaScript data to pull this off. The question is how.</p>
+<p>The valid alternatives are:</p>
+<ol>
+<li>Dynamic JavaScript built as a string on the server </li>
+<li>Making an Ajax call upon load to get config data (which Darren already mentioned above). </li>
+</ol>
+<p>I&#8217;ve argued above that these solutions aren&#8217;t ideal, but if you have another alternative to the configuration object pattern to consider I&#8217;d love to hear it.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-2936", "2936", "respond", "151" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment even depth-3" id="li-comment-3065">
+		<article id="comment-3065" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/71da8b8c5ece2e7774c531d3bbac382d/index.html' srcset='/avatar/71da8b8c5ece2e7774c531d3bbac382d/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">JohnDoe</span> on <a href="./2013/10/06/javascript-configuration-object-pattern/#comment-3065/index.html"><time pubdate datetime="2013-10-19T11:45:14+00:00">October 19, 2013 at 11:45 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>There&#8217;s already a standard for a JSON-style object populated with server-side data for client-side script utilization being created&#8230;</p>
+<p><a href="./2013/07/creating-standard-data-layer-for-tag.html" rel="nofollow">http://analytics.blogspot.com/2013/07/creating-standard-data-layer-for-tag.html</a></p>
+<p><a href="./community/custexpdata/wiki/images/9/93/W3C_CustomerExperienceDigitalDataAcquisition_Draft_v0.5.pdf" rel="nofollow">http://www.w3.org/community/custexpdata/wiki/images/9/93/W3C_CustomerExperienceDigitalDataAcquisition_Draft_v0.5.pdf</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-3065", "3065", "respond", "151" )' aria-label='Reply to JohnDoe'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-4" id="li-comment-3087">
+		<article id="comment-3087" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-3087/index.html"><time pubdate datetime="2013-10-19T14:05:55+00:00">October 19, 2013 at 2:05 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Interesting. Thanks for sharing. I follow what Google is doing in the link you provided &#8211; they&#8217;re specifying a standard way for interacting with their proprietary code via JSON. But are you clear what the intent is of the w3 document you linked to?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-3087", "3087", "respond", "151" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-5350">
+		<article id="comment-5350" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/5c114665e70b724fb6b0e2a0f96033f0/index.html' srcset='/avatar/5c114665e70b724fb6b0e2a0f96033f0/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">GregJF</span> on <a href="./2013/10/06/javascript-configuration-object-pattern/#comment-5350/index.html"><time pubdate datetime="2013-11-13T15:55:20+00:00">November 13, 2013 at 3:55 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Well Cory I won&#8217;t belt you over the head for using a convoluted example (glasshouse dweller).<br />
+But I have a similar issue, to wit:<br />
+We are using AJAX to call WCF services (they could be WEB API as well) from various sub folders.<br />
+So the names or the DOM OBJECT window.location.HREF<br />
+would be :<br />
+<a href="./myVirtualDirectory/Reporting/reporting.aspx" rel="nofollow">http://localhost:80/myVirtualDirectory/Reporting/reporting.aspx</a><br />
+OR<br />
+<a href="./myVirtualDirectory/Sales/sales.aspx" rel="nofollow">http://localhost:80/myVirtualDirectory/Sales/sales.aspx</a><br />
+My service actually resides at:<br />
+<a href="./myVirtualDirectory/index.html" rel="nofollow">http://localhost:80/myVirtualDirectory/</a><br />
+When I am calling from a &#8220;sub folder&#8221; the service cannot be found or I have to put *.svc files in parent and all sub folders.<br />
+So need all my AJAX &#8220;url&#8221; to start with<br />
+<a href="./myVirtualDirectory/index.html" rel="nofollow">http://localhost:80/myVirtualDirectory/</a><br />
+Only I don&#8217;t know what myVirtualDirectory is going to be as we deploy this application to our customers.<br />
+I wrote a scriptblock for to push this out as:<br />
+var urlBase = &#8220;http://localhost:80/myVirtualDirectory/&#8221;<br />
+The code in C# was like this (abridged)<br />
+&#8220;var urlBase = &#8216;//&#8217;+window.location.host+&#8221; + Request.ApplicationName + &#8221; &#8216;/&#8217; &#8220;;<br />
+Is there a better way?</p>
+<p>Regards<br />
+GregJF</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-5350", "5350", "respond", "151" )' aria-label='Reply to GregJF'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-5409">
+		<article id="comment-5409" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/06/javascript-configuration-object-pattern/#comment-5409/index.html"><time pubdate datetime="2013-11-14T08:24:22+00:00">November 14, 2013 at 8:24 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Greg,</p>
+<p>Great question. Yep, that&#8217;s really the same idea as the configuration object, except your data isn&#8217;t wrapped in an object literal so you accept a higher risk of naming collisions.</p>
+<p>Regarding the root reason you need the path at all, I prefer to consistently deploy to the web root so that I can consistently use absolute rather than relative paths. Thus I can start all paths with /my/path and avoid the complexity of injecting a path from the server.</p>
+<p>Cory</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2013/10/06/javascript-configuration-object-pattern/index.html' onclick='return addComment.moveForm( "comment-5409", "5409", "respond", "151" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2013/10/14/javascript-configuration-object-pattern/index.html' rel='external nofollow' class='url'>JavaScript Configuration Object Pattern - Modern Web</a></p>
+	</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+					<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-331237">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2013/10/06/javascript-configuration-object-pattern/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='151' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='2705' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="20d7156145" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog">Notify me of new posts by email.</label></p><p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="196"/></p>				</form>
+					</div><!-- #respond -->
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./wp-content/uploads/2012/04/IMG_8881-002-150x150.jpg" width="100" height="100" alt="Cory House Kansas City Web Developer JavaScript C# .NET MVC" style="float:left; margin-right:10px;" title="Cory House Kansas City Web Developer JavaScript C# .NET MVC"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+
+<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+
+<p>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+</p>
+<p>
+<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+</p></div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<!-- 
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p> !-->
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
+										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+						Cache Busting via Gulp.js					</a>
+									</li>
+							<li>
+										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
+									</li>
+							<li>
+										<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" class="bump-view" data-bump-view="tp">
+						Warn Users of Unsaved Changes with jQuery					</a>
+									</li>
+							<li>
+										<a href="./2013/12/14/programming-your-brain-the-art-of-learning-in-three-steps/index.html" class="bump-view" data-bump-view="tp">
+						Programming Your Brain: The Art of Learning in Three Steps					</a>
+									</li>
+							<li>
+										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+						7 Ways to Handle Circular Dependencies in RequireJS					</a>
+									</li>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside>		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-9d445d5f15aa234369e9bce08abf4d65">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-193f00a63f87163ed42681dc628b7a5d">
+	</div>
+	<div class="grofile-hash-map-71da8b8c5ece2e7774c531d3bbac382d">
+	</div>
+	<div class="grofile-hash-map-5c114665e70b724fb6b0e2a0f96033f0">
+	</div>
+	</div>
+		<script type="text/javascript">
+			!function(d,s,id){
+				var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';
+				if(!d.getElementById(id)){
+					js=d.createElement(s);
+					js.id=id;js.src=p+"://platform.twitter.com/widgets.js";
+					fjs.parentNode.insertBefore(js,fjs);
+				}
+			}(document,"script","twitter-wjs");
+		</script>
+		
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"http:\/\/www.bitnative.com\/2013\/10\/06\/javascript-configuration-object-pattern\/":151};
+	</script>
+			<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+						<script>
+			function renderGooglePlus1() {
+				if ( 'undefined' === typeof gapi ) {
+					return;
+				}
+
+				jQuery( '.g-plus' ).each(function() {
+					var $button = jQuery( this );
+
+					if ( ! $button.data( 'gplus-rendered' ) ) {
+						gapi.plusone.render( this, {
+							href: $button.attr( 'data-href' ),
+							size: $button.attr( 'data-size' ),
+							annotation: $button.attr( 'data-annotation' )
+						});
+
+						$button.data( 'gplus-rendered', true );
+					}
+				});
+			}
+
+			(function() {
+				var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+				po.src = '/js/plusone.js';
+				po.innerHTML = '{"parsetags": "explicit"}';
+				po.onload = renderGooglePlus1;
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			})();
+
+			jQuery( document.body ).on( 'post-load', renderGooglePlus1 );
+			</script>
+					<script type="text/javascript">
+			var windowOpen;
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				if ( 'undefined' !== typeof windowOpen ){ // If there's another sharing window open, close it.
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<div id="fb-root"></div>
+			<script>(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = '//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=249643311490&version=v2.3'; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+			<script>
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( 'undefined' !== typeof FB ) {
+					FB.XFBML.parse();
+				}
+			} );
+			</script>
+			<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '//platform.linkedin.com/in.js?async=true', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2013/10/06/javascript-configuration-object-pattern/?replytocom=2705" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="email" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="email" name="source_email" id="source_email" value="" />
+
+						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
+			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='./e-201610.js' async defer></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:3.9.1',blog:'41843988',post:'151',tz:'-6',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '151' ]);
+</script>
+<script type="text/javascript" src="//s3.amazonaws.com/scripts.hellobar.com/1f59ac330c27450e0305d7d04f6da2252a97a006.js"></script>
+</body>
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>How RESTful is Your API? | Bitnative by Cory House</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Bitnative by Cory House &raquo; How RESTful is Your API? Comments Feed" href="./2012/08/26/how-restful-is-your-api/feed/index.html" />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/72x72\/","ext":".png","source":{"concatemoji":"http:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.4.2"}};
+			!function(a,b,c){function d(a){var c,d=b.createElement("canvas"),e=d.getContext&&d.getContext("2d"),f=String.fromCharCode;return e&&e.fillText?(e.textBaseline="top",e.font="600 32px Arial","flag"===a?(e.fillText(f(55356,56806,55356,56826),0,0),d.toDataURL().length>3e3):"diversity"===a?(e.fillText(f(55356,57221),0,0),c=e.getImageData(16,16,1,1).data.toString(),e.fillText(f(55356,57221,55356,57343),0,0),c!==e.getImageData(16,16,1,1).data.toString()):("simple"===a?e.fillText(f(55357,56835),0,0):e.fillText(f(55356,57135),0,0),0!==e.getImageData(16,16,1,1).data[0])):!1}function e(a){var c=b.createElement("script");c.src=a,c.type="text/javascript",b.getElementsByTagName("head")[0].appendChild(c)}var f,g;c.supports={simple:d("simple"),flag:d("flag"),unicode8:d("unicode8"),diversity:d("diversity")},c.DOMReady=!1,c.readyCallback=function(){c.DOMReady=!0},c.supports.simple&&c.supports.flag&&c.supports.unicode8&&c.supports.diversity||(g=function(){c.readyCallback()},b.addEventListener?(b.addEventListener("DOMContentLoaded",g,!1),a.addEventListener("load",g,!1)):(a.attachEvent("onload",g),b.attachEvent("onreadystatechange",function(){"complete"===b.readyState&&c.readyCallback()})),f=c.source||{},f.concatemoji?e(f.concatemoji):f.wpemoji&&f.twemoji&&(e(f.twemoji),e(f.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='crayon-css'  href='./wp-content/plugins/crayon-syntax-highlighter/css/min/crayon.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-top-posts-widget-css'  href='./wp-content/plugins/jetpack/modules/widgets/top-posts/style.css' type='text/css' media='all' />
+<link rel='stylesheet' id='genericons-css'  href='./wp-content/plugins/jetpack/_inc/genericons/genericons/genericons.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_css-css'  href='./wp-content/plugins/jetpack/css/jetpack.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var CrayonSyntaxSettings = {"version":"_2.7.2_beta","is_admin":"0","ajaxurl":"http:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","prefix":"crayon-","setting":"crayon-setting","selected":"crayon-setting-selected","changed":"crayon-setting-changed","special":"crayon-setting-special","orig_value":"data-orig-value","debug":""};
+var CrayonSyntaxStrings = {"copy":"Press %s to Copy, %s to Paste","minimize":"Click To Expand Code"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/crayon-syntax-highlighter/js/min/crayon.min.js'></script>
+<link rel='./index.html' href='./wp-json/index.html' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='The Joy of Prototype Driven Development' href='./2012/05/22/prototype-driven-development/index.html' />
+<link rel='next' title='Kill the Zombies in Your Code' href='./2012/10/22/kill-the-zombies-in-your-code/index.html' />
+<meta name="generator" content="WordPress 4.4.2" />
+<link rel="canonical" href="./2012/08/26/how-restful-is-your-api/index.html" />
+<link rel='shortlink' href='./p2Pzx2-4G/index.html' />
+<meta name='robots' content='noindex,follow' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<style type='text/css'>img#wpstats{display:none}</style>	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-color: #ffffff; }
+</style>
+
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How RESTful is Your API?" />
+<meta property="og:url" content="/2012/08/26/how-restful-is-your-api/index.html" />
+<meta property="og:description" content="It&#8217;s been over a decade since Roy Fielding wrote his seminal dissertation on Representation State Transfer (REST). Over this period we&#8217;ve seen SOAP/WSDL fall out of favor as the cool ki…" />
+<meta property="article:published_time" content="2012-08-27T02:35:27+00:00" />
+<meta property="article:modified_time" content="2014-01-17T02:20:00+00:00" />
+<meta property="og:site_name" content="Bitnative by Cory House" />
+<meta property="og:image" content="/wp-content/uploads/2012/08/hammock.jpg" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:site" content="@housecor" />
+<meta name="twitter:card" content="summary" />
+
+<style id="custom-css-css">.highlight{border:1px solid #FCEFA1;background:rgba(247,219,70,0.09);padding:13px}a.pull-right{float:right;padding:10px 0 10px 10px}p{font-size:19px;line-height:1.5}</style>
+</head>
+
+<body class="single single-post postid-290 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Rethinking Software</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-1627 page_item_has_children"><a href="./courses/index.html">Courses</a><ul class='children'><li class="page_item page-item-1664"><a href="./courses/architecting-apps-in-dotnet/index.html">Architecting Applications for the Real World in .NET on Pluralsight</a></li><li class="page_item page-item-1950"><a href="./courses/becoming-an-outlier/index.html">Becoming an Outlier: Reprogramming the Developer Mind on Pluralsight</a></li><li class="page_item page-item-2772"><a href="./courses/building-applications-with-react-and-flux/index.html">Building Applications with React and Flux</a></li><li class="page_item page-item-1662"><a href="./courses/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans on Pluralsight</a></li><li class="page_item page-item-2243"><a href="./courses/html5-web-component-fundamentals-on-pluralsight/index.html">HTML5 Web Component Fundamentals On Pluralsight</a></li></ul></li><li class="page_item page-item-23 page_item_has_children"><a href="./presentations/index.html">Presentations</a><ul class='children'><li class="page_item page-item-1619"><a href="./presentations/becoming-an-outlier-career-reboot-for-the-developer-mind/index.html">Becoming an Outlier: Career Reboot for the Developer Mind</a></li><li class="page_item page-item-1616"><a href="./presentations/building-secure-web-applications/index.html">Building Secure Web Applications</a></li><li class="page_item page-item-1614"><a href="./presentations/clean-code-writing-code-for-humans/index.html">Clean Code: Writing Code for Humans</a></li><li class="page_item page-item-2667"><a href="./presentations/confessions-of-a-technical-speaker/index.html">Confessions of a Technical Speaker</a></li><li class="page_item page-item-1618"><a href="./presentations/dependency-injection/index.html">Embarrassing Coupling Problem? Let’s Solve That with Dependency Injection.</a></li><li class="page_item page-item-2117"><a href="./presentations/feedback/index.html">Feedback</a></li><li class="page_item page-item-2191"><a href="./presentations/web-components-the-dawn-of-the-reusable-web/index.html">HTML5 Web Components: The Dawn of the Reusable Web</a></li><li class="page_item page-item-2662"><a href="./presentations/owning-the-technology-adoption-curve/index.html">Owning the Technology Adoption Curve</a></li><li class="page_item page-item-1622"><a href="./presentations/pragmatic-architecture-in-dot-net/index.html">Pragmatic Software Development: Curing the Architecture Astronaut</a></li><li class="page_item page-item-2688"><a href="./presentations/react-and-flux-dissecting-innovation/index.html">React and Flux: Dissecting Innovation</a></li><li class="page_item page-item-1624"><a href="./presentations/single-page-application-knockout-case-study/index.html">Real World Single Page Applications: A Knockout Case Study</a></li><li class="page_item page-item-2193"><a href="./presentations/self-documenting-code-a-mob-powered-vocabulary-lesson/index.html">Self-documenting Code: A Mob Powered Vocabulary Lesson</a></li><li class="page_item page-item-2269"><a href="./presentations/handouts/index.html">Handouts</a></li></ul></li><li class="page_item page-item-2079"><a href="./appearances/index.html">Appearances</a></li><li class="page_item page-item-1288"><a href="./training/index.html">Training</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-290" class="post-290 post type-post status-publish format-standard hentry category-soa tag-rest tag-wcf tag-web-api tag-web-services">
+	<header class="entry-header">
+		<h1 class="entry-title">How RESTful is Your API?</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2012/08/26/how-restful-is-your-api/index.html" title="9:35 pm" rel="bookmark"><time class="entry-date" datetime="2012-08-26T21:35:27+00:00" pubdate>August 26, 2012</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>It&#8217;s been over a decade since Roy Fielding wrote his <a href="./~fielding/pubs/dissertation/rest_arch_style.htm" title="REST - Representational State Transfer">seminal dissertation on Representation State Transfer</a> (REST). Over this period we&#8217;ve seen SOAP/WSDL fall out of favor as the cool kids transition their services over to the REST paradigm. Or so it seems on the surface.</p>
+<p>In reality, we&#8217;ve spent the last 10 years building various ad-hoc services over HTTP that borrow bits and pieces from the grand vision that Roy outlined. We&#8217;ve settled into a rhythm that, depending on your outlook, is either a naive implementation or an enlightened massaging of the initial approach. Is the glass half empty, or half full? </p>
+<h2>A Religious Debate</h2>
+<p>Your answer depends on your faith. I say faith because a group of <a href="./blog/whatisarestafarian/index.html" title="RESTafarians">RESTafarians </a>defend Roy&#8217;s initial vision with near spiritual fervor. Yet, those with such devotion must accept that they&#8217;re on the fringe. Why? Virtually no popular APIs that claim to be RESTful today actually honor the complete tenets of the faith. The market has spoken and chosen to be pragmatic.<img src="./wp-content/uploads/2012/08/restafarian.jpg" style="float:right; padding-left:10px;"> We, the wild unruly developers, have chosen to do our own thing. Check out <a href="./docs/reference/api/index.html" title="Facebook API" target="_blank">Facebook</a>, <a href="./docs/api/index.html" title="Twitter REST API" target="_blank">Twitter</a>, and <a href="./docs/api/rest/index.html" title="Twilio REST API" target="_blank">Twilio</a>. All have APIs that claim to be RESTful but have various unique properties that go against REST tenets.</p>
+<p>Pragmatism has a variety of benefits which I&#8217;ll get to in a moment, but many APIs that claim to be RESTful vary greatly in their implementation. Thus, REST has lost any concrete meaning since the canonical reference is rarely honored in the real world. Fact is, there&#8217;s no jargon to describe the architecture of the vast majority of &#8220;REST&#8221; APIs in use today<a href="#sub1"><sup>1</sup></a>.</p>
+<p>This inconsistency complicates the entire ecosystem around HTTP based APIs. Consider the following aspects:</p>
+<ul>
+<li><strong>Learning</strong> &#8211; Learning REST is difficult with such an amorphous definition. There&#8217;s no canonical reference and those who subscribe with devotion to Fielding&#8217;s work must accept a striking disconnect between his vision and a large body of popular &#8220;frauds&#8221; in the wild.</li>
+<li><strong>Development</strong> &#8211; Developers often rely upon benchmark implementations, but today&#8217;s &#8220;RESTful&#8221; APIs provide wildly inconsistent conventions. Even after ten years, the tooling is weak and much of the work remains ad-hoc.
+<li><strong>Consumption</strong> &#8211; Since every &#8220;REST&#8221; API is a unique flower, consumers must carefully read documentation to assure they understand the unique approaches of each provider. Lack of convention slows both understanding and consumption.</li>
+</ul>
+<h2>So Is Anyone Doing it &#8220;Right&#8221;?</h2>
+<p>Well, this isn&#8217;t about right and wrong, but here are a select few APIs that fully honor REST:</p>
+<ul>
+<li><a href="./projects/atom/rfc5023.html" title="Atom Pub API" target="_blank">Atom pub</a></li>
+<li><a href="./projects/suncloudapis/index.html" target="_blank">Sun Cloud API</a></li>
+<li><a href="./index.html" target="_blank">SteamCannon</a></li>
+</ul>
+<p>John Moore presented an excellent <a href="./20781278#at=0/index.html" target="_blank">example of a truly RESTful API</a> at Oradev. Wow, that&#8217;s a short list. There&#8217;s a sea of &#8220;REST&#8221; APIs by major players that just don&#8217;t fit this bill. </p>
+<h2>REST Cheat Sheet</h2>
+<p>So let&#8217;s get down to brass tacks. Outside of the rare exceptions above, today if you see an API that claims to be RESTful, it&#8217;s basically saying</p>
+<blockquote><p>&#8220;To work with our data, send the proper HTTP verb to the URIs in our online docs and specify whether ya want JSON or XML&#8221;.</p></blockquote>
+<p>Yep, it&#8217;s that simple, and about that casual too. We API developers are <a href="./Practices/PracSimplest.html" title="XP Practices - Do the simplest thing that could possibly work." target="_blank">doing the simplest thing that could possibly work</a>. No shame in that.</p>
+<p>Here&#8217;s a number of common ways today&#8217;s RESTful APIs deviate from Fielding&#8217;s REST, along with an explanation of why the deviation may be useful.</p>
+<table>
+<tr>
+<th>REST Principle&nbsp;&nbsp;</th>
+<th>Why Deviate?</th>
+</tr>
+<tr>
+<td>Honor HTTP Verb Semantics</td>
+<td>Although REST prescribes using HTTP GET, PUT, POST, and DELETE verbs for CRUD operations, some clients can&#8217;t generate the less common PUT and DELETE requests. In addition, some overzealous firewalls block PUT and DELETE. Thus, some RESTful APIs accept all requests via HTTP POST or GET and place the HTTP verb in the querystring. For example, to delete user 124, the POST request would be for the following URI: <code>/users/124?method=delete</code> This technique is especially common in Ruby circles.
+</td>
+</tr>
+<tr>
+<td>Utilize HTTP Status Codes</td>
+<td>HTTP offers a rich set of <a href="./wiki/List_of_HTTP_status_codes/index.html" title="HTTP Status Codes" target="_blank">71 separate status codes</a> which should be used to describe response status. Some &#8220;RESTful&#8221; APIs always return an HTTP 200, even when errors occur. This can be necessary when the client won&#8217;t allow the developer to elegantly handle any HTTP responses other than HTTP 200, such as when working with Flash. Twitter provides the best of both worlds by allowing the caller to request supression of HTTP status codes and always return a 200. Most RESTful APIs utilize a small subset of the potential status codes.</td>
+</tr>
+<tr>
+<td>Self Descriptive Messages</td>
+<td>REST specifies that the HTTP accept header should declare a <em>custom</em> and specific format. However, very few real world APIs do so. Instead, two popular compromises exist:
+<ol>
+<li><strong>HTTP Accept Header</strong> &#8211; Set the HTTP Accept Header to <code>Accept: application/json</code> or <code>Accept: application/xml</code> to request JSON or XML respectively.</li>
+<li><strong>Pseudo URI file extension</strong> &#8211; Manipulating HTTP headers is slightly more work than simply changing the URL, so for convenience many APIs place the format in the URI by appending the format to the end of the URL. For example, to get a list of users in JSON: <code>/users.json</code>. This approach makes for longer URIs and is less RESTful since it ignores HTTP semantics, but it makes testing in the browser easier since no HTTP headers have to be manipulated.</li>
+</ol>
+</tr>
+<tr>
+<td>Discovery via Linking and Hypermedia (<a href="./wiki/HATEOAS/index.html" title="Hypermedia as the Engine of Application State" target="_blank">HATEOAS</a>)</td>
+<td>Here&#8217;s the unicorn. Virtually none of today&#8217;s APIs honor this. To prevent tight coupling between the client and the service, truly RESTful APIs provide a discovery based API. Each call provides a reference to related calls. This allows the API to be highly evolvable because it avoids creating a coupling between the client and the server. This aspect is nearly universally ignored by today&#8217;s popular APIs, as made evident by the common pattern of publishing a list of URIs.</td>
+</tr>
+<tr>
+<td>Hypermedia Aware Media Type</td>
+<td>Examples of hypermedia aware media types include HTML, XHTML, Atom, SVG. Notice what this doesn&#8217;t include? XML and JSON. Neither offers a native way to  convey a hyperlink. This constraint is necessary to support discovery. So, if you&#8217;re not interested in the benefits of discovery (and based on real-world uptake, few are), feel free to return XML or JSON.</td>
+</tr>
+<tr>
+<td>No Version Number</td>
+<td>Since fully RESTful APIs are discovery based, the API is expected to change at any moment. Thus, no version number is required. However, as we&#8217;ve discussed, the majority of today&#8217;s popular &#8220;REST&#8221; APIs document a static list of URIs that they support. Once you&#8217;ve accepted discovery is off the table, version numbers are beneficial to assure all clients aren&#8217;t required to simultaneously upgrade whenever the API changes. Version should either be the first segment <code>/v1/users/</code> or in the querystring <code>/users?v=1</code>. If you plan to support concurrent versions of your API, specifying version should be required on day one.</td>
+</tr>
+<tr>
+<td>No static URIs</td>
+<td>A discoverable API can change regularly and thus should be interacted with solely through the links provided through API calls. However, the vast majority of today&#8217;s &#8220;REST&#8221; APIs document precise URIs and their corresponding return types. The benefit is efficiency since you can directly make the desired call, but at the expense of flexibility due to the tight coupling it creates between the consumer and producer. With &#8220;hard coded&#8221; documented URIs, if you change the API you need to support concurrent versions as described above, otherwise both consumer and producer have to change simultaneously.</td>
+</tr>
+</table>
+<p>For more insight on Pragmatic REST, check out this excellent video by Brian Malloy at <a href="./a>.<br />
+<iframe width="560" height="315" src="./embed/QpAhXa12xvU/index.html" frameborder="0" allowfullscreen></iframe></p>
+<h2>So Is Microsoft Pragmatic?</h2>
+<p>In the .Net space, we have two common options for creating RESTful APIs: <a href="./fbc7e5c1-a0d2-41bd-9d7b-e54c845394cd/index.html" title="WCF REST Template" target="_blank">WCF&#8217;s REST Template</a> and the new kid on the block, <a href="./web-api/index.html" title="Web API" target="_blank">Web API</a>. The former was recently deprecated in favor of Web API. Although both technologies are completely capable of supporting a fully RESTful API, out of the box neither does so. Both direct developers down the path of creating a pragmatic RESTful API in today&#8217;s most popular style. In short, this means neither directs the developer to utilize either discovery or leverage the power of native HTTP response codes. </p>
+<p><img src="./wp-content/uploads/2012/08/hammock.jpg" alt="Hammock"></p>
+<h2>So what&#8217;s the big deal?</h2>
+<p>Okay, full disclosure, I believe in pragmatic REST. Hey, I strive to be a <a href="./The-Pragmatic-Programmer-Journeyman-Master/dp/020161622X/index.html" title="The Pragmatic Programmer" target="_blank">pragmatic programmer</a>. Although I have no qualms with the deviation, the fragmentation and inconsistency need to be addressed with a canonical reference or convention that shines light on the deviations. In the meantime, developers must strive to make conscious and rational decisions when designing RESTful APIs. REST is an overloaded term, so it&#8217;s important that we&#8217;re clear and deliberate about the tradeoffs we accept when deviating from the initial spec.</p>
+<p><strong>Edit</strong>: This post hit the front page of <a href="./item/index.html" title="Hacker News">Hacker News</a>! There is plenty of great conversation over there in addition to the comments below.</p>
+<p><!--In the second post in this series, I will outline a framework to shed light on these deviations to clarify when deviations from the specification are both useful and justified. --></p>
+<p class="footnote" style="font-size:10px"><a id="sub1"><sup>1</sup></a> The same issue has occurred today with AJAX. We&#8217;ve long since moved on to JSON from XML but AJAX remains in the vernacular. It&#8217;s understood that returning JSON over XmlHttpRequest can still be referred to as an AJAX call. (Yes, some pushed for using the term <a href="./plush/index.html" title="AJAJ">AJAJ</a> but it didn&#8217;t catch on).</p>
+<p>More Resources:</p>
+<ul>
+<li><a href="./index.html" target="_blank">Herding Code #115 &#8211; RESTravaganza</a></li>
+<li><a href="./articles/richardsonMaturityModel.html" target="_blank">Richardson Maturity Model</a></li>
+</ul>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a href="./share/index.html" class="twitter-share-button" data-url="./2012/08/26/how-restful-is-your-api/index.html" data-text="How RESTful is Your API?" data-via="housecor" >Tweet</a></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2012/08/26/how-restful-is-your-api/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="fb-share-button" data-href="/2012/08/26/how-restful-is-your-api/index.html" data-layout="button_count"></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2012/08/26/how-restful-is-your-api/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="_blank" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url('//platform.tumblr.com/v1/share_2.png') top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" data-shared="" class="share-email sd-button" href="./2012/08/26/how-restful-is-your-api/index.html" target="_blank" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/soa/index.html" rel="category tag">SOA</a> and tagged <a href="./tag/rest/index.html" rel="tag">REST</a>, <a href="./tag/wcf/index.html" rel="tag">WCF</a>, <a href="./tag/web-api/index.html" rel="tag">Web API</a>, <a href="./tag/web-services/index.html" rel="tag">Web Services</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2012/08/26/how-restful-is-your-api/index.html" title="Permalink to How RESTful is Your API?" rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-290 -->
+   					
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value=""> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p>
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			58 thoughts on &ldquo;<span>How RESTful is Your API?</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="comment even thread-even depth-1" id="li-comment-39">
+		<article id="comment-39" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/4aa6dc8842f743425d428c989c116827/index.html' srcset='/avatar/4aa6dc8842f743425d428c989c116827/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-39/index.html"><time pubdate datetime="2012-08-27T03:18:57+00:00">August 27, 2012 at 3:18 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>We recently worked with the Salesforce Chatter API and i think it fits the bill for discoverable API and is nice example. Also for documentation, they have their structures explained and have example json responses and requests.<br />
+See the <a href="./us/developer/docs/chatterapi/index_Left.htm#CSHID=intro_using_oauth.htm|StartTopic=Content%2Fintro_using_oauth.htm|SkinName=webhelp" title="Salesforce.com API" target="_blank" rel="nofollow">entry point</a>. </p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-39", "39", "respond", "290" )' aria-label='Reply to Christian Schröder'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-40">
+		<article id="comment-40" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/1a0e272e37f8a13e73e8ff5dc9384e13/index.html' srcset='/avatar/1a0e272e37f8a13e73e8ff5dc9384e13/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Nick</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-40/index.html"><time pubdate datetime="2012-08-27T03:48:07+00:00">August 27, 2012 at 3:48 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Landlords have tenants. Beliefs have tenets.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-40", "40", "respond", "290" )' aria-label='Reply to Nick'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-58">
+		<article id="comment-58" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-58/index.html"><time pubdate datetime="2012-08-27T11:55:49+00:00">August 27, 2012 at 11:55 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Oops, fixed. Thanks!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-58", "58", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-41">
+		<article id="comment-41" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/1a0e272e37f8a13e73e8ff5dc9384e13/index.html' srcset='/avatar/1a0e272e37f8a13e73e8ff5dc9384e13/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Nick</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-41/index.html"><time pubdate datetime="2012-08-27T03:50:09+00:00">August 27, 2012 at 3:50 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>And it&#8217;s &#8220;brass tacks&#8221; not &#8220;brass tax&#8221;.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-41", "41", "respond", "290" )' aria-label='Reply to Nick'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-46">
+		<article id="comment-46" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-46/index.html"><time pubdate datetime="2012-08-27T07:13:20+00:00">August 27, 2012 at 7:13 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I was referring to the well known tax on brass during the colonial perio&#8230;.oh, screw it, you&#8217;re right. Thanks Nick!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-46", "46", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-43">
+		<article id="comment-43" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/a5f2e486afd81f881a5f5f535e7b3564/index.html' srcset='/avatar/a5f2e486afd81f881a5f5f535e7b3564/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Tomasz Kubacki</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-43/index.html"><time pubdate datetime="2012-08-27T05:46:13+00:00">August 27, 2012 at 5:46 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>&#8220;In the .Net space, we have two common options for creating RESTful APIs&#8221;<br />
+&#8230; and one good one: <a href="./index.html" rel="nofollow">http://servicestack.net/</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-43", "43", "respond", "290" )' aria-label='Reply to Tomasz Kubacki'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-47">
+		<article id="comment-47" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-47/index.html"><time pubdate datetime="2012-08-27T07:32:21+00:00">August 27, 2012 at 7:32 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good point Tomasz. I&#8217;ve done some reading on ServiceStack and seen nothing but positives. The problem is in many Microsoft shops it&#8217;s a hard sell to get open source software approved. I&#8217;m currently working in the banking industry where open source is viewed (arguably justifiably) as a security risk. Licensing is also more difficult in larger organizations where a lot of red tape restricts people from trying anything with an unfamiliar license.</p>
+<p>Finally, I&#8217;ve seen many .Net shops have an illogical mindset that anything Microsoft has created must be of class leading quality. This clearly isn&#8217;t always the case, but many developers and managers prefer the safe and familiar. That&#8217;s a hard mindset to break.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-47", "47", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-3" id="li-comment-68">
+		<article id="comment-68" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/1257196ff88132651f94ac85f662c038/index.html' srcset='/avatar/1257196ff88132651f94ac85f662c038/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./mythz_blog/index.html' rel='external nofollow' class='url'>Demis Bellot</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-68/index.html"><time pubdate datetime="2012-08-27T18:10:13+00:00">August 27, 2012 at 6:10 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>In this case I would change the wording to, in the &#8220;Microsoft .NET Space&#8221; (if you only mean MS frameworks) since ServiceStack is a pretty popular choice outside of die-hard MS Shops:<br />
+<a href="./100k-downloads/index.html" rel="nofollow">http://www.servicestack.net/100k-downloads/</a></p>
+<p>NancyFx, FubuMVC and OpenRasta are other good options being used in the .NET space.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-68", "68", "respond", "290" )' aria-label='Reply to Demis Bellot'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment even depth-4" id="li-comment-116">
+		<article id="comment-116" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/78e6cdb8bf24413c4576e496e4d05fce/index.html' srcset='/avatar/78e6cdb8bf24413c4576e496e4d05fce/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-116/index.html"><time pubdate datetime="2012-09-02T12:09:11+00:00">September 2, 2012 at 12:09 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Echoing this.</p>
+<p>BTW &#8211; I work in banking too and the developers and teams I&#8217;ve come across tend to vary all the way from those following almost all the corporate rules regarding libs, tooling, etc. to those following almost none of these rules. To date I&#8217;ve not heard of anyone in the latter end of the spectrum encountering problems due to their lack of box ticking.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-116", "116", "respond", "290" )' aria-label='Reply to Adam Ralph'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-48">
+		<article id="comment-48" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/88b8138397e1d1441f4e4a54348bde09/index.html' srcset='/avatar/88b8138397e1d1441f4e4a54348bde09/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Geoffrey</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-48/index.html"><time pubdate datetime="2012-08-27T08:02:28+00:00">August 27, 2012 at 8:02 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>&#8220;XML and JSON. Neither offers a native way to convey a hyperlink.&#8221;</p>
+<p>Could you elaborate a bit on this? What do you mean &#8220;native way to convey a hyperlink&#8221;?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-48", "48", "respond", "290" )' aria-label='Reply to Geoffrey'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-51">
+		<article id="comment-51" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-51/index.html"><time pubdate datetime="2012-08-27T08:29:14+00:00">August 27, 2012 at 8:29 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great question Geoffrey. In HTML the standard way to convey a hyperlink is via an anchor tag. e.g. <a href="./a>. Your browser knows how to parse this and what to do when you click on it. There is no such convention in JSON or XML. If you check out the video from Ordev I linked to in the article the importance of hyperlinking in Hypermedia REST APIs.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-51", "51", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-3" id="li-comment-53">
+		<article id="comment-53" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/c98f3b7e63d5c8b469986c173da3490c/index.html' srcset='/avatar/c98f3b7e63d5c8b469986c173da3490c/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">B. Estrade</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-53/index.html"><time pubdate datetime="2012-08-27T08:39:56+00:00">August 27, 2012 at 8:39 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Um&#8230;this is because HTML is for formatting, JSON and XML are self-descriptive data formats unconcerned with formatting. In that sense, it&#8217;s infinitely more generic than HTML.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-53", "53", "respond", "290" )' aria-label='Reply to B. Estrade'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even depth-3" id="li-comment-66">
+		<article id="comment-66" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/67154c4111b25ab64fdb6ba974b75cf4/index.html' srcset='/avatar/67154c4111b25ab64fdb6ba974b75cf4/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-66/index.html"><time pubdate datetime="2012-08-27T15:17:09+00:00">August 27, 2012 at 3:17 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>XML has no native way to convey anything. That&#8217;s the point: that it provides standard syntax while leaving the definition of semantics entirely up to the developer of individual tagging languages. Any tagging language you can design using XML syntax can have its own way of creating a link. Why shouldn&#8217;t a RESTful API expect the application that requests it to understand how links are created in that tagging language, just as much as it would need to understand the meaning of any other tags in that language? </p>
+<p>Isn&#8217;t that the implication of &#8220;REST specifies that the HTTP accept header should declare a custom and specific format&#8221;? In other words, that the application should specify not just that it accepts anything in XML syntax, but that it accepts a specific set of XML semantics, which it is designed to understand and interpret?</p>
+<p>That aside, there is the XLink standard which, though little used, does specify a standard way for any XML document to express a link.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-66", "66", "respond", "290" )' aria-label='Reply to Mark Baker'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-4" id="li-comment-102">
+		<article id="comment-102" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/1df8b40671b0a97e427c586568635b0f/index.html' srcset='/avatar/1df8b40671b0a97e427c586568635b0f/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Doug</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-102/index.html"><time pubdate datetime="2012-08-29T14:30:57+00:00">August 29, 2012 at 2:30 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great point, Mark! XML isn&#8217;t a protocol any more than REST is, I don&#8217;t see why this is a &#8216;deviation&#8217;.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-102", "102", "respond", "290" )' aria-label='Reply to Doug'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even depth-4" id="li-comment-130">
+		<article id="comment-130" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/492cc0af7873d2bb90d4098342e8d87f/index.html' srcset='/avatar/492cc0af7873d2bb90d4098342e8d87f/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Jack Repenning</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-130/index.html"><time pubdate datetime="2012-09-05T14:05:21+00:00">September 5, 2012 at 2:05 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>XLink solves about half of the problem, or maybe only about one third.</p>
+<p>One third of the problem is &#8220;how are links represented.&#8221; Xlink addresses this directly. Without Xlink (and speaking my native language JSON), I might represent links as<br />
+  { &#8220;rel&#8221;: &#8220;self&#8221;, &#8220;url&#8221;: &#8220;http://blah/blah&#8221;}<br />
+or<br />
+  { &#8220;links&#8221; : { &#8220;rel&#8221;: &#8220;self&#8221;, &#8220;url&#8221;: &#8220;http://blah/blah&#8221;},<br />
+               { &#8220;rel&#8221;: &#8220;create&#8221;, &#8220;url&#8221;: &#8220;http://blah/blah&#8221;}}<br />
+or even, as is sometimes proposed<br />
+  { &#8220;id&#8221;: &#8220;37&#8221;,<br />
+    &#8220;links&#8221;: { &#8220;rel&#8221;: &#8220;self&#8221;, &#8220;url&#8221;: &#8220;http://blah/{id}&#8221; }<br />
+  }<br />
+Xlink helps reduce this ambiguity.</p>
+<p>But another part of the problem is, &#8220;which links shall I actually represent?&#8221; There are some obvious candidates … when showing a resource, include the DELETE and UPDATE links, for example. But what about relationships? What about search terms? What about properties not visible in the resource paths or descriptors (for example, in our API we allow the caller to create resources, but these must have unique names; as a helper, we provide an &#8220;isNameUnique?&#8221; URL &#8212; but how is that represented, and where?)</p>
+<p>Finallly, there&#8217;s the problem of &#8220;what links do I want?&#8221; The whole HATEOAS notion seems to be &#8220;what works for web pages will work for APIs.&#8221; But this is not necessarily so. Web pages have a human in the loop of every transaction. If a web page suddenly sprouts a &#8220;Delete&#8221; button, this human can be trusted to understand what it means, and to use it or not, as desired. But if an API originally lacks a DELETE function, and then at some point sprouts one, how does the pre-programmed client application even know to go looking for it? And DELETE is easy, a standard function; what about &#8220;isNameUnique?&#8221; What about &#8220;search for a resource containing the string &#8216;bazooka'&#8221;?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-130", "130", "respond", "290" )' aria-label='Reply to Jack Repenning'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-49">
+		<article id="comment-49" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/bbb26d2a5e856c4fba0f72c3f7250f3f/index.html' srcset='/avatar/bbb26d2a5e856c4fba0f72c3f7250f3f/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-49/index.html"><time pubdate datetime="2012-08-27T08:11:10+00:00">August 27, 2012 at 8:11 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I&#8217;d be curious to know what you think of Webmachine and similar libraries. While they don&#8217;t really enforce any of the &#8220;rules&#8221; of REST, I do think they make it easier. I maintain a Webmachine-like library for Clojure; take a look at the sample application to get an idea of what a service might look like.</p>
+<p><a href="./tnr-global/bishop-sample/index.html" rel="nofollow">https://github.com/tnr-global/bishop-sample</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-49", "49", "respond", "290" )' aria-label='Reply to Christopher Miles'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-50">
+		<article id="comment-50" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/a970d2343f25147f8d33d88a977e127e/index.html' srcset='/avatar/a970d2343f25147f8d33d88a977e127e/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Mark</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-50/index.html"><time pubdate datetime="2012-08-27T08:16:19+00:00">August 27, 2012 at 8:16 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great post and presentation!!</p>
+<p>Its also worth to mention that returning valid error codes prevents proxies from caching. So if you return 201 like facebook does with a specific error msg in the body, it could happen that this request is considered as valid and is beeing cached in the proxy.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-50", "50", "respond", "290" )' aria-label='Reply to Mark'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-54">
+		<article id="comment-54" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/8cf6befbc962d03de03208b9d0357b53/index.html' srcset='/avatar/8cf6befbc962d03de03208b9d0357b53/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-54/index.html"><time pubdate datetime="2012-08-27T09:59:56+00:00">August 27, 2012 at 9:59 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I started writing a reply about the discoverability feature in REST and how it&#8217;s not implemented, and I ended up turning it into a post on my blog <img src="./wp-includes/images/smilies/simple-smile.png" alt=":)" class="wp-smiley" style="height: 1em; max-height: 1em;" /></p>
+<p>Quick summary: There is no standard for discoverability, making it hard to implement on the server.  Furthermore, I don&#8217;t think there&#8217;s any interest in a &#8220;rest browser&#8221; client app &#8211; client apps are where developers can control the UX and design specific to the API(s) they&#8217;re using, end users don&#8217;t want a generic api browser app, which I think the discoverability feature is really geared towards.</p>
+<p><a href="./blog/2012/08/27/discovering-the-value-in-discoverable-apis/index.html" rel="nofollow">http://rtigger.com/blog/2012/08/27/discovering-the-value-in-discoverable-apis/</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-54", "54", "respond", "290" )' aria-label='Reply to Chad McCallum'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-79">
+		<article id="comment-79" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-79/index.html"><time pubdate datetime="2012-08-28T04:41:50+00:00">August 28, 2012 at 4:41 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great stuff Chad. I found the point that the client needs to be custom to the api most compelling. It boils down that the primary benefit of the loose coupling is eliminating the need to version the api. Though without versioning even a discoverable api can&#8217;t remove functionality without breaking clients. So hey, we&#8217;re nearly back where we started! These points help to clarify why pragmatic REST has become the mainstream choice.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-79", "79", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt depth-2" id="li-comment-131">
+		<article id="comment-131" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/492cc0af7873d2bb90d4098342e8d87f/index.html' srcset='/avatar/492cc0af7873d2bb90d4098342e8d87f/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">Jack Repenning</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-131/index.html"><time pubdate datetime="2012-09-05T15:01:41+00:00">September 5, 2012 at 3:01 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Agree fully with your low opinion of an API Browser. But there&#8217;s another user story where discovery is more meaningful: at the point of development. If a developer, creating his app, hits an error, or gets unexpected returns, or just loses track of &#8220;what comes next,&#8221; then some well-identified URLs in the response can be enough to get them back on track. At the very least, I like to return a help-docs link with any error; returning &#8220;likely next steps&#8221; with any success is also helpful, though a bit more speculative (you don&#8217;t know what the developer is trying to do).<br />
+This story doesn&#8217;t require a custom browser/client.  In fact, this story works just fine with something as primitive as a log file!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-131", "131", "respond", "290" )' aria-label='Reply to Jack Repenning'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-55">
+		<article id="comment-55" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/198dd182afe23e88c8421bc71c0ec23a/index.html' srcset='/avatar/198dd182afe23e88c8421bc71c0ec23a/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Zed</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-55/index.html"><time pubdate datetime="2012-08-27T11:24:50+00:00">August 27, 2012 at 11:24 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>My favorite hilariously-non-REST API is TeamCowboy&#8217;s &#8220;REST API&#8221;: <a href="./v1/docs/index.html" rel="nofollow">http://api.teamcowboy.com/v1/docs/</a></p>
+<p>Somebody should make a big scorecard for web APIs, so we can see at a glance just how much in violation of REST principles they are.  Of course, it might well turn out to be a big table of pure red X&#8217;s.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-55", "55", "respond", "290" )' aria-label='Reply to Zed'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-56">
+		<article id="comment-56" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-56/index.html"><time pubdate datetime="2012-08-27T11:34:54+00:00">August 27, 2012 at 11:34 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Ouch, MessageComment_Add, MessageComment_Delete, etc? Yeah, that&#8217;s rough. Thanks for sharing!</p>
+<p>Regarding the scorecard, I had roughly the same idea and was actually working on it for this blog post. I ended up tabling the idea for the moment as it became too much of a time sink. I hope to draw up a proposal in a future post.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-56", "56", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-57">
+		<article id="comment-57" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e1c029030e7a154768fe80d01a1569a6/index.html' srcset='/avatar/e1c029030e7a154768fe80d01a1569a6/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">brad laney</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-57/index.html"><time pubdate datetime="2012-08-27T11:51:27+00:00">August 27, 2012 at 11:51 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I don&#8217;t understand. The bullet point is no version number. Yet you advocate using a version number? I understand for a brief moment you say not to have one, but then you go on for the rest of the paragraph explaining how you should do it. If you are recommended no version number, why not give solutions to problems when you don&#8217;t have version numbers, instead of saying &#8220;have versions&#8221;?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-57", "57", "respond", "290" )' aria-label='Reply to brad laney'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-60">
+		<article id="comment-60" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-60/index.html"><time pubdate datetime="2012-08-27T12:07:33+00:00">August 27, 2012 at 12:07 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Brad &#8211; The left column is the REST principle. The right column explains why you might decide to deviate. Since virtually no one is following the REST principle of discovery and instead publishing a static list of resources, we have no choice but to accept the necessary &#8220;evil&#8221; of version numbers. Version numbers are the only way we can avoid breaking consumers when the API changes. I&#8217;m not preaching that pure REST or pragmatic REST is right or wrong, but if you choose to go pragmatic then specifying and requiring version in all calls is necessary to avoid breaking customers still expecting the &#8220;old&#8221; version of your API. I understand your confusion and will edit the point for clarity.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-60", "60", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-59">
+		<article id="comment-59" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/353d83d3677b142520987e1936fd093c/index.html' srcset='/avatar/353d83d3677b142520987e1936fd093c/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Daniel</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-59/index.html"><time pubdate datetime="2012-08-27T12:04:38+00:00">August 27, 2012 at 12:04 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>What are your thoughts on the linked data space? They seem to have it right in a lot of ways that are hypermedia friendly, and prefer sparql endpoints over custom Apis for the GET side of things&#8230;</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-59", "59", "respond", "290" )' aria-label='Reply to Daniel'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-61">
+		<article id="comment-61" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/b5e23fde6e229104160ce930d0bd57d4/index.html' srcset='/avatar/b5e23fde6e229104160ce930d0bd57d4/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Dmitry Goldenberg</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-61/index.html"><time pubdate datetime="2012-08-27T12:58:40+00:00">August 27, 2012 at 12:58 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>A couple of comments&#8230;</p>
+<p>A. &#8220;With “hard coded” documented URIs, if you change the API, both consumer and producer have to change.&#8221; &#8211; not if you version your API. With versioning, consumers don&#8217;t have to change unless they choose to do so.</p>
+<p>B. I see a lot of arguments in favor of specifying the API version through the Accept header, rather than as part of the URI path or query string. (Granted, it&#8217;s harder to test the API via the browser in that case but then again why test through the browser?)</p>
+<p>C. I see a surprisingly small amount of discussions about how to formalize a given RESTful service with something like WADL or perhaps WSDL 2.0 (<a href="./developerworks/webservices/library/ws-restwsdl/index.html" rel="nofollow">http://www.ibm.com/developerworks/webservices/library/ws-restwsdl/</a>). I&#8217;m very curious about folks&#8217; experiences with grammar-oriented tools like those.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-61", "61", "respond", "290" )' aria-label='Reply to Dmitry Goldenberg'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-65">
+		<article id="comment-65" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-65/index.html"><time pubdate datetime="2012-08-27T14:05:54+00:00">August 27, 2012 at 2:05 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Dmitry,</p>
+<p>A: Agreed! I edited that point to clarify.<br />
+B: Do you have a link to a specific API which is doing so?<br />
+C: First I&#8217;ve seen of this, but reading up now. </p>
+<p>Thanks for the feedback!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-65", "65", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-64">
+		<article id="comment-64" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/4079fe59171bc52305dc1de73fd09aff/index.html' srcset='/avatar/4079fe59171bc52305dc1de73fd09aff/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-64/index.html"><time pubdate datetime="2012-08-27T13:57:26+00:00">August 27, 2012 at 1:57 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I spent a lot of time working on a REST API for my company, it&#8217;s amazing how hard it is to design and how easy it&#8217;s so obvious once you&#8217;re done, anyway, anyone interested on more nitty gritty details can go here: <a href="./tutorials/web-services/how-to-design-a-rest-api-and-why-you-should/index.html" rel="nofollow">http://www.websanova.com/tutorials/web-services/how-to-design-a-rest-api-and-why-you-should</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-64", "64", "respond", "290" )' aria-label='Reply to Rob'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-67">
+		<article id="comment-67" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d19ae9a5dede171ca6a66de3c36fc9ba/index.html' srcset='/avatar/d19ae9a5dede171ca6a66de3c36fc9ba/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-67/index.html"><time pubdate datetime="2012-08-27T16:25:06+00:00">August 27, 2012 at 4:25 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>On the point about status codes, if the API supports JSONP then it needs to always respond with a 200 status code. This is because most clients will not execute the JavaScript/JSON file that is returned with a status code other than 200.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-67", "67", "respond", "290" )' aria-label='Reply to Kyle Rush'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-even depth-1" id="li-comment-81">
+		<article id="comment-81" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/4de50721d989a564efb5bce3f6da7734/index.html' srcset='/avatar/4de50721d989a564efb5bce3f6da7734/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">peter chu</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-81/index.html"><time pubdate datetime="2012-08-28T09:17:38+00:00">August 28, 2012 at 9:17 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>can anyone explain what is &#8220;Self Descriptive Messages	REST specifies that the HTTP accept header should declare a custom and specific format&#8221;?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-81", "81", "respond", "290" )' aria-label='Reply to peter chu'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-84">
+		<article id="comment-84" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/04ce4aa9f079c590959ba7c47276549f/index.html' srcset='/avatar/04ce4aa9f079c590959ba7c47276549f/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./index.html' rel='external nofollow' class='url'>Tobias Sjösten</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-84/index.html"><time pubdate datetime="2012-08-28T10:27:16+00:00">August 28, 2012 at 10:27 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Cory! Thanks for a good read.</p>
+<p>I agree with your assertion that that majority of today&#8217;s &#8220;REST&#8221; APIs does not actually meet the criteria to be called such. And that&#8217;s *perfectly fine*. As I recently wrote, your API *doesn&#8217;t have to* be RESTful.</p>
+<p>However there&#8217;s a perfectly clear definition of what the REST architectural style is. Your implementation either fulfills the criteria or it doesn&#8217;t. It&#8217;s either RESTful or (most likely) it isn&#8217;t.</p>
+<p>I am 100% convinced that all these faulty labels comes from ignorance. Most developers doesn&#8217;t know better and they honestly confuse REST with HTTP. Maybe you&#8217;ll agree with this?</p>
+<p>But where we seem to disagree is how to meet this ignorance. I believe there&#8217;s value in calling cows cows and horses horses. Rather than giving in I would love to see more effort in educating the fledgling developers.</p>
+<p>Perhaps all we&#8217;re missing is some abbreviation for Nice HTTP Based APIs?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-84", "84", "respond", "290" )' aria-label='Reply to Tobias Sjösten'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-88">
+		<article id="comment-88" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-88/index.html"><time pubdate datetime="2012-08-28T14:24:02+00:00">August 28, 2012 at 2:24 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I totally agree. Pragmatic REST is the closest I&#8217;ve seen to something that has hit the vernacular. But that&#8217;s so amorphous, and exactly why I wrote this post. </p>
+<p>I don&#8217;t believe the labels are from ignorance. Big players with bright minds consistently choose pragmatic REST. The market has chosen simplicity and efficiency over flexibility and discovery.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-88", "88", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment even depth-3" id="li-comment-97">
+		<article id="comment-97" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/04ce4aa9f079c590959ba7c47276549f/index.html' srcset='/avatar/04ce4aa9f079c590959ba7c47276549f/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./index.html' rel='external nofollow' class='url'>Tobias Sjösten</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-97/index.html"><time pubdate datetime="2012-08-29T00:33:20+00:00">August 29, 2012 at 12:33 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>&#8220;I don’t believe the labels are from ignorance. Big players with bright minds consistently choose pragmatic REST.&#8221;</p>
+<p>The two are not mutually exclusive.</p>
+<p>What I&#8217;m suggesting is that the majority of API developers today seem to never even heard of HATEOAS and yet they actually believe their APIs are RESTful. Understandably, as they are most likely spurred on by all the half-witted &#8220;Create a REST API in 5 minutes&#8221; tutorials.</p>
+<p>Big players and enlightened developers might still (and in many cases probably *should*) opt for a non-RESTful architecture. But making an informed decision and then calling it &#8220;just&#8221; a HTTP based API is a whole other matter.</p>
+<p>I would say &#8220;the market&#8221; hasn&#8217;t chosen anything, but rather been led to believe that REST = HTTP.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-97", "97", "respond", "290" )' aria-label='Reply to Tobias Sjösten'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-4" id="li-comment-99">
+		<article id="comment-99" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-99/index.html"><time pubdate datetime="2012-08-29T07:30:34+00:00">August 29, 2012 at 7:30 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good point. I agree they&#8217;re not mutually exclusive. I should&#8217;ve said &quot;<em>solely</em> from ignorance&quot;&#8230;</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-99", "99", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-87">
+		<article id="comment-87" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/802722c91b942c11459453dc68ceca65/index.html' srcset='/avatar/802722c91b942c11459453dc68ceca65/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">John Weeder</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-87/index.html"><time pubdate datetime="2012-08-28T14:00:42+00:00">August 28, 2012 at 2:00 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Fielding defines REST as client/server, stateless, cache-able, uniform interface, layered system, and code-on-demand (optional). </p>
+<p>He says it doesn&#8217;t even have to be HTTP and he certainly doesn&#8217;t discuss HTTP verbs or status codes.</p>
+<p>This article should titled &#8220;Does your API conform to my personal, subjective definition of what comprises a RESTful API&#8221;.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-87", "87", "respond", "290" )' aria-label='Reply to John Weeder'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-89">
+		<article id="comment-89" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-89/index.html"><time pubdate datetime="2012-08-28T14:45:48+00:00">August 28, 2012 at 2:45 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>John,</p>
+<p>Yes, Fielding doesn&#8217;t specify such detail. That said, HTTP is nearly universally the protocol being used today by those creating &#8220;RESTful&#8221; APIs. And once you accept the HTTP protocol, the conversation turns to best practices for using it in a RESTful way. HTTP verbs are therefore an obvious point of conversation. </p>
+<p>I hear your point that best practices for REST over HTTP are subjective, but that&#8217;s no news. There is no detailed spec, just some high level principles. And that&#8217;s precisely why I wrote this. To help bring some clarity to the trade-offs we are all considering using HTTP in an ad-hoc way. If there are specific recommendations that you disagree with, I welcome your feedback.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-89", "89", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2012/08/28/how-restful-is-your-api/index.html' rel='external nofollow' class='url'>How RESTful is Your API? &laquo; The Blog of Anthony Diaz</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-100">
+		<article id="comment-100" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/83526e6d1f409ccb984d9c317a564ddf/index.html' srcset='/avatar/83526e6d1f409ccb984d9c317a564ddf/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Scott</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-100/index.html"><time pubdate datetime="2012-08-29T08:06:41+00:00">August 29, 2012 at 8:06 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Can someone give me an idea what clients can&#8217;t generate PUT and DELETE?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-100", "100", "respond", "290" )' aria-label='Reply to Scott'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-101">
+		<article id="comment-101" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-101/index.html"><time pubdate datetime="2012-08-29T08:49:51+00:00">August 29, 2012 at 8:49 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Scott &#8211; <a href="./questions/165779/are-the-put-delete-head-etc-methods-available-in-most-web-browsers/index.html" target="_blank" rel="nofollow">Some browsers don&#8217;t support PUT and DELETE through forms</a>. Also see <a href="./questions/1101888/is-there-any-reason-not-to-use-http-put-and-delete-in-a-web-application/index.html" target="_blank" rel="nofollow">this thread</a>. One the server side, working with DELETE and PUT creates extra work <a href="./questions/286321/how-can-i-emulate-put-delete-for-rails-and-gwt/index.html" target="_blank" rel="nofollow">as seen here</a> in Ruby. It&#8217;s <a href="./questions/2081894/handling-put-delete-arguments-in-php/index.html" target="_blank" rel="nofollow">extra work in PHP</a> too. Finally, if you&#8217;re running IIS, <a href="./michelotti/archive/2011/05/28/resolve-404-in-iis-express-for-put-and-delete-verbs.aspx" target="_blank" rel="nofollow">it&#8217;s extra config work to allow PUT and DELETE</a>. There are plenty of other potential pitfalls in other techs, but this gives you a sense why many go with simply using POST and GET.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-101", "101", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-103">
+		<article id="comment-103" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d5dbd379ffac3b293b907ca5d5570ccc/index.html' srcset='/avatar/d5dbd379ffac3b293b907ca5d5570ccc/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">larry</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-103/index.html"><time pubdate datetime="2012-08-30T03:47:03+00:00">August 30, 2012 at 3:47 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>OK. JSON is not a native Hypermedia format, but what about JSON-Schema? (<a href="./html/draft-zyp-json-schema-03/index.html" rel="nofollow">http://tools.ietf.org/html/draft-zyp-json-schema-03</a> , version 4 is out too). Is there an API using this properly?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-103", "103", "respond", "290" )' aria-label='Reply to larry'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-104">
+		<article id="comment-104" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-104/index.html"><time pubdate datetime="2012-08-30T07:03:52+00:00">August 30, 2012 at 7:03 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good find! However, the JSON-Schema you linked to was merely a draft and as displayed in the header it expired in 2011. Of course,  when/if this is approved, to be useful for a <a href="./wiki/HATEOAS/index.html" rel="nofollow">HATEOAS </a> (aka a fully RESTful API) browsers would need to support parsing this schema as hypermedia so that the links in each JSON response could be followed.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-104", "104", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./blog/index.html' rel='external nofollow' class='url'>Distributed Weekly 170 &mdash; Scott Banwart&#039;s Blog</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-113">
+		<article id="comment-113" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-113/index.html"><time pubdate datetime="2012-09-02T11:12:35+00:00">September 2, 2012 at 11:12 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Overall I like your post, however&#8230;..I have a few bones to pick on your representation of Web API. </p>
+<p>I think your &#8220;Does Microsoft Get it&#8221; section does not accurately represent Web API at all and lumping it in with the WCF REST template is a big mistake. I agree with your statement that there are some things that are not included in the box, like support for ETags for example. </p>
+<p>However, I&#8217;d argue (and we worked with a many folks from the REST community to ensure) that it has all the foundational pieces to enable building a RESTful system and does not stand in your way. I&#8217;d also argue that it naturally leads you toward a RESTful system however it is not opinionated about REST and does not FORCE you down a RESTful path. So yes, it allows a more &#8220;pragmatic&#8221; path.</p>
+<p>Based on your comments, I&#8217;d would ask you though if you actually did look at it? </p>
+<p>1. Web API supports custom media types including those that use hypermedia. It includes an extensibility point for custom formatters. A formatter can be any representation including one with hypermedia.  Web API ships out of the box with support for one one media type that can use linking, OData. However it can support a much broader set. For example if you head on over to Web API contrib you will see support for HAL via a HAL formatter.</p>
+<p>2. Web API supports conneg out of the box. Media types are selected by default based on the accept header. This includes custom media types such as the HAL formatter I described above.</p>
+<p>2. Web API maps to the uniform interface conventionally. An API controller is design to be a handler for a resource with each method (action) mapping against an HTTP method.</p>
+<p>3. Web API supports a new easily accesible HTTP programming model. This allows you to directly manipulate HTTP requests and responses in order to adhere to the spec. For example it is very easy to return a status 201 and set your location header on a POST, something that the HTTP spec describes.</p>
+<p>4. Web API supports a pipeline for addressing other standard HTTP concerns like ETAGs.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-113", "113", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-117">
+		<article id="comment-117" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-117/index.html"><time pubdate datetime="2012-09-02T12:29:40+00:00">September 2, 2012 at 12:29 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Glen, </p>
+<p>Thanks for the detailed feedback! It&#8217;s great to have a Microsoft REST expert chime in.  I indeed use (and enjoy) Web API. I lumped it together with WCF because neither technology leads the developer to utilize HATEOS out of the box. As a fan of pragmatic REST I like that decision, but this post seeks to shed light on the logical reasoning for the tradeoffs.  </p>
+<p>I totally agree that Web API offers a great deal of configurabilty and is a clear improvement over the WCF REST template. </p>
+<p>I will edit my post to clarify the variety of RESTful capabilities Web API offers. Thanks again for the feedback!</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-117", "117", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment even depth-3" id="li-comment-118">
+		<article id="comment-118" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-118/index.html"><time pubdate datetime="2012-09-02T22:20:00+00:00">September 2, 2012 at 10:20 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Cool <img src="./wp-includes/images/smilies/simple-smile.png" alt=":-)" class="wp-smiley" style="height: 1em; max-height: 1em;" /> Glad you like it. I guess you struck a bit of a nerve :p</p>
+<p>Yes we definitely didn&#8217;t want to force people down that path. Web API by design is open to different styles / not opinionated. However the difference is that we thought very intentionally about REST / things like hypermedia formats so you CAN do it. I don&#8217;t think you can say the same about our previous efforts 😉</p>
+<p>Lack of in-the-box support for HATEOAS (hypermedia) is a point in time thing. The fundamentals are there which as I mentioned using something like the HAL formatter demonstrates today. I expect we will have something in the box though in the near future.</p>
+<p>Still it will always be a choice, not something you are forced to do.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-118", "118", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-4" id="li-comment-119">
+		<article id="comment-119" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-119/index.html"><time pubdate datetime="2012-09-02T22:21:37+00:00">September 2, 2012 at 10:21 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Not to mention that with OData actions and the OData support in preview you actually do get hypermedia support assuming you are supporting the protocol.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-119", "119", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-114">
+		<article id="comment-114" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-114/index.html"><time pubdate datetime="2012-09-02T11:27:16+00:00">September 2, 2012 at 11:27 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Aside from that last rant, I do agree with the crux of the post. I am pretty hardcore about REST when the business constraints warrant it. However, it&#8217;s not the only way to build a system exposed over HTTP. It is however excellent for building systems where you need client and server evolvability over a long period of time, or where you have many different types of clients and a rapidly changing system. Many systems however do not fit that bill. Beyond that whether they do or do not, it&#8217;s up to the business to decide whether or not the investment is warranted. I agree with you there are a lot of misconceptions around REST vs NOT. For many folks in the REST community / the restifarians the concern is not so much whether or not you build a RESTful system or not, it is whether or not the term is used appropriately.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-114", "114", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-120">
+		<article id="comment-120" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-120/index.html"><time pubdate datetime="2012-09-02T22:25:57+00:00">September 2, 2012 at 10:25 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>In terms of the WCF REST Template, I don&#8217;t think it actually is easily capable of a truly RESTful api. For example, see how easy it is to plug in a custom hypermedia format or to support ETAgs. Yes it&#8217;s technically possible but ALOT of work. The template makes it easiest to simply expose your existing web services via URLs, there&#8217;s a big difference between that and a RESTful system. Also you find yourself constantly knocking your head against the wall based on early design decisions which were heavily impacted by SOAP. That&#8217;s one of the reasons we built Web API and ultimately pulled it out of WC altogether.</p>
+<p>OK, I am done&#8230;.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-120", "120", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-121">
+		<article id="comment-121" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' srcset='/avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2012/08/26/how-restful-is-your-api/#comment-121/index.html"><time pubdate datetime="2012-09-02T22:45:31+00:00">September 2, 2012 at 10:45 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Good stuff Glenn. This background certainly helps me understand why me placing WCF and Web API in the same paragraph felt so off to you. I completely agree that Web API has a more thoughtful design. I&#8217;m currently debating building all my team&#8217;s future web services in Web API rather than WCF, but our in house performance testing using Web API (admittedly beta at the time) showed WCF had the performance edge. You seen/done any benchmarks?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-121", "121", "respond", "290" )' aria-label='Reply to Cory House'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-3" id="li-comment-127">
+		<article id="comment-127" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' srcset='/avatar/d372d9c0ab35dbe84c6d0a6902ae0594/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./glennblock/index.html' rel='external nofollow' class='url'>Glenn Block</a></span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-127/index.html"><time pubdate datetime="2012-09-03T23:45:28+00:00">September 3, 2012 at 11:45 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Did you profile on the RTM bits, they have been heavily optimized. I believe self-host gives you the best performance if that is what you are looking for as it&#8217;s pretty raw over HTTP listener. Also you can use the OWIN support to use other OSS servers like Kayak.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-127", "127", "respond", "290" )' aria-label='Reply to Glenn Block'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./weblog/how-restful-is-your-api/index.html' rel='external nofollow' class='url'>How RESTful is Your API?</a></p>
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./weblog/how-restful-is-your-api-2/index.html' rel='external nofollow' class='url'>How RESTful is Your API?</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-126">
+		<article id="comment-126" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/070bb794909d45fc9a72c0bdaf3e9b1a/index.html' srcset='/avatar/070bb794909d45fc9a72c0bdaf3e9b1a/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Philippe Mougin</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-126/index.html"><time pubdate datetime="2012-09-03T09:08:51+00:00">September 3, 2012 at 9:08 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Trying to find the origin of the demarcation between REST and non-REST-but-claiming-to-be-REST APIs is interesting. But I believe you are wrong in identifying it as &#8220;pragmatism&#8221;. And the reason is that it can often be very pragmatic to build what you call &#8220;discoverable&#8221; APIs. I do that all the time when we need loosely-coupled, evolvable systems: that&#8217;s a very pragmatic choice. Thus, this ideal-REST vs pragmatic-REST demarcation isn&#8217;t the right one, I beleive.</p>
+<p>So, why are there non-RESTful API that call themselves RESTful ? In my 10+ years of REST aware consulting, in about 99% of cases I came across it was simply due to ignorance (I did it at some point too, of course). Usualy, people knowing what REST is and producing a non-RESTful API don&#8217;t call it RESTful (unless they are insane).<br />
+BTW, I also observed this in big shops (MS, Amazon, etc.) If you think people there magicaly aren&#8217;t as clueless as everyone else, I think it&#8217;s probably bc you haven&#8217;t meet them! Hell, even someone of the caliber of Don Box said that they did SOAP the way they did bc at that time they didn&#8217;t understand the Web and were beginers Web wise.</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-126", "126", "respond", "290" )' aria-label='Reply to Philippe Mougin'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-135">
+		<article id="comment-135" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e4c57aa561f2525559294bab069bf72f/index.html' srcset='/avatar/e4c57aa561f2525559294bab069bf72f/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Kushal Dave</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-135/index.html"><time pubdate datetime="2012-09-07T23:40:47+00:00">September 7, 2012 at 11:40 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great post. Two other reasons to deviate: JSONP forces you to return 200s, and trying to constrain response size to work well with mobile devices forces you to avoid discoverable APIs. Also, it seems like even a discoverable API requires some shared understanding of what should be available, and versioning when the server wishes to break that contract?</p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-135", "135", "respond", "290" )' aria-label='Reply to Kushal Dave'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2013/12/27/how-one-blog-post-landed-30000-readers-in-two-days/index.html' rel='external nofollow' class='url'>How One Blog Post Landed 30,000 Readers in Two Days | BitNative</a></p>
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./do-you-know-what-a-rest-api-is/index.html' rel='external nofollow' class='url'>Do you know what a REST API is? | jQuery4U | No.1 Resource for jQuery Developers</a></p>
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2014/06/02/rest-maturity/index.html' rel='external nofollow' class='url'>REST Maturity | Secure Software Development</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-492452">
+		<article id="comment-492452" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/bda66896b4f71e20bdfb232e537ba189/index.html' srcset='/avatar/bda66896b4f71e20bdfb232e537ba189/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Trevor</span> on <a href="./2012/08/26/how-restful-is-your-api/#comment-492452/index.html"><time pubdate datetime="2016-04-01T18:29:17+00:00">April 1, 2016 at 6:29 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Fantastic post. Another term for this &#8220;pragmatic REST&#8221; concept is RESOURCEful APIs. You can read about it here: <a href="./@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e/index.html" rel="nofollow">https://medium.com/@trevorhreed/you-re-api-isn-t-restful-and-that-s-good-b2662079cf0e</a></p>
+</div>
+
+			<div class="reply">
+				<a rel='nofollow' class='comment-reply-link' href='./2012/08/26/how-restful-is-your-api/index.html' onclick='return addComment.moveForm( "comment-492452", "492452", "respond", "290" )' aria-label='Reply to Trevor'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+					<div id="respond" class="comment-respond">
+			<h3 id="reply-title" class="comment-reply-title">Leave a Reply to <a href="#comment-492452">Cory House</a> <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2012/08/26/how-restful-is-your-api/#respond">Cancel reply</a></small></h3>				<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+					<p class="comment-notes"><span id="email-notes">Your email address will not be published.</span> Required fields are marked <span class="required">*</span></p><p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8"  aria-required="true" required="required"></textarea></p><p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' required='required' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-describedby="email-notes" aria-required='true' required='required' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+<p class="form-submit"><input name="submit" type="submit" id="submit" class="submit" value="Post Comment" /> <input type='hidden' name='comment_post_ID' value='290' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='58' />
+</p><p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="23ebb5194f" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog">Notify me of new posts by email.</label></p><p style="display: none;"><input type="hidden" id="ak_js" name="ak_js" value="73"/></p>				</form>
+					</div><!-- #respond -->
+		
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House"><strong>Cory House</strong> is a software architect and founder of Bitnative LLC, an agile software development consultancy. I'm a Microsoft MVP in C#, Pluralsight author, founder of <a href="./a>, avid tech reader, and speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+
+<a href="./en-us/mvp/Cory%20House-5000840/index.html"><img src="./images/mvp-logo.png" style="width: 150px;" /></a>
+
+<p>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+<a href="./training/Authors/Details/cory-house/index.html"><img src="./images/pluralsight.png" style="width: 150px;" alt="Pluralsight Author Page"></a>
+</p>
+<p>
+<img src="./images/asp-insider-logo.gif" title="ASPInsider Logo">
+</p></div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Social</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<!-- 
+<p>
+<form name="FeedBlitz_0b1d214487e211e3888b00259077114b" style="display:block" method="POST"  action="./f/f.fbz">  Subscribe to Email Updates<input style="display:none" placeholder="Email Address" name="EMAIL" maxlength="64" type="text" size="25" value="" style="width: 150px"> <input name="EMAIL_" maxlength="64" type="hidden" size="25" value=""> <input name="EMAIL_ADDRESS" maxlength="64" type="hidden" size="25" value=""> <input name="FEEDID" type="hidden" value="862128">      <input name="PUBLISHER" type="hidden" value="23585097"><span style="color:gray"> (No spam. Just new posts.)</span><br/><input style="background-color: #E4822E; color: white;" type="button" value="Subscribe" onClick="FeedBlitz_0b1d214487e211e3888b00259077114bs(this.form);"> 
+</form> <script language="Javascript">function FeedBlitz_0b1d214487e211e3888b00259077114bi(){var x=document.getElementsByName('FeedBlitz_0b1d214487e211e3888b00259077114b');for(i=0;i<x.length;i++){x[i].EMAIL.style.display='block'; x[i].action='/f/f.fbz';}} function FeedBlitz_0b1d214487e211e3888b00259077114bs(v){v.submit();}FeedBlitz_0b1d214487e211e3888b00259077114bi();</script> 
+</p> !-->
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="top-posts-2" class="widget widget_top-posts"><h3 class="widget-title">Top Posts</h3><ul>				<li>
+										<a href="./2015/01/25/cache-busting-via-gulp-js/index.html" class="bump-view" data-bump-view="tp">
+						Cache Busting via Gulp.js					</a>
+									</li>
+							<li>
+										<a href="./2012/08/26/how-restful-is-your-api/index.html" class="bump-view" data-bump-view="tp">
+						How RESTful is Your API?					</a>
+									</li>
+							<li>
+										<a href="./2014/02/26/selecting-one-user-interface-framework-the-impossible-dream/index.html" class="bump-view" data-bump-view="tp">
+						User Interface Framework Showdown: Bootstrap, Foundation, KendoUI, and jQueryUI					</a>
+									</li>
+							<li>
+										<a href="./2015/02/03/circular-dependencies-in-requirejs/index.html" class="bump-view" data-bump-view="tp">
+						7 Ways to Handle Circular Dependencies in RequireJS					</a>
+									</li>
+							<li>
+										<a href="./2013/12/14/programming-your-brain-the-art-of-learning-in-three-steps/index.html" class="bump-view" data-bump-view="tp">
+						Programming Your Brain: The Art of Learning in Three Steps					</a>
+									</li>
+			</ul></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/net/index.html' class='tag-link-89' title='1 topic' style='font-size: 8pt;'>.NET</a>
+<a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>Agile</a>
+<a href='./tag/angular/index.html' class='tag-link-63' title='2 topics' style='font-size: 11.6pt;'>Angular</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='4 topics' style='font-size: 16pt;'>Architecture</a>
+<a href='./tag/bootstrap/index.html' class='tag-link-61' title='1 topic' style='font-size: 8pt;'>Bootstrap</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 14pt;'>C#</a>
+<a href='./tag/career/index.html' class='tag-link-46' title='2 topics' style='font-size: 11.6pt;'>Career</a>
+<a href='./tag/chrome/index.html' class='tag-link-55' title='1 topic' style='font-size: 8pt;'>Chrome</a>
+<a href='./tag/clean-code/index.html' class='tag-link-86' title='3 topics' style='font-size: 14pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 11.6pt;'>CSS</a>
+<a href='./tag/durandal/index.html' class='tag-link-64' title='1 topic' style='font-size: 8pt;'>Durandal</a>
+<a href='./tag/foundation/index.html' class='tag-link-60' title='1 topic' style='font-size: 8pt;'>Foundation</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/html5/index.html' class='tag-link-68' title='1 topic' style='font-size: 8pt;'>HTML5</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='9 topics' style='font-size: 22pt;'>JavaScript</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/jqueryui/index.html' class='tag-link-62' title='1 topic' style='font-size: 8pt;'>jQueryUI</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 11.6pt;'>JSON</a>
+<a href='./tag/kendoui/index.html' class='tag-link-59' title='1 topic' style='font-size: 8pt;'>KendoUI</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='4 topics' style='font-size: 16pt;'>Knockout</a>
+<a href='./tag/learning/index.html' class='tag-link-45' title='1 topic' style='font-size: 8pt;'>Learning</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>Prototyping</a>
+<a href='./tag/react/index.html' class='tag-link-78' title='3 topics' style='font-size: 14pt;'>React</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>Serialization</a>
+<a href='./tag/session/index.html' class='tag-link-53' title='1 topic' style='font-size: 8pt;'>Session</a>
+<a href='./tag/shadow-dom/index.html' class='tag-link-67' title='1 topic' style='font-size: 8pt;'>shadow DOM</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/source-control/index.html' class='tag-link-88' title='1 topic' style='font-size: 8pt;'>Source Control</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/tdd/index.html' class='tag-link-57' title='2 topics' style='font-size: 11.6pt;'>tdd</a>
+<a href='./tag/team-foundation-server/index.html' class='tag-link-70' title='1 topic' style='font-size: 8pt;'>Team Foundation Server</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 11.6pt;'>Technical Debt</a>
+<a href='./tag/tfs/index.html' class='tag-link-69' title='1 topic' style='font-size: 8pt;'>TFS</a>
+<a href='./tag/unit-testing/index.html' class='tag-link-65' title='1 topic' style='font-size: 8pt;'>unit testing</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-87' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>Waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-components/index.html' class='tag-link-90' title='1 topic' style='font-size: 8pt;'>Web Components</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside>		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy; 2011 - 2016 Bitnative LLC</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+	<div style="display:none">
+	<div class="grofile-hash-map-4aa6dc8842f743425d428c989c116827">
+	</div>
+	<div class="grofile-hash-map-1a0e272e37f8a13e73e8ff5dc9384e13">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-a5f2e486afd81f881a5f5f535e7b3564">
+	</div>
+	<div class="grofile-hash-map-1257196ff88132651f94ac85f662c038">
+	</div>
+	<div class="grofile-hash-map-78e6cdb8bf24413c4576e496e4d05fce">
+	</div>
+	<div class="grofile-hash-map-88b8138397e1d1441f4e4a54348bde09">
+	</div>
+	<div class="grofile-hash-map-c98f3b7e63d5c8b469986c173da3490c">
+	</div>
+	<div class="grofile-hash-map-67154c4111b25ab64fdb6ba974b75cf4">
+	</div>
+	<div class="grofile-hash-map-1df8b40671b0a97e427c586568635b0f">
+	</div>
+	<div class="grofile-hash-map-492cc0af7873d2bb90d4098342e8d87f">
+	</div>
+	<div class="grofile-hash-map-bbb26d2a5e856c4fba0f72c3f7250f3f">
+	</div>
+	<div class="grofile-hash-map-a970d2343f25147f8d33d88a977e127e">
+	</div>
+	<div class="grofile-hash-map-8cf6befbc962d03de03208b9d0357b53">
+	</div>
+	<div class="grofile-hash-map-198dd182afe23e88c8421bc71c0ec23a">
+	</div>
+	<div class="grofile-hash-map-e1c029030e7a154768fe80d01a1569a6">
+	</div>
+	<div class="grofile-hash-map-5042e9c970ce5776985a213c3881c4e1">
+	</div>
+	<div class="grofile-hash-map-b5e23fde6e229104160ce930d0bd57d4">
+	</div>
+	<div class="grofile-hash-map-4079fe59171bc52305dc1de73fd09aff">
+	</div>
+	<div class="grofile-hash-map-d19ae9a5dede171ca6a66de3c36fc9ba">
+	</div>
+	<div class="grofile-hash-map-4de50721d989a564efb5bce3f6da7734">
+	</div>
+	<div class="grofile-hash-map-04ce4aa9f079c590959ba7c47276549f">
+	</div>
+	<div class="grofile-hash-map-802722c91b942c11459453dc68ceca65">
+	</div>
+	<div class="grofile-hash-map-63406e00ce29944d40bd753ff33f10e1">
+	</div>
+	<div class="grofile-hash-map-d5dbd379ffac3b293b907ca5d5570ccc">
+	</div>
+	<div class="grofile-hash-map-d372d9c0ab35dbe84c6d0a6902ae0594">
+	</div>
+	<div class="grofile-hash-map-070bb794909d45fc9a72c0bdaf3e9b1a">
+	</div>
+	<div class="grofile-hash-map-e4c57aa561f2525559294bab069bf72f">
+	</div>
+	<div class="grofile-hash-map-bda66896b4f71e20bdfb232e537ba189">
+	</div>
+	</div>
+		<script type="text/javascript">
+			!function(d,s,id){
+				var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';
+				if(!d.getElementById(id)){
+					js=d.createElement(s);
+					js.id=id;js.src=p+"://platform.twitter.com/widgets.js";
+					fjs.parentNode.insertBefore(js,fjs);
+				}
+			}(document,"script","twitter-wjs");
+		</script>
+		
+	<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"http:\/\/www.bitnative.com\/2012\/08\/26\/how-restful-is-your-api\/":290};
+	</script>
+			<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+						<script>
+			function renderGooglePlus1() {
+				if ( 'undefined' === typeof gapi ) {
+					return;
+				}
+
+				jQuery( '.g-plus' ).each(function() {
+					var $button = jQuery( this );
+
+					if ( ! $button.data( 'gplus-rendered' ) ) {
+						gapi.plusone.render( this, {
+							href: $button.attr( 'data-href' ),
+							size: $button.attr( 'data-size' ),
+							annotation: $button.attr( 'data-annotation' )
+						});
+
+						$button.data( 'gplus-rendered', true );
+					}
+				});
+			}
+
+			(function() {
+				var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+				po.src = '/js/plusone.js';
+				po.innerHTML = '{"parsetags": "explicit"}';
+				po.onload = renderGooglePlus1;
+				var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			})();
+
+			jQuery( document.body ).on( 'post-load', renderGooglePlus1 );
+			</script>
+					<script type="text/javascript">
+			var windowOpen;
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				if ( 'undefined' !== typeof windowOpen ){ // If there's another sharing window open, close it.
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<div id="fb-root"></div>
+			<script>(function(d, s, id) { var js, fjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.src = '//connect.facebook.net/en_US/sdk.js#xfbml=1&appId=249643311490&version=v2.3'; fjs.parentNode.insertBefore(js, fjs); }(document, 'script', 'facebook-jssdk'));</script>
+			<script>
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( 'undefined' !== typeof FB ) {
+					FB.XFBML.parse();
+				}
+			} );
+			</script>
+			<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '//platform.linkedin.com/in.js?async=true', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="//platform.tumblr.com/v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2012/08/26/how-restful-is-your-api/?replytocom=58" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="email" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="email" name="source_email" id="source_email" value="" />
+
+						<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" />
+			<script> document.getElementById('jetpack-source_f_name').value = ''; </script>
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a rel="nofollow" href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='./wp-content/plugins/akismet/_inc/form.js'></script>
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript' src='./wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+<script type='text/javascript' src='./e-201617.js' async defer></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:3.9.4',blog:'41843988',post:'290',tz:'-5',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '290' ]);
+</script>
+<script type="text/javascript" src="//s3.amazonaws.com/scripts.hellobar.com/1f59ac330c27450e0305d7d04f6da2252a97a006.js"></script>
+</body>
+</html>

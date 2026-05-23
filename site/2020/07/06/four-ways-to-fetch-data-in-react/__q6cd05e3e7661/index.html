@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="./xfn/11/index.html" />
+	<title>Four Ways to Fetch Data in React &#8211; Cory House</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='dns-prefetch' href='//i0.wp.com' />
+<link rel='dns-prefetch' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Feed" href="./feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Comments Feed" href="./comments/feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Four Ways to Fetch Data in React Comments Feed" href="./2020/07/06/four-ways-to-fetch-data-in-react/feed/index.html" />
+<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.0.2"}};
+/*! This file is auto-generated */
+!function(e,a,t){var n,r,o,i=a.createElement("canvas"),p=i.getContext&&i.getContext("2d");function s(e,t){var a=String.fromCharCode,e=(p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,e),0,0),i.toDataURL());return p.clearRect(0,0,i.width,i.height),p.fillText(a.apply(this,t),0,0),e===i.toDataURL()}function c(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(o=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},r=0;r<o.length;r++)t.supports[o[r]]=function(e){if(!p||!p.fillText)return!1;switch(p.textBaseline="top",p.font="600 32px Arial",e){case"flag":return s([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])?!1:!s([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!s([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]);case"emoji":return!s([129777,127995,8205,129778,127999],[129777,127995,8203,129778,127999])}return!1}(o[r]),t.supports.everything=t.supports.everything&&t.supports[o[r]],"flag"!==o[r]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[o[r]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(e=t.source||{}).concatemoji?c(e.concatemoji):e.wpemoji&&e.twemoji&&(c(e.twemoji),c(e.wpemoji)))}(window,document,window._wpemojiSettings);
+</script>
+<style>
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 0.07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+	<link   rel='stylesheet' id='twentynineteen-jetpack-css'  href='./p/jetpack/11.2/modules/theme-tools/compat/twentynineteen.css' media='all' />
+<link   rel='stylesheet' id='wp-block-library-css'  href='./c/6.0.2/wp-includes/css/dist/block-library/style.min.css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify{text-align:justify;}
+</style>
+<style id='wp-block-library-theme-inline-css'>
+.wp-block-audio figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio figcaption{color:hsla(0,0%,100%,.65)}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed figcaption{color:hsla(0,0%,100%,.65)}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:hsla(0,0%,100%,.65)}.wp-block-image figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-image figcaption{color:hsla(0,0%,100%,.65)}.wp-block-pullquote{border-top:4px solid;border-bottom:4px solid;margin-bottom:1.75em;color:currentColor}.wp-block-pullquote__citation,.wp-block-pullquote cite,.wp-block-pullquote footer{color:currentColor;text-transform:uppercase;font-size:.8125em;font-style:normal}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;position:relative;font-style:normal}.wp-block-quote.has-text-align-right{border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote.has-text-align-center{border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote.is-style-plain{border:none}.wp-block-search .wp-block-search__label{font-weight:700}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table thead{border-bottom:3px solid}.wp-block-table tfoot{border-top:3px solid}.wp-block-table td,.wp-block-table th{padding:.5em;border:1px solid;word-break:normal}.wp-block-table figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table figcaption{color:hsla(0,0%,100%,.65)}.wp-block-video figcaption{color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video figcaption{color:hsla(0,0%,100%,.65)}.wp-block-template-part.has-background{padding:1.25em 2.375em;margin-top:0;margin-bottom:0}
+</style>
+<link   rel='stylesheet' id='mediaelement-css'  href='./c/6.0.2/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css' media='all' />
+<link   rel='stylesheet' id='wp-mediaelement-css'  href='./c/6.0.2/wp-includes/js/mediaelement/wp-mediaelement.min.css' media='all' />
+<style id='global-styles-inline-css'>
+body{--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #0073a8;--wp--preset--color--secondary: #005075;--wp--preset--color--dark-gray: #111;--wp--preset--color--light-gray: #767676;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--duotone--dark-grayscale: url('#wp-duotone-dark-grayscale');--wp--preset--duotone--grayscale: url('#wp-duotone-grayscale');--wp--preset--duotone--purple-yellow: url('#wp-duotone-purple-yellow');--wp--preset--duotone--blue-red: url('#wp-duotone-blue-red');--wp--preset--duotone--midnight: url('#wp-duotone-midnight');--wp--preset--duotone--magenta-yellow: url('#wp-duotone-magenta-yellow');--wp--preset--duotone--purple-green: url('#wp-duotone-purple-green');--wp--preset--duotone--blue-orange: url('#wp-duotone-blue-orange');--wp--preset--font-size--small: 19.5px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36.5px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--normal: 22px;--wp--preset--font-size--huge: 49.5px;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+</style>
+<link   rel='stylesheet' id='twentynineteen-style-css'  href='./wp-content/themes/twentynineteen/style.css' media='all' />
+<link   rel='stylesheet' id='twentynineteen-print-style-css'  href='./wp-content/themes/twentynineteen/print.css' media='print' />
+<link   rel='stylesheet' id='prism-css-css'  href='./wp-content/themes/twentynineteen/prism.css' media='all' />
+<link   rel='stylesheet' id='jetpack_css-css'  href='./p/jetpack/11.2/css/jetpack.css' media='all' />
+<script   src='./c/6.0.2/wp-includes/js/jquery/jquery.min.js' id='jquery-core-js'></script>
+<script   src='./c/6.0.2/wp-includes/js/jquery/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<script   src='./wp-content/plugins/convertkit/resources/frontend/jquery.cookie.min.js' id='jquery-cookie-js'></script>
+<script id='convertkit-js-js-extra'>
+var ck_data = {"ajaxurl":"https:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","post_has_tag":""};
+</script>
+<script   src='./wp-content/plugins/convertkit/resources/frontend/wp-convertkit.js' id='convertkit-js-js'></script>
+<link rel="./index.html" href="./wp-json/index.html" /><link rel="alternate" type="application/json" href="./wp-json/wp/v2/posts/3995/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 6.0.2" />
+<link rel='shortlink' href='./p2Pzx2-12r/index.html' />
+<link rel="alternate" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="canonical" href="./2020/07/06/four-ways-to-fetch-data-in-react/index.html"/>
+
+<style>img#wpstats{display:none}</style>
+	<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="32x32" />
+<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+<meta name="msapplication-TileImage" content="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+</head>
+
+<body class="post-template-default single single-post postid-3995 single-format-standard wp-custom-logo wp-embed-responsive singular image-filters-enabled">
+<svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-dark-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0.49803921568627" /><feFuncG type="table" tableValues="0 0.49803921568627" /><feFuncB type="table" tableValues="0 0.49803921568627" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-grayscale"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.54901960784314 0.98823529411765" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.71764705882353 0.25490196078431" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-red"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 1" /><feFuncG type="table" tableValues="0 0.27843137254902" /><feFuncB type="table" tableValues="0.5921568627451 0.27843137254902" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-midnight"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0 0" /><feFuncG type="table" tableValues="0 0.64705882352941" /><feFuncB type="table" tableValues="0 1" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-magenta-yellow"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.78039215686275 1" /><feFuncG type="table" tableValues="0 0.94901960784314" /><feFuncB type="table" tableValues="0.35294117647059 0.47058823529412" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-purple-green"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.65098039215686 0.40392156862745" /><feFuncG type="table" tableValues="0 1" /><feFuncB type="table" tableValues="0.44705882352941 0.4" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><svg xmlns="/2000/svg/index.html" viewBox="0 0 0 0" width="0" height="0" focusable="false" role="none" style="visibility: hidden; position: absolute; left: -9999px; overflow: hidden;" ><defs><filter id="wp-duotone-blue-orange"><feColorMatrix color-interpolation-filters="sRGB" type="matrix" values=" .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 .299 .587 .114 0 0 " /><feComponentTransfer color-interpolation-filters="sRGB" ><feFuncR type="table" tableValues="0.098039215686275 1" /><feFuncG type="table" tableValues="0 0.66274509803922" /><feFuncB type="table" tableValues="0.84705882352941 0.41960784313725" /><feFuncA type="table" tableValues="1 1" /></feComponentTransfer><feComposite in2="SourceGraphic" operator="in" /></filter></defs></svg><div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header id="masthead" class="site-header">
+
+			<div class="site-branding-container">
+				<div class="site-branding">
+
+			<div class="site-logo"><a href="./index.html" class="custom-logo-link" rel="home"><img width="190" height="190" src="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" class="custom-logo" alt="Cory House" srcset="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" sizes="(max-width: 190px) 100vw, 190px" /></a></div>
+								<p class="site-title"><a href="./index.html" rel="home">Cory House</a></p>
+			
+				<nav id="site-navigation" class="main-navigation" aria-label="Top Menu">
+			<div class="menu-primary-navigation-container"><ul id="menu-primary-navigation" class="main-menu"><li id="menu-item-4036" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-4036"><a href="./a></li>
+<li id=/index.html"menu-item-4032" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4032"><a href="./courses/index.html">Courses</a></li>
+<li id="menu-item-4037" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4037"><a href="./training/index.html">Training</a></li>
+<li id="menu-item-4035" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4035"><a href="./presentations/index.html">Presentations</a></li>
+<li id="menu-item-4031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4031"><a href="./appearances/index.html">Appearances</a></li>
+<li id="menu-item-4034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4034"><a href="./about/index.html">About</a></li>
+</ul></div>
+			<div class="main-menu-more">
+				<ul class="main-menu">
+					<li class="menu-item menu-item-has-children">
+						<button class="submenu-expand main-menu-more-toggle is-empty" tabindex="-1"
+							aria-label="More" aria-haspopup="true" aria-expanded="false"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html"><g fill="none" fill-rule="evenodd"><path d="M0 0h24v24H0z"/><path fill="currentColor" fill-rule="nonzero" d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zM6 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></g></svg>
+						</button>
+						<ul class="sub-menu hidden-links">
+							<li class="mobile-parent-nav-menu-item">
+								<button class="menu-item-link-return"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg>Back
+								</button>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>		</nav><!-- #site-navigation -->
+		</div><!-- .site-branding -->
+			</div><!-- .site-branding-container -->
+
+					</header><!-- #masthead -->
+
+	<div id="content" class="site-content">
+
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			
+<article id="post-3995" class="post-3995 post type-post status-publish format-standard hentry category-javascript-2 category-react entry">
+		<header class="entry-header">
+		
+<h1 class="entry-title">Four Ways to Fetch Data in React</h1>
+<div class="entry-meta">
+	<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/admin/index.html">Cory House</a></span></span>	<span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2020/07/06/four-ways-to-fetch-data-in-react/index.html" rel="bookmark"><time class="entry-date published" datetime="2020-07-06T08:17:31-05:00">July 6, 2020</time><time class="updated" datetime="2020-07-15T07:49:02-05:00">July 15, 2020</time></a></span>	<span class="comment-count">
+				<span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="./2020/07/06/four-ways-to-fetch-data-in-react/#comments/index.html">3 Comments<span class="screen-reader-text"> on Four Ways to Fetch Data in React</span></a></span>	</span>
+	</div><!-- .entry-meta -->
+	</header>
+	
+	<div class="entry-content">
+		
+<figure class="wp-block-image size-large"><img width="1327" height="885" src="./www.bitnative.com/wp-content/uploads/2020/07/israel-palacio-ImcUkZ72oUs-unsplash-edit.jpg" alt="Fetch data from REST APIs in React" class="wp-image-4099" srcset="/www.bitnative.com/wp-content/uploads/2020/07/israel-palacio-ImcUkZ72oUs-unsplash-edit.jpg" sizes="(max-width: 640px) 100vw, 640px" /></figure>
+
+
+
+<p>React is a focused component library. So it has no opinion on how to request remote data. If you&#8217;re requesting and sending data to web APIs via HTTP, here are four options to consider.</p>
+
+
+
+<ol><li>Inline</li><li>Centralized</li><li>Custom Hook</li><li>react-query/swr</li></ol>
+
+
+
+<p>Let&#8217;s explore each.</p>
+
+
+
+<p><strong>Side note</strong>: I&#8217;m making HTTP calls with <a href="./en-US/docs/Web/API/Fetch_API/Using_Fetch/index.html">fetch</a> in this post, but the patterns apply to alternatives like <a href="./axios/axios/index.html">Axios</a> too. Also, if you&#8217;re using GraphQL, there are other good options to consider like <a href="./index.html">Apollo</a>. This post assumes you&#8217;re calling a traditional REST API.</p>
+
+
+
+<h2>Option 1: Inline</h2>
+
+
+
+<p>This is the simplest and most obvious option. Make the HTTP call in the React component and handle the response. </p>
+
+
+
+<pre class="wp-block-code language-js"><code>fetch("/users").then(response => response.json());</code></pre>
+
+
+
+<p>Looks simple enough. But this example overlooks loading state, error handling, declaring and setting related state, and more. In the real world, HTTP calls look more like this.</p>
+
+
+
+<pre class="wp-block-code language-js"><code>import React, { useState, useEffect } from "react";
+
+export default function InlineDemo() {
+  const &#91;users, setUsers] = useState(&#91;]);
+  const &#91;loading, setLoading] = useState(true);
+  const &#91;error, setError] = useState(null);
+
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_API_BASE_URL}users`)
+      .then(response => {
+        if (response.ok) return response.json();
+        throw response;
+      })
+      .then(json => {
+        setUsers(json);
+      })
+      .catch(err => {
+        console.error(err);
+        setError(err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, &#91;]);
+
+  if (loading) return "Loading...";
+  if (error) return "Oops!";
+  return users&#91;0].username;
+}</code></pre>
+
+
+<p>For a simple app with a few calls, this works fine. But the state declarations and useEffect above are boilerplate. If I&#8217;m making many HTTP calls, I don&#8217;t want to duplicate and maintain around 20 lines of code for each one. Inline calls get ugly fast.</p>
+<p>Look at all the concerns I have to be sure to cover:</p>
+<ol>
+<li>Declare loading state</li>
+<li>Declare error state</li>
+<li>Log the error to the console</li>
+<li>Check if the response returns a 200 via <code>response.ok</code></li>
+<li>Convert the response to json if the response is ok and return the promise</li>
+<li>Throw an error if the response isn&#8217;t ok</li>
+<li>Hide the loading state in finally to assure the loader is hidden even if an error occurs</li>
+<li>Declare an empty dependency array so that the useEffect only runs once</li>
+</ol>
+<p>And this is a simple example that&#8217;s ignoring many other relevant concerns &#8211; as you&#8217;ll see below.</p>
+<p>Let&#8217;s look at some options that reduce the boilerplate.</p>
+
+
+<h2>Option 2: Centralized folder</h2>
+
+
+
+<p>What if we handled all HTTP calls in one folder? With this approach,  we create a folder called <code>services</code> and place functions that make HTTP calls inside there. Services is the most popular term, but plenty of other good alternative names like &#8220;client&#8221;, or &#8220;api&#8221; are discussed here.</p>
+
+
+
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">What would you name a file that just contains functions that make HTTP requests for user data?</p>— Cory House (@housecor) <a href="./housecor/status/1274487555665342465/index.html">June 20, 2020</a></blockquote> <script async="" src="./widgets.js" charset="utf-8"></script>
+
+
+
+<p>Point is, all HTTP calls are handled via plain &#8216;ol JavaScript functions, stored in one folder. Here&#8217;s a centralized getUsers function:</p>
+
+
+
+<pre class="wp-block-code language-js"><code>export function getUsers() {
+  return fetch(`${process.env.REACT_APP_API_BASE_URL}users`).then(response =>
+    response.json()
+  );
+}</code></pre>
+
+
+
+<p>And here&#8217;s the call to the getUsers function.</p>
+
+
+
+<pre class="wp-block-code language-js"><code>import React, { useState, useEffect } from "react";
+import { getUsers } from "./services/userService";
+
+export default function CentralDemo() {
+  const &#91;users, setUsers] = useState(&#91;]);
+  const &#91;loading, setLoading] = useState(true);
+  const &#91;error, setError] = useState(null);
+  useEffect(() => {
+    getUsers()
+      .then(json => {
+        setUsers(json);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setError(err);
+      });
+  }, &#91;]);
+
+  if (loading) return "Loading...";
+  if (error) return "Oops!";
+  return users&#91;0].username;
+}</code></pre>
+
+
+
+<p>This doesn&#8217;t simplify the call site much. 🤷‍♂️ The primary benefit is it enforces consistently handling HTTP calls. Here&#8217;s the idea: <strong>When related functions are handled together, it&#8217;s easier to handle them consistently</strong>. If the userService folder is full of functions that make HTTP calls, it&#8217;s easy for me to assure they do so consistently. Also, if the calls are reused, they&#8217;re easy to call from this centralized location.</p>
+
+
+
+<p>However, there&#8217;s still a lot of boilerplate at the call site. We can do better.</p>
+
+
+
+<h2>Option 3 &#8211; Custom Hook</h2>
+
+
+
+<p>With the magic of React Hooks, we can finally centralize repeated logic. So how about creating a custom <code>useFetch</code> hook to streamline our HTTP calls?</p>
+
+
+
+<p>Here&#8217;s the custom hook.</p>
+
+
+
+<pre class="wp-block-code language-js line-numbers"><code>import { useState, useEffect, useRef } from "react";
+// This custom hook centralizes and streamlines handling of HTTP calls
+export default function useFetch(url, init) {
+  const &#91;data, setData] = useState(null);
+  const &#91;loading, setLoading] = useState(true);
+  const &#91;error, setError] = useState(null);
+  const prevInit = useRef();
+  const prevUrl = useRef();
+
+  useEffect(() => {
+  // Only refetch if url or init params change.
+    if (prevUrl.current === url &amp;&amp; prevInit.current === init) return;
+    prevUrl.current = url;
+    prevInit.current = init;
+    fetch(process.env.REACT_APP_API_BASE_URL + url, init)
+      .then(response => {
+        if (response.ok) return response.json();
+        setError(response);
+      })
+      .then(data => setData(data))
+      .catch(err => {
+        console.error(err);
+        setError(err);
+      })
+      .finally(() => setLoading(false));
+  }, &#91;init, url]);
+
+  return { data, loading, error };
+}</code></pre>
+
+
+
+<p>Yours might look different, but I&#8217;ve found this basic recipe goes a long way. This single hook dramatically simplifies all call sites. Look how much less code it requires to fetch data with this handy custom hook:</p>
+
+
+
+<pre class="wp-block-code language-js"><code>import React from "react";
+import useFetch from "./useFetch";
+
+export default function HookDemo() {
+  const { data, loading, error } = useFetch("users");
+  if (loading) return "Loading...";
+  if (error) return "Oops!";
+  return data&#91;0].username;
+}</code></pre>
+
+
+
+<p>For many apps, a custom hook like this is all you need. But this hook is already quite complex, and it&#8217;s omitting a variety of concerns. What about caching? What about refetching if the client&#8217;s connection is unreliable? Would you like to refetch fresh data when the user refocuses the tab? What about eliminating duplicate queries? </p>
+
+
+
+<p>You could enhance this custom hook to do all that. But chances are, you should just reach for option 4&#8230;</p>
+
+
+
+<h2>Option 4 &#8211; react-query or swr</h2>
+
+
+
+<p>These libraries taught me to ask <a href="./housecor/status/1265103048365441024/index.html">a variety of questions I wasn&#8217;t even considering.</a></p>
+
+
+
+<p>With <a href="./tannerlinsley/react-query/index.html">react-query</a> or <a href="./index.html">swr</a>, caching, retry, refetch on focus, duplicated queries, and much more are handled for me. I don&#8217;t have to maintain a custom hook. And each HTTP call requires little code:</p>
+
+
+
+<pre class="wp-block-code language-js"><code>import React from "react";
+import { getUsers } from "./services/userService";
+import { useQuery } from "react-query";
+
+export default function ReactQueryDemo() {
+  const { data, isLoading, error } = useQuery("users", getUsers);
+  if (isLoading) return "Loading...";
+  if (error) return "Oops!";
+  return data&#91;0].username;
+}</code></pre>
+
+
+
+<p>I&#8217;m sold. 😀 For most apps, this is my preferred option today. <a href="./s/4-ways-to-handle-restful-http-in-react-k3xug/index.html">Here&#8217;s the full codesandbox</a> so you can compare yourself.</p>
+
+
+
+<p>Have another way you like handling HTTP calls? I welcome your feedback in the comments, or on Twitter.</p>
+
+
+
+<p>Also, I&#8217;m publishing a new course <a href="./authors/cory-house/index.html">on Pluralsight</a> called &#8220;Managing React State&#8221; later this summer. This is an excerpt, so I&#8217;d love to hear your feedback. </p>
+
+
+
+<p>Did you enjoy this post? Sign up below to get an email when I post. 📬</p>
+
+
+
+<h2>More on React</h2>
+
+
+
+<p><a href="./library/courses/react-big-picture/index.html">React: The Big Picture</a><br>
+<a href="./library/courses/react-creating-reusable-components/index.html">Creating Reusable React Components</a><br>
+<a href="./library/courses/react-redux-react-router-es6/index.html">Building Applications with React and Redux<br>
+<a href="./library/courses/react-auth0-authentication-security/index.html">Securing React Apps with Auth0</a></p>
+<div class="widget_text awac-wrapper"><div class="widget_text awac widget custom_html-2"><div class="textwidget custom-html-widget"><script async data-uid="fa4587dbf5" src="./fa4587dbf5/index.js"></script></div></div></div>	</div><!-- .entry-content -->
+
+	<footer class="entry-footer">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/admin/index.html">Cory House</a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2020/07/06/four-ways-to-fetch-data-in-react/index.html" rel="bookmark"><time class="entry-date published" datetime="2020-07-06T08:17:31-05:00">July 6, 2020</time><time class="updated" datetime="2020-07-15T07:49:02-05:00">July 15, 2020</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted in</span><a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a>, <a href="./category/react/index.html" rel="category tag">React</a></span>	</footer><!-- .entry-footer -->
+
+				
+</article><!-- #post-3995 -->
+
+	<nav class="navigation post-navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="./2020/07/04/on-admiring-simplicity/index.html" rel="prev"><span class="meta-nav" aria-hidden="true">Previous Post</span> <span class="screen-reader-text">Previous post:</span> <br/><span class="post-title">On Admiring Simplicity</span></a></div><div class="nav-next"><a href="./2020/07/16/four-reasons-react-renders-and-three-ways-to-stop-it/index.html" rel="next"><span class="meta-nav" aria-hidden="true">Next Post</span> <span class="screen-reader-text">Next post:</span> <br/><span class="post-title">Four Reasons React Renders (and three ways to stop it)</span></a></div></div>
+	</nav>
+<div id="comments" class="comments-area comments-closed">
+	<div class="comments-title-wrap">
+		<h2 class="comments-title">
+		3 replies on &ldquo;Four Ways to Fetch Data in React&rdquo;		</h2><!-- .comments-title -->
+			</div><!-- .comments-title-flex -->
+			<ol class="comment-list">
+					<li id="comment-531305" class="comment even thread-even depth-1">
+			<article id="div-comment-531305" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/0ace261bae3918b27718972a70af5826/index.html' srcset='/avatar/0ace261bae3918b27718972a70af5826/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy'/><b class="fn">Reece Casey</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2020/07/06/four-ways-to-fetch-data-in-react/#comment-531305/index.html">
+														<time datetime="2020-07-10T14:18:06-05:00" title="July 10, 2020 at 2:18 pm">
+								July 10, 2020 at 2:18 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Nice write up! I will certainly look into those hooks</p>
+<p>I am really enjoying using redux middleware to handle fetching data and dumping it into the store. E.g. Redux Saga, Redux observable. </p>
+<p>However, for multiple requests actions dispatched I am using <a href="./package/redux-api-middleware/index.html" rel="nofollow ugc">https://www.npmjs.com/package/redux-api-middleware</a></p>
+<p>It doesn’t handle the storing into state but it does a great job of allowing all your http requests to be defined in one place including the option to pass state into either the headers or the url for example.</p>
+<p>This has been great for things like api keys or holding pagination state and passing it to the request via the action. Keeping the dispatch clean.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-531307" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-531307" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="./index.html" rel="external nofollow" class="url"><img alt='' src='./avatar/3fbc7c5a7fee7de76e11fab3d1fe7184/index.html' srcset='/avatar/3fbc7c5a7fee7de76e11fab3d1fe7184/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy'/><b class="fn">Conrad</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2020/07/06/four-ways-to-fetch-data-in-react/#comment-531307/index.html">
+														<time datetime="2020-07-10T20:59:47-05:00" title="July 10, 2020 at 8:59 pm">
+								July 10, 2020 at 8:59 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Another option that I feel is nice for development and fast to use is to write a generic JSON Component and call the service from JSX markup (granted I&#8217;m the author of this specific component and demo).</p>
+<p>Example Code:<br />
+&lt;JsonData<br />
+url=&quot;{{url}}&quot;<br />
+isLoading={}<br />
+hasError={}<br />
+isLoaded={} /&gt;</p>
+<p>Live Demo (view source to see the JSX):<br />
+<a href="./examples/countries-no-spa-react.htm" rel="nofollow ugc">https://www.dataformsjs.com/examples/countries-no-spa-react.htm</a></p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-531308" class="comment even thread-even depth-1">
+			<article id="div-comment-531308" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="./index.html" rel="external nofollow" class="url"><img alt='' src='./avatar/3fbc7c5a7fee7de76e11fab3d1fe7184/index.html' srcset='/avatar/3fbc7c5a7fee7de76e11fab3d1fe7184/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy'/><b class="fn">Conrad</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2020/07/06/four-ways-to-fetch-data-in-react/#comment-531308/index.html">
+														<time datetime="2020-07-10T21:06:42-05:00" title="July 10, 2020 at 9:06 pm">
+								July 10, 2020 at 9:06 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Great demos by the way. While libraries provide the smallest code from the front end your example code shows how the same functionally can be done in the app for an overall smaller site.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+					<p class="no-comments">
+				Comments are closed.			</p>
+			</div><!-- #comments -->
+
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer">
+		
+	<aside class="widget-area" role="complementary" aria-label="Footer">
+							<div class="widget-column footer-widget-1">
+					<section id="text-5" class="widget widget_text"><h2 class="widget-title">About Cory</h2>			<div class="textwidget"><p>
+<img src="./www.bitnative.com/wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House" data-recalc-dims="1"><strong>Cory House</strong> is a React and JavaScript specialist. Cory is principal consultant at <a href="./a>. I'm a <a href="./profile/author/cory-house/index.html">Pluralsight author</a>, a <a href="./en-us/mvp/Cory%20House-5000840/index.html">Microsoft MVP</a>, and an <a href="./presentations">international speaker</a>. I believe in clean code, test-driven development, and responsive web UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles.
+</p>
+
+<p>
+<a href="./profile/author/cory-house/index.html"><img src="./images/ps-logo.png" alt="Pluralsight Author Page" style="width: 175px"><br/>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+</p>
+
+<p style="margin-top: 20px">
+<a href="./en-us/mvp/Cory%20House-5000840/index.html" alt="Microsoft MVP Logo"><img src="./images/mvp.jpg" style="width: 175px" /></a>
+<p></div>
+		</section>					</div>
+					</aside><!-- .widget-area -->
+
+
+		<div class="site-info">
+										<a class="site-name" href="./index.html" rel="home">Cory House</a>,
+						&copy; 2010 - 2020 Bitnative LLC
+								</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<script   src='./p/jetpack/11.2/_inc/build/photon/photon.min.js' id='jetpack-photon-js'></script>
+<script   src='./wp-content/themes/twentynineteen/js/priority-menu.js' id='twentynineteen-priority-menu-js'></script>
+<script   src='./wp-content/themes/twentynineteen/js/touch-keyboard-navigation.js' id='twentynineteen-touch-navigation-js'></script>
+<script   src='./wp-content/themes/twentynineteen/prism.js' id='prism-js-js'></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script src='./e-202238.js' defer></script>
+<script>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:11.2',blog:'41843988',post:'3995',tz:'-5',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '3995' ]);
+</script>
+
+</body>
+</html>
+
+<!-- Dynamic page generated in 0.873 seconds. -->
+<!-- Cached page generated by WP-Super-Cache on 2022-09-22 06:40:27 -->

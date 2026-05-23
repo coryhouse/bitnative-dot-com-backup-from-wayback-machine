@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<!--[if IE 6]>
+<html id="ie6" lang="en-US">
+<![endif]-->
+<!--[if IE 7]>
+<html id="ie7" lang="en-US">
+<![endif]-->
+<!--[if IE 8]>
+<html id="ie8" lang="en-US">
+<![endif]-->
+<!--[if !(IE 6) | !(IE 7) | !(IE 8)  ]><!-->
+<html lang="en-US">
+<!--<![endif]-->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-31250831-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? '//www/index.html') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<head>
+<link href='./css/index.html' rel='stylesheet' type='text/css'>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Writing in a Dynamic Language? Naming Matters More. | BitNative</title>
+<link rel="profile" href="./xfn/11/index.html" />
+<link rel="stylesheet" type="text/css" media="all" href="./wp-content/themes/twentyelevenwithsidebar/style.css" />
+<link rel="pingback" href="./xmlrpc.php" />
+<!--[if lt IE 9]>
+<script src="./wp-content/themes/twentyeleven/js/html5.js" type="text/javascript"></script>
+<![endif]-->
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Comments Feed" href="./BitNative/index.html" />
+<link rel="alternate" type="application/rss+xml" title="BitNative &raquo; Writing in a Dynamic Language? Naming Matters More. Comments Feed" href="./2013/10/18/dynamic-language-naming-matters-more/feed/index.html" />
+<link rel='stylesheet' id='fb_data_style-css'  href='./wp-content/plugins/feedburner-form/control/fbstyle.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack-widgets-css'  href='./wp-content/plugins/jetpack/modules/widgets/widgets.css' type='text/css' media='all' />
+<link rel='stylesheet' id='sharedaddy-css'  href='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.css' type='text/css' media='all' />
+<link rel='stylesheet' id='core3.0-css'  href='./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/styles/shCore.css' type='text/css' media='all' />
+<link rel='stylesheet' id='core-RDark3.0-css'  href='./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/styles/shCoreRDark.css' type='text/css' media='all' />
+<link rel='stylesheet' id='theme-RDark3.0-css'  href='./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/styles/shThemeRDark.css' type='text/css' media='all' />
+<script type='text/javascript' src='./wp-includes/js/comment-reply.min.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='./wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="./wp-includes/wlwmanifest.xml" /> 
+<link rel='prev' title='Writing Code? Know Your Boundaries.' href='./2013/10/07/writing-code-know-your-boundaries/index.html' />
+<meta name="generator" content="WordPress 3.7.1" />
+<link rel='canonical' href='./2013/10/18/dynamic-language-naming-matters-more/index.html' />
+<link rel='shortlink' href='./p2Pzx2-iu/index.html' />
+		<style type="text/css">
+			.ads {
+				position: relative;
+				text-align: center;
+				clear: both;
+			}
+		</style>
+	<meta name="now-reading-version" content="4.4.3" />
+	
+<!-- Jetpack Open Graph Tags -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Writing in a Dynamic Language? Naming Matters More." />
+<meta property="og:url" content="/2013/10/18/dynamic-language-naming-matters-more/index.html" />
+<meta property="og:description" content="Sure, well-named variables and functions are important in all programming languages. But when is a name good enough? And when is it especially critical? I just received an interesting comment about..." />
+<meta property="og:site_name" content="BitNative" />
+<meta property="og:image" content="/wp-content/uploads/2013/10/back_to_the_future_by_lowrider_girl-d3etzig-300x190.jpg" />
+<meta property="og:image" content="/wp-content/uploads/2012/10/clean-code-banner.png" />
+<meta name="twitter:site" content="@jetpack" />
+<meta name="twitter:image" content="/wp-content/uploads/2013/10/back_to_the_future_by_lowrider_girl-d3etzig-300x190.jpg" />
+<meta name="twitter:card" content="summary" />
+	<style>
+		/* Link color */
+		a,
+		#site-title a:focus,
+		#site-title a:hover,
+		#site-title a:active,
+		.entry-title a:hover,
+		.entry-title a:focus,
+		.entry-title a:active,
+		.widget_twentyeleven_ephemera .comments-link a:hover,
+		section.recent-posts .other-recent-posts a[rel="bookmark"]:hover,
+		section.recent-posts .other-recent-posts .comments-link a:hover,
+		.format-image footer.entry-meta a:hover,
+		#site-generator a:hover {
+			color: #4b8dbc;
+		}
+		section.recent-posts .other-recent-posts .comments-link a:hover {
+			border-color: #4b8dbc;
+		}
+		article.feature-image.small .entry-summary p a:hover,
+		.entry-header .comments-link a:hover,
+		.entry-header .comments-link a:focus,
+		.entry-header .comments-link a:active,
+		.feature-slider a.active {
+			background-color: #4b8dbc;
+		}
+	</style>
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+<style type="text/css" id="custom-background-css">
+body.custom-background { background-image: url("./wp-content/uploads/2012/08/low_contrast_linen.png"); background-repeat: repeat; background-position: top left; background-attachment: fixed; }
+</style>
+		<link rel="stylesheet" id="custom-css-css" type="text/css" href="./index.html" />
+		</head>
+
+<body class="single single-post postid-1146 single-format-standard custom-background two-column right-sidebar">
+<div id="page" class="hfeed">
+	<header id="branding" role="banner">
+			<hgroup>
+				<h1 id="site-title"><span><a rel="home" title="BitNative" href="./index.html">Bit<span style="color:#4B8DBC;">Native</span></a></span></h1>
+				<h2 id="site-description">Clean Code by Cory House</h2>
+			</hgroup>
+
+			
+								<form method="get" id="searchform" action="./index.html">
+		<label for="s" class="assistive-text">Search</label>
+		<input type="text" class="field" name="s" id="s" placeholder="Search" />
+		<input type="submit" class="submit" name="submit" id="searchsubmit" value="Search" />
+	</form>
+			
+			<nav id="access" role="navigation">
+				<h3 class="assistive-text">Main menu</h3>
+								<div class="skip-link"><a class="assistive-text" href="#content" title="Skip to primary content">Skip to primary content</a></div>
+				<div class="skip-link"><a class="assistive-text" href="#secondary" title="Skip to secondary content">Skip to secondary content</a></div>
+								<div class="menu"><ul><li ><a href="./index.html">Home</a></li><li class="page_item page-item-25"><a href="./portfolio/index.html">Portfolio</a></li><li class="page_item page-item-36"><a href="./reading-list/index.html">Reading</a></li><li class="page_item page-item-23"><a href="./presentations/index.html">Presentations</a></li><li class="page_item page-item-4"><a href="./about/index.html">About</a></li><li class="page_item page-item-68"><a href="./contact/index.html">Contact</a></li></ul></div>
+			</nav><!-- #access -->
+	</header><!-- #branding -->
+
+
+	<div id="main">
+		<div id="primary">
+			<div id="content" role="main">
+
+				
+					
+<article id="post-1146" class="post-1146 post type-post status-publish format-standard hentry category-clean-code tag-c tag-clean-code tag-javascript">
+	<header class="entry-header">
+		<h1 class="entry-title">Writing in a Dynamic Language? Naming Matters More.</h1>
+
+				<div class="entry-meta">
+			<span class="sep">Posted on </span><a href="./2013/10/18/dynamic-language-naming-matters-more/index.html" title="9:23 pm" rel="bookmark"><time class="entry-date" datetime="2013-10-18T21:23:47+00:00" pubdate>October 18, 2013</time></a><span class="by-author"> <span class="sep"> by </span> <span class="author vcard"><a class="url fn n" href="./author/admin/index.html" title="View all posts by Cory House" rel="author">Cory House</a></span></span>		</div><!-- .entry-meta -->
+			</header><!-- .entry-header -->
+
+	<div class="entry-content">
+		<p>Sure, well-named variables and functions are important in all programming languages. But when is a name good enough? And when is it especially critical? I just received an interesting comment about my <a href="./training/Courses/TableOfContents/writing-clean-code-humans/index.html" title="Clean Code: Writing Code for Humans" target="_blank">new Clean Code course on Pluralsight</a>. The commenter felt that &#8220;Get&#8221; is a fine method name and used the example of <code>person.Get(personId)</code>. This example reads clearly enough, but there&#8217;s three reasons to question such a short function name, particularly when working in a dynamic language. </p>
+<h2>1. Statically Typed Languages Help Convey Intent</h2>
+<p>First, <strong>method names matter more in dynamic languages than typed languages</strong>. Why? In statically typed languages the parameter types help convey intent. Consider JavaScript vs C# for this example:</p>
+<p><strong>JavaScript</strong></p>
+<pre class="brush: javascript; gutter: false; first-line: 1; highlight: []; html-script: false">
+    function get(personId) {
+        //logic to get person here
+    }
+</pre>
+<p><strong>C#</strong></p>
+<pre class="brush: csharp; gutter: false; first-line: 1; highlight: []; html-script: false">public Person Get(int personId) 
+{
+   //logic to get person here
+}</pre>
+<p>Note the two additional pieces of fidelity that you pick up in C#:</p>
+<ol>
+<li><strong>Parameter type</strong> &#8211; You can see a personId of type int is the argument</li>
+<li><strong>Return type</strong> &#8211; It&#8217;s clear the method returns a person. There&#8217;s no need to read the body of the method to know this in C#.</li>
+</ol>
+<p>These two pieces of information help clarify the intent of the function. Thus, you can certainly get away with more terse method names in statically typed languages. </p>
+<h2>2. What about the future?</h2>
+<p><a href="./wp-content/uploads/2013/10/back_to_the_future_by_lowrider_girl-d3etzig.jpg" class="pull-right"><img src="./wp-content/uploads/2013/10/back_to_the_future_by_lowrider_girl-d3etzig-300x190.jpg" alt="By Lowrider-Girl on Deviant Art at http://lowrider-girl.deviantart.com/art/Back-To-The-Future-206312200" width="300" height="190" class="size-medium wp-image-1169" /></a>There&#8217;s a second issue with a short method name like &#8220;Get&#8221;. What happens later when there are multiple ways to get a person by the same datatype? Imagine we create a new function that gets a user by phone number or Social Security Number. (insert gasps here). At this point the method name &#8220;Get&#8221; becomes risky business. People may pass it a phone number, not realizing it expects a personId. You&#8217;d thus be likely to rename &#8220;Get&#8221; to &#8220;GetByPersonId&#8221; at that time to resolve the ambiguity caused by the short function name. And this leads to the third issue.</p>
+<h2>3. The Risky Rename</h2>
+<p>One could certainly argue that&#8217;s GetByPersonId is what the method should&#8217;ve been named in the first place &#8211; especially in a dynamic language. And this leads to the final reason naming matters more in dynamic languages: When you decide to rename variables and functions later, <strong>statically typed languages allow you to &#8220;lean on the compiler&#8221; for safety</strong>. This term comes from Michael Feathers&#8217; book &#8220;<a href="./Working-Effectively-Legacy-Michael-Feathers/dp/0131177052/ref=sr_1_1/index.html" title="Working Effectively with Legacy Code" target="_blank">Working Effectively with Legacy Code</a>&#8220;.</p>
+<blockquote><p>Leaning on the compiler involves two steps:</p>
+<ol>
+<li>Altering a declaration to cause compile errors</li>
+<li>Navigating to those errors and making changes</li>
+</ol>
+<p>You can lean on the compiler to make structural changes to your program.<br />
+-Michael Feathers</p></blockquote>
+<p>You have no such crutch in a dynamic language and thus introduce greater risk anytime you rename. This is also why a robust testing suite is particularly critical in dynamic languages &#8211; it helps fill in for simple bad reference issues that a compiler would&#8217;ve caught in a statically typed language.</p>
+<p>The bottom line is we live in a world of intellisense, high resolutions, and dirt cheap storage. So when torn on which name to choose, clean coders should <strong>err on the side of clarity rather than brevity</strong>. And in a dynamic language, this principle is all the more important.</p>
+<p>There&#8217;s much more to be said on the topic of variable and function naming. To learn more, check out &#8220;Clean Code: Writing Code for Humans&#8221; at the link below and chime in on <a href="./item/index.html" target="_blank">Hacker News</a>.</p>
+<p><a href="./training/Courses/TableOfContents/writing-clean-code-humans/index.html"><img src="./wp-content/uploads/2012/10/clean-code-banner.png" alt="Clean Code: Writing Code for Human on Pluralsight" width="928" height="120" class="alignnone size-full wp-image-1136" /></a></p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-official sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><div class="twitter_button"><iframe allowtransparency="true" frameborder="0" scrolling="no" src="./widgets/tweet_button.html" style="width:101px; height:20px;"></iframe></div></li><li class="share-google-plus-1"><div class="googleplus1_button"><div class="g-plus" data-action="share" data-annotation="bubble" data-href="/2013/10/18/dynamic-language-naming-matters-more/index.html"></div></div></li><li class="share-reddit"><div class="reddit_button"><iframe src="./static/button/button1.html" height="22" width="120" scrolling="no" frameborder="0"></iframe></div></li><li class="share-facebook"><div class="like_button"><iframe src="./plugins/like.php" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:96px; height:21px;" allowTransparency="true"></iframe></div></li><li class="share-linkedin"><div class="linkedin_button"><script type="in/share" data-url="./2013/10/18/dynamic-language-naming-matters-more/index.html" data-counter="right"></script></div></li><li><a href="#" class="sharing-anchor sd-button share-more"><span>More</span></a></li><li class="share-end"></li></ul><div class="sharing-hidden"><div class="inner" style="display: none;"><ul><li class="share-tumblr"><a target="" href="./share/link/index.html" title="Share on Tumblr" style="display:inline-block; text-indent:-9999px; overflow:hidden; width:62px; height:20px; background:url("./v1/share_2.png") top left no-repeat transparent;">Share on Tumblr</a></li><li class="share-email"><a rel="nofollow" class="share-email sd-button" href="./2013/10/18/dynamic-language-naming-matters-more/index.html" title="Click to email this to a friend"><span>Email</span></a></li><li class="share-end"></li><li class="share-end"></li></ul></div></div></div></div></div>			</div><!-- .entry-content -->
+
+	<footer class="entry-meta">
+		This entry was posted in <a href="./category/clean-code/index.html" title="View all posts in Clean Code" rel="category tag">Clean Code</a> and tagged <a href="./tag/c/index.html" rel="tag">C#</a>, <a href="./tag/clean-code/index.html" rel="tag">Clean Code</a>, <a href="./tag/javascript/index.html" rel="tag">javascript</a> by <a href="./author/admin/index.html">Cory House</a>. Bookmark the <a href="./2013/10/18/dynamic-language-naming-matters-more/index.html" title="Permalink to Writing in a Dynamic Language? Naming Matters More." rel="bookmark">permalink</a>.		
+			</footer><!-- .entry-meta -->
+</article><!-- #post-1146 -->
+
+						<div id="comments">
+	
+	
+			<h2 id="comments-title">
+			14 thoughts on &ldquo;<span>Writing in a Dynamic Language? Naming Matters More.</span>&rdquo;		</h2>
+
+		
+		<ol class="commentlist">
+				<li class="post pingback">
+		<p>Pingback: <a href='./2013/10/21/writing-in-a-dynamic-language-naming-matters-more/index.html' rel='external nofollow' class='url'>Writing in a Dynamic Language? Naming Matters More. | Enjoying The Moment</a></p>
+	</li><!-- #comment-## -->
+	<li class="post pingback">
+		<p>Pingback: <a href='./2013/10/22/coder-read-20131022-lets-http-2-0/index.html' rel='external nofollow' class='url'>Coder Read #20131022: Let&#8217;s HTTP 2.0 | Coders Grid</a></p>
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-3371">
+		<article id="comment-3371" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/d2c70a8490d6edd60e1bcbf44db0f074/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">James Thiele</span> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3371/index.html"><time pubdate datetime="2013-10-21T16:24:18+00:00">October 21, 2013 at 4:24 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I don&#8217;t think GetByPersonId() goes far enough. I suggest PersonFromPersonID() which puts the return type and the parameter in the function name.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3371#respond' onclick='return addComment.moveForm("comment-3371", "3371", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-3397">
+		<article id="comment-3397" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-3397/index.html"><time pubdate datetime="2013-10-21T20:56:51+00:00">October 21, 2013 at 8:56 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great point James. I can certainly see the logic of mentioning the return type in a dynamic language. Though if you include the return type, I wouldn&#8217;t drop the verb. So I&#8217;d go even one step farther: GetPersonByPersonId. Typically, functions should start with a verb. The importance of starting with a verb becomes especially clear when you add other functionality like DeletePersonByPersonId, etc.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3397#respond' onclick='return addComment.moveForm("comment-3397", "3397", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-odd thread-alt depth-1" id="li-comment-3435">
+		<article id="comment-3435" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/1d88987adbfefc27636007c8c946d9a2/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">Adam Bedell</span> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3435/index.html"><time pubdate datetime="2013-10-22T02:57:47+00:00">October 22, 2013 at 2:57 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>/**<br />
+* @Namespace &#8211; Person<br />
+* @Function  get &#8211; gets a person by their id<br />
+* @Param {int} &#8211; personId<br />
+*@Return {Person} &#8211; The functions returns a person object<br />
+*/</p>
+<p>this.gets you a documented api. I don&#8217;t disagree but in early development while things change name/functionality and scope a bunch I think intelligent declarative variable names can take longer than just documenting it</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3435#respond' onclick='return addComment.moveForm("comment-3435", "3435", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-3458">
+		<article id="comment-3458" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-3458/index.html"><time pubdate datetime="2013-10-22T07:17:29+00:00">October 22, 2013 at 7:17 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Sure Adam, this would certainly help. But I&#8217;d still argue a well named function is critical. Agreed? The risk here is this comment style becoming a crutch for poor naming</p>
+<p>For example, this:</p>
+<p><code>var oneDozen = 12;</code></p>
+<p>is preferable to:</p>
+<p><code>var x = 12; //one dozen </code></p>
+<p>While your solution would certainly clearly document the API, I feel comments should only be added when the code can&#8217;t be sufficiently expressive on its own. I prefer James suggested approach for this reason.  Code is much more likely to be kept updated than comments and it doesn&#8217;t burn another 6 lines on the screen for every function. That said, I agree your approach can be useful as long as the author doesn&#8217;t stop worrying about naming things well due to over-reliance on comments.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3458#respond' onclick='return addComment.moveForm("comment-3458", "3458", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment even depth-3" id="li-comment-6198">
+		<article id="comment-6198" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/dd1696879621083cb32811a3b8926cd2/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./index.html' rel='external nofollow' class='url'>William Bowers</a></span> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-6198/index.html"><time pubdate datetime="2013-11-26T15:51:51+00:00">November 26, 2013 at 3:51 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>`var oneDozen = 12;` is not preferable to `var x = 12;`. In fact, they are both bad. `x` is bad because it says nothing about the kind of data it contains (unless it&#8217;s the x point value, x axis, etc), and `oneDozen` is bad because it&#8217;s simply restating the exact data it contains.</p>
+<p>Note that `ONE_DOZEN` wouldn&#8217;t necessarily be a bad constant name (because it never changes), but it&#8217;s not a good variable name because the nature of variables are that they can and will change. My rule is, if changing the value means you have to change the name for it to make sense, it&#8217;s a bad name.</p>
+<p>A much better name, without knowing what those variables represent, would be something like `personCount` (using the content of the post).</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=6198#respond' onclick='return addComment.moveForm("comment-6198", "6198", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-4" id="li-comment-6230">
+		<article id="comment-6230" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-6230/index.html"><time pubdate datetime="2013-11-27T14:44:42+00:00">November 27, 2013 at 2:44 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>My example was intended to be interpreted as JavaScript. I agree if in C# declaring a constant would be preferable.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=6230#respond' onclick='return addComment.moveForm("comment-6230", "6230", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-3466">
+		<article id="comment-3466" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/82a60bb38342f8f84da434535183e21b/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn">arame3333</span> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3466/index.html"><time pubdate datetime="2013-10-22T08:31:03+00:00">October 22, 2013 at 8:31 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Hi Cory, thank you for blogging in relation to my question! Interesting answers as well. I would like to come back to the second point you are making. The implication I am getting from your point is that method overloading is a bad idea. If the intention is to return a person, you could overload the parameter in the Get method so it can take different data types. However as I write this I am thinking that that can be a problem if you want to send a parameter as a string which might be a telephone number or an email address. So then method overloading probably has limited scope in clean coding?</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3466#respond' onclick='return addComment.moveForm("comment-3466", "3466", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment odd alt depth-2" id="li-comment-3467">
+		<article id="comment-3467" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/82a60bb38342f8f84da434535183e21b/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn">arame3333</span> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-3467/index.html"><time pubdate datetime="2013-10-22T08:33:33+00:00">October 22, 2013 at 8:33 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Oh and a second point I get from your answers; it is good to have the same standards for dynamic and strongly typed languages. Seems like a good idea, but important to bear in mind in this example that what looks good in one may not look good in the other.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3467#respond' onclick='return addComment.moveForm("comment-3467", "3467", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment byuser comment-author-admin bypostauthor even depth-2" id="li-comment-3475">
+		<article id="comment-3475" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-3475/index.html"><time pubdate datetime="2013-10-22T10:21:23+00:00">October 22, 2013 at 10:21 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Method overloading in dynamic languages is troublesome because one must write ad-hoc logic to sniff the parameter datatype. This gets particularly tricky when the same datatype is being passed, as in the example of passing either a phone number or a personId to a function simply called &#8220;Get&#8221;. Since they&#8217;re both ints, how would one determine the intent? And even if one were a string and the other an int, it would require code within the function body to sniff the parameter. I consider this a strong smell. I&#8217;d much prefer two separate well-named functions that handle a specific input. To avoid repeating yourself you could always have these two separate delegate to another function.</p>
+<p>Overloaded methods are less an issue in strongly typed languages since the intent is clearer with explicit parameter types and completely separate function bodies can be defined to handle each type.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=3475#respond' onclick='return addComment.moveForm("comment-3475", "3475", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+	<li class="comment odd alt thread-odd thread-alt depth-1" id="li-comment-5949">
+		<article id="comment-5949" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/e06b1512e08ba128411c0e6ed7d250d8/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5949/index.html"><time pubdate datetime="2013-11-22T17:52:50+00:00">November 22, 2013 at 5:52 pm</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>I agree that strongly typed languages help communicate intent to the programmer by including the return type in the method definition, but I would argue that this is merely a byproduct of satisfying the compiler and should be completely unnecessary where the programmer is concerned.</p>
+<p>As a Rubyist, I would have not give the method Person.get() (or find()) another thought. I&#8217;d assume it takes an integer ID as the argument and returns a person instance per the language&#8217;s conventions. If not, you&#8217;re doing it wrong™. This is one of the reasons I like Ruby. Expecting Person.get() to take a phone number or ss#, per your example, would be generally be a bad assumption.</p>
+<p>It would be nice to have a compiler to catch gaps in my testing suite, but why are there gaps in the first place? Renaming a method and finding an all-green test suite would probably be another you&#8217;re doing it wrong™ situation with a dynamic language.</p>
+<p>I also agree that programmers should aim for clarity over brevity. However, one of the nice things about using an opinionated language (or at least a language with a dominating opinionated framework) is that you can achieve clarity without sacrificing brevity.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=5949#respond' onclick='return addComment.moveForm("comment-5949", "5949", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+	<li class="comment even thread-even depth-1" id="li-comment-5952">
+		<article id="comment-5952" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/9007e377e91f6b4b3acb654fbc86f6e4/index.html' class='avatar avatar-68 photo' height='68' width='68' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5952/index.html"><time pubdate datetime="2013-11-23T03:09:30+00:00">November 23, 2013 at 3:09 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great article ! Never forget duck typing: you must care more about the semantics of the object than what their type will be at execution, so make it explicit in your function names.</p>
+<p>Just a little remark though: You use &#8220;strongly typed&#8221; as the opposite of &#8220;dynamically typed&#8221;. Actually, Python is strongly typed ! (meaning you don&#8217;t have arbitrary type conversions like in JS, when you do &#8220;1&#8243; + 1 for instance).</p>
+<p>The opposite of &#8220;dynamically typed&#8221; is &#8220;statically typed&#8221;.</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=5952#respond' onclick='return addComment.moveForm("comment-5952", "5952", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	<ul class="children">
+	<li class="comment byuser comment-author-admin bypostauthor odd alt depth-2" id="li-comment-5954">
+		<article id="comment-5954" class="comment">
+			<footer class="comment-meta">
+				<div class="comment-author vcard">
+					<img alt='' src='./avatar/09e16ce7b4bc21025c9940f5a167cfa9/index.html' class='avatar avatar-39 photo' height='39' width='39' /><span class="fn"><a href='./a></span> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5954/index.html"><time pubdate datetime="2013-11-23T08:13:06+00:00">November 23, 2013 at 8:13 am</time></a> <span class="says">said:</span>
+									</div><!-- .comment-author .vcard -->
+
+				
+			</footer>
+
+			<div class="comment-content"><p>Great point Ahmed. I&#8217;ve updated the post accordingly. Thanks!</p>
+</div>
+
+			<div class="reply">
+				<a class='comment-reply-link' href='./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email&#038;replytocom=5954#respond' onclick='return addComment.moveForm("comment-5954", "5954", "respond", "1146")'>Reply <span>&darr;</span></a>			</div><!-- .reply -->
+		</article><!-- #comment-## -->
+
+	</li><!-- #comment-## -->
+</ul><!-- .children -->
+</li><!-- #comment-## -->
+		</ol>
+
+		
+	
+									<div id="respond" class="comment-respond">
+				<h3 id="reply-title" class="comment-reply-title">Leave a Reply <small><a rel="nofollow" id="cancel-comment-reply-link" href="./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&amp;utm_medium=email#respond" style="display:none;">Cancel reply</a></small></h3>
+									<form action="./wp-comments-post.php" method="post" id="commentform" class="comment-form">
+																			<p class="comment-notes">Your email address will not be published. Required fields are marked <span class="required">*</span></p>							<p class="comment-form-author"><label for="author">Name <span class="required">*</span></label> <input id="author" name="author" type="text" value="" size="30" aria-required='true' /></p>
+<p class="comment-form-email"><label for="email">Email <span class="required">*</span></label> <input id="email" name="email" type="text" value="" size="30" aria-required='true' /></p>
+<p class="comment-form-url"><label for="url">Website</label> <input id="url" name="url" type="text" value="" size="30" /></p>
+												<p class="comment-form-comment"><label for="comment">Comment</label> <textarea id="comment" name="comment" cols="45" rows="8" aria-required="true"></textarea></p>						<p class="form-allowed-tags">You may use these <abbr title="HyperText Markup Language">HTML</abbr> tags and attributes:  <code>&lt;a href=&quot;&quot; title=&quot;&quot;&gt; &lt;abbr title=&quot;&quot;&gt; &lt;acronym title=&quot;&quot;&gt; &lt;b&gt; &lt;blockquote cite=&quot;&quot;&gt; &lt;cite&gt; &lt;code&gt; &lt;del datetime=&quot;&quot;&gt; &lt;em&gt; &lt;i&gt; &lt;q cite=&quot;&quot;&gt; &lt;strike&gt; &lt;strong&gt; </code></p>						<p class="form-submit">
+							<input name="submit" type="submit" id="submit" value="Post Comment" />
+							<input type='hidden' name='comment_post_ID' value='1146' id='comment_post_ID' />
+<input type='hidden' name='comment_parent' id='comment_parent' value='0' />
+						</p>
+						<p style="display: none;"><input type="hidden" id="akismet_comment_nonce" name="akismet_comment_nonce" value="c94e32530c" /></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_comments" id="subscribe_comments" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-label" for="subscribe_comments" style="display: inline;">Notify me of follow-up comments by email.</label></p><p class="comment-subscription-form"><input type="checkbox" name="subscribe_blog" id="subscribe_blog" value="subscribe" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" /> <label class="subscribe-label" id="subscribe-blog-label" for="subscribe_blog" style="display: inline;">Notify me of new posts by email.</label></p>					</form>
+							</div><!-- #respond -->
+			
+</div><!-- #comments -->
+
+				
+			</div><!-- #content -->
+		</div><!-- #primary -->
+		<div id="secondary" class="widget-area" role="complementary">
+			<aside id="text-5" class="widget widget_text"><h3 class="widget-title">About Cory</h3>			<div class="textwidget"><p>
+<img src="./images/cory.png" width="100" height="100" alt="Cory House Kansas City Web Developer C# .NET MVC jQuery" style="float:left; margin-right:10px;"><strong>Cory House</strong> is a software developer in Kansas City, an independent consultant, Pluralsight author, avid tech reader, and conference speaker. I believe in clean code, pragmatic development, and responsive native UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles. <br/>
+<a href="./about">About</a> | <a href="./contact">Contact</a>
+</p>
+</div>
+		</aside><aside id="text-3" class="widget widget_text"><h3 class="widget-title">Follow me</h3>			<div class="textwidget"><a href="./BitNative/index.html" target="_blank"><img src="./images/social/rss.png" alt="Subscribe to BitNative.com RSS Feed"></a>
+
+<a href="./profile/view/index.html"  target="_blank"><img src="./images/social/linkedin.png" alt="Cory House's LinkedIn Profile"></a>
+
+<a href="./housecor/index.html" target="_blank"><img src="./images/social/twitter.png" alt="@ housecor on Twitter"></a>
+
+<a href="./u/0/104997628038333365690/posts/index.html" target="_blank"><img src="./images/social/google-plus.png" alt="Google Plus"></a>
+
+<a href="./coryhouse/index.html"><img src="./images/social/github.png" alt="Cory House on GitHub"></a>
+
+<p><a href="./f/f.fbz"><img src="./images/email-icon-trans.png"> Get email when I post</a></p>
+
+<a href='./Speakers/SearchCommunitySpeakers.aspx'><img alt='INETA Community Speakers Program' border='0' src='./images/OfficialLogos/InetaCommunitySpeakersRequestMe.png' /></a>
+</div>
+		</aside><aside id="text-2" class="widget widget_text"><h3 class="widget-title">StackOverflow</h3>			<div class="textwidget"><a href="./users/26180/cory-house/index.html">
+<img src="./users/flair/26180.png" width="208" height="58" alt="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers" title="profile for Cory House at Stack Overflow, Q&amp;A for professional and enthusiast programmers">
+</a></div>
+		</aside>		<aside id="recent-posts-2" class="widget widget_recent_entries">		<h3 class="widget-title">Recent Posts</h3>		<ul>
+					<li>
+				<a href="./2013/10/18/dynamic-language-naming-matters-more/index.html">Writing in a Dynamic Language? Naming Matters More.</a>
+						</li>
+					<li>
+				<a href="./2013/10/07/writing-code-know-your-boundaries/index.html">Writing Code? Know Your Boundaries.</a>
+						</li>
+					<li>
+				<a href="./2013/10/06/javascript-configuration-object-pattern/index.html">JavaScript Configuration Object Pattern: JSON Saves the Day</a>
+						</li>
+					<li>
+				<a href="./2013/09/27/knockoutjs-maintain-input-focus-while-tabbing-and-rebinding/index.html">KnockoutJS: Maintain Input Focus While Tabbing and Rebinding</a>
+						</li>
+					<li>
+				<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html">Warn Users of Unsaved Changes with jQuery</a>
+						</li>
+				</ul>
+		</aside><aside id="twitter_timeline-2" class="widget widget_twitter_timeline"><a class="twitter-timeline" data-widget-id="353363079351902208" data-theme="light" data-link-color="#f96e5b" data-border-color="#e8e8e8" width="225" height="400" lang="EN">My Tweets</a></aside><aside id="tag_cloud-2" class="widget widget_tag_cloud"><h3 class="widget-title">Tags</h3><div class="tagcloud"><a href='./tag/agile/index.html' class='tag-link-10' title='1 topic' style='font-size: 8pt;'>agile</a>
+<a href='./tag/architecture/index.html' class='tag-link-35' title='1 topic' style='font-size: 8pt;'>architecture</a>
+<a href='./tag/c/index.html' class='tag-link-42' title='3 topics' style='font-size: 15.636363636364pt;'>C#</a>
+<a href='./tag/career-development/index.html' class='tag-link-34' title='1 topic' style='font-size: 8pt;'>Career development</a>
+<a href='./tag/clean-code/index.html' class='tag-link-6' title='3 topics' style='font-size: 15.636363636364pt;'>Clean Code</a>
+<a href='./tag/comments/index.html' class='tag-link-23' title='1 topic' style='font-size: 8pt;'>comments</a>
+<a href='./tag/css/index.html' class='tag-link-41' title='2 topics' style='font-size: 12.581818181818pt;'>CSS</a>
+<a href='./tag/html/index.html' class='tag-link-44' title='1 topic' style='font-size: 8pt;'>HTML</a>
+<a href='./tag/javascript/index.html' class='tag-link-31' title='6 topics' style='font-size: 22pt;'>javascript</a>
+<a href='./tag/javascript-chrome/index.html' class='tag-link-36' title='1 topic' style='font-size: 8pt;'>JavaScript Chrome</a>
+<a href='./tag/jquery/index.html' class='tag-link-38' title='1 topic' style='font-size: 8pt;'>jQuery</a>
+<a href='./tag/json/index.html' class='tag-link-30' title='2 topics' style='font-size: 12.581818181818pt;'>JSON</a>
+<a href='./tag/knockout-2/index.html' class='tag-link-29' title='2 topics' style='font-size: 12.581818181818pt;'>knockout</a>
+<a href='./tag/knockoutjs/index.html' class='tag-link-39' title='1 topic' style='font-size: 8pt;'>knockoutJS</a>
+<a href='./tag/macro/index.html' class='tag-link-8' title='1 topic' style='font-size: 8pt;'>Macro</a>
+<a href='./tag/mvvm/index.html' class='tag-link-32' title='1 topic' style='font-size: 8pt;'>MVVM</a>
+<a href='./tag/pdd/index.html' class='tag-link-11' title='1 topic' style='font-size: 8pt;'>pdd</a>
+<a href='./tag/prototyping/index.html' class='tag-link-9' title='1 topic' style='font-size: 8pt;'>prototyping</a>
+<a href='./tag/rest/index.html' class='tag-link-13' title='1 topic' style='font-size: 8pt;'>REST</a>
+<a href='./tag/serialization/index.html' class='tag-link-33' title='1 topic' style='font-size: 8pt;'>serialization</a>
+<a href='./tag/signal-to-noise/index.html' class='tag-link-22' title='1 topic' style='font-size: 8pt;'>Signal to noise</a>
+<a href='./tag/spa/index.html' class='tag-link-40' title='1 topic' style='font-size: 8pt;'>SPA</a>
+<a href='./tag/sql/index.html' class='tag-link-43' title='1 topic' style='font-size: 8pt;'>SQL</a>
+<a href='./tag/technical-debt/index.html' class='tag-link-5' title='2 topics' style='font-size: 12.581818181818pt;'>Technical Debt</a>
+<a href='./tag/visual-studio/index.html' class='tag-link-7' title='1 topic' style='font-size: 8pt;'>Visual Studio</a>
+<a href='./tag/waterfall/index.html' class='tag-link-12' title='1 topic' style='font-size: 8pt;'>waterfall</a>
+<a href='./tag/wcf/index.html' class='tag-link-16' title='1 topic' style='font-size: 8pt;'>WCF</a>
+<a href='./tag/web-api/index.html' class='tag-link-15' title='1 topic' style='font-size: 8pt;'>Web API</a>
+<a href='./tag/web-services/index.html' class='tag-link-14' title='1 topic' style='font-size: 8pt;'>Web Services</a></div>
+</aside><aside id="archives-2" class="widget widget_archive"><h3 class="widget-title">Previous Posts</h3>		<ul>
+			<li><a href='./2013/10/index.html'>October 2013</a></li>
+	<li><a href='./2013/09/index.html'>September 2013</a></li>
+	<li><a href='./2013/08/index.html'>August 2013</a></li>
+	<li><a href='./2013/07/index.html'>July 2013</a></li>
+	<li><a href='./2013/04/index.html'>April 2013</a></li>
+	<li><a href='./2013/03/index.html'>March 2013</a></li>
+	<li><a href='./2013/02/index.html'>February 2013</a></li>
+	<li><a href='./2012/10/index.html'>October 2012</a></li>
+	<li><a href='./2012/08/index.html'>August 2012</a></li>
+	<li><a href='./2012/05/index.html'>May 2012</a></li>
+	<li><a href='./2012/04/index.html'>April 2012</a></li>
+		</ul>
+</aside><aside id="recent-comments-2" class="widget widget_recent_comments"><h3 class="widget-title">Recent Comments</h3><ul id="recentcomments"><li class="recentcomments"><a href='./a> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-6230/index.html">Writing in a Dynamic Language? Naming Matters More.</a></li><li class="recentcomments"><a href='./index.html' rel='external nofollow' class='url'>William Bowers</a> on <a href="./2013/10/18/dynamic-language-naming-matters-more/#comment-6198/index.html">Writing in a Dynamic Language? Naming Matters More.</a></li><li class="recentcomments"><a href='./a> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5954/index.html">Writing in a Dynamic Language? Naming Matters More.</a></li><li class="recentcomments"><a href='./a> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5952/index.html">Writing in a Dynamic Language? Naming Matters More.</a></li><li class="recentcomments"><a href='./a> on <a href=/index.html"/2013/10/18/dynamic-language-naming-matters-more/#comment-5949/index.html">Writing in a Dynamic Language? Naming Matters More.</a></li></ul></aside><aside id="reading-2" class="widget widget_reading"><h3 class="widget-title">Now Reading</h3>
+	<!-- ISBN: 032154420X -->
+		<div class='currentlyreading' id='currenlyreading-ISBN032154420X'>
+			<a href='./books/index.html'><img class='currentlyreading' id='currenlyreading-ISBN032154420X-img' style='-moz-box-shadow: #CCC 5px 5px 5px; -webkit-box-shadow: #CCC 5px 5px 5px; -khtml-box-shadow: #CCC 5px 5px 5px; box-shadow: #CCC 5px 5px 5px;' src='./books/index.html' alt='ISBN: 032154420X' title='ISBN: 032154420X'/></a>
+		</div>
+</aside><aside id="linkcat-2" class="widget widget_links"><h3 class="widget-title">Blogroll</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="./a></li>
+<li><a href=/index.html"/dwahlin/index.html" title="Dan Wahlin Weblog" target="_blank">Dan Wahlin</a></li>
+<li><a href="./index.html" title="Dodgy Coder Blog" target="_blank">Dodgy Coder</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/b/ericlippert/index.html" title="Eric Lippert&#8217;s Blog" target="_blank">Fabulous Adventures in Coding</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/articles.html" title="Essays by Paul Graham" target="_blank">Paul Graham</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/scottgu/index.html" title="Scott Guthrie&#8217;s Blog">Scott Guthrie</a></li>
+<li><a href="./a></li>
+<li><a href=/index.html"/svn/index.html" title="37Signals blog">Signal vs. Noise</a></li>
+<li><a href="./index.html" title="Ted Dziuba&#8217;s Blog" target="_blank">Ted Dziuba</a></li>
+
+	</ul>
+</aside>
+		</div><!-- #secondary .widget-area -->
+
+	</div><!-- #main -->
+
+	<footer id="colophon" role="contentinfo">
+
+			
+
+			<div id="site-generator">
+								<a href="./index.html" title="Semantic Personal Publishing Platform" rel="generator">&copy;2013 Cory House</a>
+			</div>
+	</footer><!-- #colophon -->
+</div><!-- #page -->
+
+
+<!-- WP SyntaxHighlighter Ver.1.7.3 Begin -->
+<script type="text/javascript" src="./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shCore.js"></script>
+<script type="text/javascript" src="./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shAutoloader.js"></script>
+<script type="text/javascript" src="./wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushXml.js"></script>
+<script type="text/javascript">//<![CDATA[
+	SyntaxHighlighter.autoloader(
+	"applescript	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushAppleScript.js?ver=3.0"
+	,"as3 actionscript3	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushAS3.js?ver=3.0"
+	,"bash shell	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushBash.js?ver=3.0"
+	,"cf coldfusion	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushColdFusion.js?ver=3.0"
+	,"cpp c	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushCpp.js?ver=3.0"
+	,"c# c-sharp csharp	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushCSharp.js?ver=3.0"
+	,"css	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushCss.js?ver=3.0"
+	,"delphi pas pascal	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushDelphi.js?ver=3.0"
+	,"diff patch	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushDiff.js?ver=3.0"
+	,"erl erlang	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushErlang.js?ver=3.0"
+	,"groovy	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushGroovy.js?ver=3.0"
+	,"java	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushJava.js?ver=3.0"
+	,"jfx javafx	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushJavaFX.js?ver=3.0"
+	,"js jscript javascript	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushJScript.js?ver=3.0"
+	,"perl pl	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPerl.js?ver=3.0"
+	,"php	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPhp.js?ver=3.0"
+	,"plain text	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPlain.js?ver=3.0"
+	,"ps powershell	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPowerShell.js?ver=3.0"
+	,"py python	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushPython.js?ver=3.0"
+	,"rails ror ruby rb	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushRuby.js?ver=3.0"
+	,"sass scss	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushSass.js?ver=3.0"
+	,"scala	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushScala.js?ver=3.0"
+	,"sql	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushSql.js?ver=3.0"
+	,"vb vbnet	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushVb.js?ver=3.0"
+	,"xml xhtml xslt html	http://www.bitnative.com/wp-content/plugins/wp-syntaxhighlighter/syntaxhighlighter3/scripts/shBrushXml.js?ver=3.0"
+	);
+	SyntaxHighlighter.defaults['auto-links'] = true;
+	SyntaxHighlighter.defaults['quick-code'] = true;
+	SyntaxHighlighter.defaults['title'] = '';
+	SyntaxHighlighter.defaults['class-name'] = 'notranslate';
+	SyntaxHighlighter.defaults['collapse'] = false;
+	SyntaxHighlighter.defaults['first-line'] = 1;
+	SyntaxHighlighter.defaults['gutter'] = false;
+	SyntaxHighlighter.defaults['pad-line-numbers'] = false;
+	SyntaxHighlighter.defaults['smart-tabs'] = true;
+	SyntaxHighlighter.defaults['tab-size'] = 4;
+	SyntaxHighlighter.defaults['toolbar'] = false;
+	SyntaxHighlighter.config.strings.expandSource = '+ expand source';
+	SyntaxHighlighter.config.strings.help = '?';
+	SyntaxHighlighter.config.strings.alert = 'SyntaxHighlighter\n\n';
+	SyntaxHighlighter.config.strings.noBrush = "Can't find brush for: ";
+	SyntaxHighlighter.config.strings.brushNotHtmlScript = "Brush wasn't configured for html-script option: ";
+	SyntaxHighlighter.all();
+	
+//]]></script>
+<!-- WP SyntaxHighlighter Ver.1.7.3 End -->
+	<div style="display:none">
+	<div class="grofile-hash-map-d2c70a8490d6edd60e1bcbf44db0f074">
+	</div>
+	<div class="grofile-hash-map-09e16ce7b4bc21025c9940f5a167cfa9">
+	</div>
+	<div class="grofile-hash-map-1d88987adbfefc27636007c8c946d9a2">
+	</div>
+	<div class="grofile-hash-map-dd1696879621083cb32811a3b8926cd2">
+	</div>
+	<div class="grofile-hash-map-82a60bb38342f8f84da434535183e21b">
+	</div>
+	<div class="grofile-hash-map-e06b1512e08ba128411c0e6ed7d250d8">
+	</div>
+	<div class="grofile-hash-map-9007e377e91f6b4b3acb654fbc86f6e4">
+	</div>
+	</div>
+		<script type="text/javascript">
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-twitter' ).on( 'click', function() {
+				window.open( jQuery(this).attr( 'href' ), 'wpcomtwitter', 'menubar=1,resizable=1,width=600,height=350' );
+				return false;
+			});
+		});
+		</script>
+					<script type="text/javascript">
+			  (function() {
+			    var po = document.createElement('script'); po.type = 'text/javascript'; po.async = true;
+			    po.src = '/js/plusone.js';
+			    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(po, s);
+			  })();
+			</script>
+					<script type="text/javascript">
+		jQuery(document).on( 'ready post-load', function(){
+			jQuery( 'a.share-facebook' ).on( 'click', function() {
+				window.open( jQuery(this).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+		});
+		</script>
+		<script type="text/javascript">
+			jQuery( document ).ready( function() {
+			    jQuery.getScript( '/in.js', function success() {
+			        IN.init();
+			    });
+			});
+			jQuery( document.body ).on( 'post-load', function() {
+				if ( typeof IN != 'undefined' )
+					IN.parse();
+			});
+			</script><script type="text/javascript" src="./v1/share.js"></script>	<div id="sharing_email" style="display: none;">
+		<form action="./2013/10/18/dynamic-language-naming-matters-more/?utm_source=statuscode&#038;utm_medium=email" method="post">
+			<label for="target_email">Send to Email Address</label>
+			<input type="text" name="target_email" id="target_email" value="" />
+
+			
+				<label for="source_name">Your Name</label>
+				<input type="text" name="source_name" id="source_name" value="" />
+
+				<label for="source_email">Your Email Address</label>
+				<input type="text" name="source_email" id="source_email" value="" />
+
+			
+			
+			<img style="float: right; display: none" class="loading" src="./wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+			<input type="submit" value="Send Email" class="sharing_send" />
+			<a href="#cancel" class="sharing_cancel">Cancel</a>
+
+			<div class="errors errors-1" style="display: none;">
+				Post was not sent - check your email addresses!			</div>
+
+			<div class="errors errors-2" style="display: none;">
+				Email check failed, please try again			</div>
+
+			<div class="errors errors-3" style="display: none;">
+				Sorry, your blog cannot share posts by email.			</div>
+		</form>
+	</div>
+<script type='text/javascript' src='//platform.twitter.com/widgets.js?ver=3.7.1'></script>
+<script type='text/javascript' src='./wp-content/js/devicepx-jetpack.js'></script>
+<script type='text/javascript' src='./js/gprofiles.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/wpgroho.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var recaptcha_options = {"lang":"en"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='./wp-content/plugins/jetpack/modules/sharedaddy/sharing.js'></script>
+
+	<script src="./e-201348.js" type="text/javascript"></script>
+	<script type="text/javascript">
+	st_go({v:'ext',j:'1:2.6.1-beta1',blog:'41843988',post:'1146',tz:'-6'});
+	var load_cmc = function(){linktracker_init(41843988,1146,2);};
+	if ( typeof addLoadEvent != 'undefined' ) addLoadEvent(load_cmc);
+	else load_cmc();
+	</script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="profile" href="./xfn/11/index.html" />
+	<title>Warn Users of Unsaved Changes with jQuery &#8211; Cory House</title>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel='dns-prefetch' href='//v0.wordpress.com' />
+<link rel='dns-prefetch' href='//i0.wp.com' />
+<link rel='dns-prefetch' href='//c0.wp.com' />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Feed" href="./feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Comments Feed" href="./comments/feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="Cory House &raquo; Warn Users of Unsaved Changes with jQuery Comments Feed" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/feed/index.html" />
+<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/www.bitnative.com\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.3"}};
+/*! This file is auto-generated */
+!function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<link   rel='stylesheet' id='twentynineteen-jetpack-css' href='./p/jetpack/11.2.2/modules/theme-tools/compat/twentynineteen.css' media='all' />
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<link   rel='stylesheet' id='wp-block-library-css' href='./c/6.8.3/wp-includes/css/dist/block-library/style.min.css' media='all' />
+<style id='wp-block-library-inline-css'>
+.has-text-align-justify{text-align:justify;}
+</style>
+<style id='wp-block-library-theme-inline-css'>
+.wp-block-audio :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-audio :where(figcaption){color:#ffffffa6}.wp-block-audio{margin:0 0 1em}.wp-block-code{border:1px solid #ccc;border-radius:4px;font-family:Menlo,Consolas,monaco,monospace;padding:.8em 1em}.wp-block-embed :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-embed :where(figcaption){color:#ffffffa6}.wp-block-embed{margin:0 0 1em}.blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:#ffffffa6}:root :where(.wp-block-image figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme :root :where(.wp-block-image figcaption){color:#ffffffa6}.wp-block-image{margin:0 0 1em}.wp-block-pullquote{border-bottom:4px solid;border-top:4px solid;color:currentColor;margin-bottom:1.75em}.wp-block-pullquote cite,.wp-block-pullquote footer,.wp-block-pullquote__citation{color:currentColor;font-size:.8125em;font-style:normal;text-transform:uppercase}.wp-block-quote{border-left:.25em solid;margin:0 0 1.75em;padding-left:1em}.wp-block-quote cite,.wp-block-quote footer{color:currentColor;font-size:.8125em;font-style:normal;position:relative}.wp-block-quote:where(.has-text-align-right){border-left:none;border-right:.25em solid;padding-left:0;padding-right:1em}.wp-block-quote:where(.has-text-align-center){border:none;padding-left:0}.wp-block-quote.is-large,.wp-block-quote.is-style-large,.wp-block-quote:where(.is-style-plain){border:none}.wp-block-search .wp-block-search__label{font-weight:700}.wp-block-search__button{border:1px solid #ccc;padding:.375em .625em}:where(.wp-block-group.has-background){padding:1.25em 2.375em}.wp-block-separator.has-css-opacity{opacity:.4}.wp-block-separator{border:none;border-bottom:2px solid;margin-left:auto;margin-right:auto}.wp-block-separator.has-alpha-channel-opacity{opacity:1}.wp-block-separator:not(.is-style-wide):not(.is-style-dots){width:100px}.wp-block-separator.has-background:not(.is-style-dots){border-bottom:none;height:1px}.wp-block-separator.has-background:not(.is-style-wide):not(.is-style-dots){height:2px}.wp-block-table{margin:0 0 1em}.wp-block-table td,.wp-block-table th{word-break:normal}.wp-block-table :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-table :where(figcaption){color:#ffffffa6}.wp-block-video :where(figcaption){color:#555;font-size:13px;text-align:center}.is-dark-theme .wp-block-video :where(figcaption){color:#ffffffa6}.wp-block-video{margin:0 0 1em}:root :where(.wp-block-template-part.has-background){margin-bottom:0;margin-top:0;padding:1.25em 2.375em}
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<link   rel='stylesheet' id='mediaelement-css' href='./c/6.8.3/wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css' media='all' />
+<link   rel='stylesheet' id='wp-mediaelement-css' href='./c/6.8.3/wp-includes/js/mediaelement/wp-mediaelement.min.css' media='all' />
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #0073a8;--wp--preset--color--secondary: #005075;--wp--preset--color--dark-gray: #111;--wp--preset--color--light-gray: #767676;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 19.5px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36.5px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--normal: 22px;--wp--preset--font-size--huge: 49.5px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link   rel='stylesheet' id='twentynineteen-style-css' href='./wp-content/themes/twentynineteen/style.css' media='all' />
+<link   rel='stylesheet' id='twentynineteen-print-style-css' href='./wp-content/themes/twentynineteen/print.css' media='print' />
+<link   rel='stylesheet' id='prism-css-css' href='./wp-content/themes/twentynineteen/prism.css' media='all' />
+<link   rel='stylesheet' id='jetpack_css-css' href='./p/jetpack/11.2.2/css/jetpack.css' media='all' />
+<script   src="./c/6.8.3/wp-includes/js/jquery/jquery.min.js" id="jquery-core-js"></script>
+<script   src="./c/6.8.3/wp-includes/js/jquery/jquery-migrate.min.js" id="jquery-migrate-js"></script>
+<script   src="./wp-content/plugins/convertkit/resources/frontend/jquery.cookie.min.js" id="jquery-cookie-js"></script>
+<script id="convertkit-js-js-extra">
+var ck_data = {"ajaxurl":"https:\/\/www.bitnative.com\/wp-admin\/admin-ajax.php","post_has_tag":""};
+</script>
+<script   src="./wp-content/plugins/convertkit/resources/frontend/wp-convertkit.js" id="convertkit-js-js"></script>
+<link rel="./index.html" href="./wp-json/index.html" /><link rel="alternate" title="JSON" type="application/json" href="./wp-json/wp/v2/posts/915/index.html" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="./xmlrpc.php" />
+<meta name="generator" content="WordPress 6.8.3" />
+<link rel='shortlink' href='./p2Pzx2-eL/index.html' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="./wp-json/oembed/1.0/embed" />
+<link rel="canonical" href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html"/>
+
+<style>img#wpstats{display:none}</style>
+	<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="32x32" />
+<link rel="icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" sizes="192x192" />
+<link rel="apple-touch-icon" href="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+<meta name="msapplication-TileImage" content="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002-1.jpg" />
+</head>
+
+<body class="wp-singular post-template-default single single-post postid-915 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-twentynineteen singular image-filters-enabled">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+		<header id="masthead" class="site-header">
+
+			<div class="site-branding-container">
+				<div class="site-branding">
+
+			<div class="site-logo"><a href="./index.html" class="custom-logo-link" rel="home"><img width="190" height="190" src="./www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" class="custom-logo" alt="Cory House" decoding="async" srcset="/www.bitnative.com/wp-content/uploads/2012/04/cropped-IMG_8881-002.jpg" sizes="(max-width: 190px) 100vw, 190px" /></a></div>
+								<p class="site-title"><a href="./index.html" rel="home">Cory House</a></p>
+			
+				<nav id="site-navigation" class="main-navigation" aria-label="Top Menu">
+			<div class="menu-primary-navigation-container"><ul id="menu-primary-navigation" class="main-menu"><li id="menu-item-4036" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-4036"><a href="./a></li>
+<li id=/index.html"menu-item-4032" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4032"><a href="./courses/index.html">Courses</a></li>
+<li id="menu-item-4037" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4037"><a href="./training/index.html">Training</a></li>
+<li id="menu-item-4035" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4035"><a href="./presentations/index.html">Presentations</a></li>
+<li id="menu-item-4031" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4031"><a href="./appearances/index.html">Appearances</a></li>
+<li id="menu-item-4034" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4034"><a href="./about/index.html">About</a></li>
+</ul></div>
+			<div class="main-menu-more">
+				<ul class="main-menu">
+					<li class="menu-item menu-item-has-children">
+						<button class="submenu-expand main-menu-more-toggle is-empty" tabindex="-1"
+							aria-label="More" aria-haspopup="true" aria-expanded="false"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html"><g fill="none" fill-rule="evenodd"><path d="M0 0h24v24H0z"/><path fill="currentColor" fill-rule="nonzero" d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zM6 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></g></svg>
+						</button>
+						<ul class="sub-menu hidden-links">
+							<li class="mobile-parent-nav-menu-item">
+								<button class="menu-item-link-return"><svg class="svg-icon" width="24" height="24" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg>Back
+								</button>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</div>		</nav><!-- #site-navigation -->
+		</div><!-- .site-branding -->
+			</div><!-- .site-branding-container -->
+
+					</header><!-- #masthead -->
+
+	<div id="content" class="site-content">
+
+	<div id="primary" class="content-area">
+		<main id="main" class="site-main">
+
+			
+<article id="post-915" class="post-915 post type-post status-publish format-standard hentry category-javascript-2 tag-javascript tag-jquery entry">
+		<header class="entry-header">
+		
+<h1 class="entry-title">Warn Users of Unsaved Changes with jQuery</h1>
+<div class="entry-meta">
+	<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/index.html"></a></span></span>	<span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" rel="bookmark"><time class="entry-date published" datetime="2013-08-19T21:09:16-05:00">August 19, 2013</time><time class="updated" datetime="2015-04-28T11:05:05-05:00">April 28, 2015</time></a></span>	<span class="comment-count">
+				<span class="comments-link"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comments/index.html">16 Comments<span class="screen-reader-text"> on Warn Users of Unsaved Changes with jQuery</span></a></span>	</span>
+	</div><!-- .entry-meta -->
+	</header>
+	
+	<div class="entry-content">
+		<p>In web apps it&#8217;s helpful to warn the user if they attempt to navigate away after making changes without hitting save. But the tricky part is, how do you track when they&#8217;ve made changes? This is actually pretty trivial to pull off with a little bit of jQuery.</p>
+<ol>
+<li>Leverage the &#8220;on&#8221; function to attach an event handler to any change, keyup, or keydown events for any inputs, textareas, or selects:
+<div style="border: #000080 1px solid; color: #000; font-family: Consolas, 'Courier New', Courier, Monospace; font-size: 10pt">
+<div style="background: #f3f3f3; color: #000000; max-height: 300px; overflow: auto">
+<ol start="1" style="background: #ffffff; margin: 0; padding: 0; white-space: nowrap">
+<li>$(<span style="color:#a31515">&#39;#body-content&#39;</span>).on(<span style="color:#a31515">&#39;change keyup keydown&#39;</span>, <span style="color:#a31515">&#39;input, textarea, select&#39;</span>, <span style="color:#0000ff">function</span> (e) {</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;$(<span style="color:#0000ff">this</span>).addClass(<span style="color:#a31515">&#39;changed-input&#39;</span>);</li>
+<li>});</li>
+</ol>
+</div>
+</div>
+<p>Notice that whenever one of these events occurs, the class &#8220;changed-input&#8221; is assigned to the input. This comes in handy for checking if the form is &#8220;dirty&#8221; below. Also, keep in mind that the example attaches to an element with an id of body-content, but as usual with jQuery&#8217;s &#8220;on&#8221; function, for optimal performance you should choose the most specific selector possible.</p>
+</li>
+<li>Attach to the &#8220;beforeunload&#8221; event and check if the form is dirty by seeing if any elements with a class of &#8220;changed-input&#8221; exist.
+<div style="border: #000080 1px solid; color: #000; font-family: Consolas, 'Courier New', Courier, Monospace; font-size: 10pt">
+<div style="background: #f3f3f3; color: #000000; max-height: 300px; overflow: auto">
+<ol start="1" style="background: #ffffff; margin: 0; padding: 0; white-space: nowrap">
+<li>$(window).on(<span style="color:#a31515">&#39;beforeunload&#39;</span>, <span style="color:#0000ff">function</span> () {</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;<span style="color:#0000ff">if</span> ($(<span style="color:#a31515">&#39;.changed-input&#39;</span>).length) {</li>
+<li>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span style="color:#0000ff">return</span> <span style="color:#a31515">&#39;You haven&#92;&#39;t saved your changes.&#39;</span>;</li>
+<li style="background: #f3f3f3">&#160;&#160;&#160;&#160;}</li>
+<li>});</li>
+</ol>
+</div>
+</div>
+<p>When the user tries to navigate away or hit refresh, they&#8217;ll be greeted with a friendly reminder that they haven&#8217;t saved changes. The exact look and wording differs based on browser, but the string returned is displayed as part of the message. Here&#8217;s an example using the above message with Chrome.<br />
+<a href="./www.bitnative.com/wp-content/uploads/2013/08/onbeforeunload.png"><img fetchpriority="high" decoding="async" src="./www.bitnative.com/wp-content/uploads/2013/08/onbeforeunload.png" alt="onbeforeunload example" width="352" height="150" class="alignnone size-full wp-image-916" srcset="/www.bitnative.com/wp-content/uploads/2013/08/onbeforeunload.png" sizes="(max-width: 352px) 100vw, 352px" data-recalc-dims="1" /></a>
+</li>
+</ol>
+<p>Sure beats the angry phone call and superfluous tickets claiming the application didn&#8217;t save!</p>
+<div class="widget_text awac-wrapper"><div class="widget_text awac widget custom_html-2"><div class="textwidget custom-html-widget"><script async data-uid="fa4587dbf5" src="./fa4587dbf5/index.js"></script></div></div></div>	</div><!-- .entry-content -->
+
+	<footer class="entry-footer">
+		<span class="byline"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" viewBox="0 0 24 24" version="1.1" xmlns="/2000/svg/index.html" xmlns:xlink="/1999/xlink/index.html"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted by</span><span class="author vcard"><a class="url fn n" href="./author/index.html"></a></span></span><span class="posted-on"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><defs><path id="a" d="M0 0h24v24H0V0z"></path></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"></use></clipPath><path clip-path="url(#b)" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"></path></svg><a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/index.html" rel="bookmark"><time class="entry-date published" datetime="2013-08-19T21:09:16-05:00">August 19, 2013</time><time class="updated" datetime="2015-04-28T11:05:05-05:00">April 28, 2015</time></a></span><span class="cat-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Posted in</span><a href="./category/javascript-2/index.html" rel="category tag">JavaScript</a></span><span class="tags-links"><svg class="svg-icon" width="16" height="16" aria-hidden="true" role="img" focusable="false" xmlns="/2000/svg/index.html" viewBox="0 0 24 24"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"></path><path d="M0 0h24v24H0z" fill="none"></path></svg><span class="screen-reader-text">Tags: </span><a href="./tag/javascript/index.html" rel="tag">JavaScript</a>, <a href="./tag/jquery/index.html" rel="tag">jQuery</a></span>	</footer><!-- .entry-footer -->
+
+				
+</article><!-- #post-915 -->
+
+	<nav class="navigation post-navigation" aria-label="Posts">
+		<h2 class="screen-reader-text">Post navigation</h2>
+		<div class="nav-links"><div class="nav-previous"><a href="./2013/08/05/debugging-javascript-in-chrome-with-frames/index.html" rel="prev"><span class="meta-nav" aria-hidden="true">Previous Post</span> <span class="screen-reader-text">Previous post:</span> <br/><span class="post-title">Debugging JavaScript in Chrome with frames</span></a></div><div class="nav-next"><a href="./2013/09/27/knockoutjs-maintain-input-focus-while-tabbing-and-rebinding/index.html" rel="next"><span class="meta-nav" aria-hidden="true">Next Post</span> <span class="screen-reader-text">Next post:</span> <br/><span class="post-title">KnockoutJS: Maintain Input Focus While Tabbing and Rebinding</span></a></div></div>
+	</nav>
+<div id="comments" class="comments-area comments-closed">
+	<div class="comments-title-wrap">
+		<h2 class="comments-title">
+		16 replies on &ldquo;Warn Users of Unsaved Changes with jQuery&rdquo;		</h2><!-- .comments-title -->
+			</div><!-- .comments-title-flex -->
+			<ol class="comment-list">
+					<li id="comment-2344" class="comment even thread-even depth-1">
+			<article id="div-comment-2344" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/dbfbdbf1a0dbfaa763e4727c39475393ae7e863ff92b6cd2e675b1746f1ab968' srcset='/avatar/dbfbdbf1a0dbfaa763e4727c39475393ae7e863ff92b6cd2e675b1746f1ab968/index.html' class='avatar avatar-60 photo' height='60' width='60' decoding='async'/><b class="fn">mike</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-2344/index.html">
+														<time datetime="2013-08-28T11:44:09-05:00" title="August 28, 2013 at 11:44 am">
+								August 28, 2013 at 11:44 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thanks! That&#8217;s a nice piece of code. I&#8217;ll be adding that to my current project. Lovin&#8217; the JQuery&#8230;</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-66877" class="comment odd alt thread-odd thread-alt depth-1">
+			<article id="div-comment-66877" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/7aaba9df039220847d88a58d8b1bc92ce277daacf543edc215f0f68665020f51/index.html' srcset='/avatar/7aaba9df039220847d88a58d8b1bc92ce277daacf543edc215f0f68665020f51/index.html' class='avatar avatar-60 photo' height='60' width='60' decoding='async'/><b class="fn">zulqarnain</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-66877/index.html">
+														<time datetime="2014-08-26T03:23:44-05:00" title="August 26, 2014 at 3:23 am">
+								August 26, 2014 at 3:23 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>thanks, this is very helpful for me 🙂</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-300982" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-300982" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/bd016ee11e9aed5e2c6f341e1854fe85cbd437c45a6f2a2c3920774e11b2d763/index.html' srcset='/avatar/bd016ee11e9aed5e2c6f341e1854fe85cbd437c45a6f2a2c3920774e11b2d763/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Babu</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-300982/index.html">
+														<time datetime="2015-02-11T08:24:23-06:00" title="February 11, 2015 at 8:24 am">
+								February 11, 2015 at 8:24 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Does it work if we type something and revert the changes using backspace..?</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-300987" class="comment odd alt depth-2">
+			<article id="div-comment-300987" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-300987/index.html">
+														<time datetime="2015-02-11T08:28:55-06:00" title="February 11, 2015 at 8:28 am">
+								February 11, 2015 at 8:28 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>It would still warn the user of unsaved changes using the implementation above. However, you could always compare to the initial value of the text field if you want to avoid false notifications in edge cases like this.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-313292" class="comment even thread-odd thread-alt depth-1 parent">
+			<article id="div-comment-313292" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/762462a5e136ab2158b18af4e98e09f788cb00b0f36354e6f62e307180c7ae4c' srcset='/avatar/762462a5e136ab2158b18af4e98e09f788cb00b0f36354e6f62e307180c7ae4c/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Mikko</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-313292/index.html">
+														<time datetime="2015-03-03T00:52:57-06:00" title="March 3, 2015 at 12:52 am">
+								March 3, 2015 at 12:52 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Any ideas how to stop alert box appear when hitting save button?</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-323953" class="comment odd alt depth-2">
+			<article id="div-comment-323953" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-323953/index.html">
+														<time datetime="2015-03-13T16:22:35-05:00" title="March 13, 2015 at 4:22 pm">
+								March 13, 2015 at 4:22 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>One approach is to simply remove the &#8220;dirty&#8221; class (which is being used to mark fields as dirty) from all inputs when save is clicked.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-358971" class="comment even thread-even depth-1 parent">
+			<article id="div-comment-358971" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a' srcset='/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Viswa</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-358971/index.html">
+														<time datetime="2015-04-27T22:58:58-05:00" title="April 27, 2015 at 10:58 pm">
+								April 27, 2015 at 10:58 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Hi,</p>
+<p>Does we have any choice to know if user clicks on the &#8220;stay on the page&#8221; or &#8221; leave the page&#8221; buttons.</p>
+<p>As i have one requirement to find these.<br />
+ Thanks for your help.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					<ol class="children">
+		<li id="comment-359377" class="comment odd alt depth-2">
+			<article id="div-comment-359377" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d' srcset='/avatar/c91f8e102f739fe240755c554bc6993d7bda841197fbd01f7292cdd10411b91d/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Cory House</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-359377/index.html">
+														<time datetime="2015-04-28T11:09:16-05:00" title="April 28, 2015 at 11:09 am">
+								April 28, 2015 at 11:09 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>If they choose to leave the page there&#8217;s nothing you can do. The browser will let them move on. Also note that some mobile browsers ignore the response to onbeforeunload: <a href="./en-US/docs/Web/API/WindowEventHandlers/onbeforeunload/index.html" rel="nofollow ugc">https://developer.mozilla.org/en-US/docs/Web/API/WindowEventHandlers/onbeforeunload</a></p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+</ol><!-- .children -->
+</li><!-- #comment-## -->
+		<li id="comment-359761" class="comment even thread-odd thread-alt depth-1">
+			<article id="div-comment-359761" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a' srcset='/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Viswa</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-359761/index.html">
+														<time datetime="2015-04-28T23:00:59-05:00" title="April 28, 2015 at 11:00 pm">
+								April 28, 2015 at 11:00 pm							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thanks for your Update , but in my case i need to do some thing if user clicks on the Stay on the page button.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-365500" class="comment odd alt thread-even depth-1">
+			<article id="div-comment-365500" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<a href="//secure.gravatar.com/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a' srcset='/avatar/83ff998e1aa431903b8ec5306c45b5408ba23a9d7ef21125e467b6fcf4d3e78a/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Viswa</b> <span class="screen-reader-text says">says:</span></a>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-365500/index.html">
+														<time datetime="2015-05-06T07:58:22-05:00" title="May 6, 2015 at 7:58 am">
+								May 6, 2015 at 7:58 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>I am waiting for responce from past one week.</p>
+<p>Please help us 🙂</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-386273" class="comment even thread-odd thread-alt depth-1">
+			<article id="div-comment-386273" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/b0b99be91185686dbf2a9d3a2560c083366b6047cdfe8b4cae299dcf599f21c5/index.html' srcset='/avatar/b0b99be91185686dbf2a9d3a2560c083366b6047cdfe8b4cae299dcf599f21c5/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">A.Murugesan</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-386273/index.html">
+														<time datetime="2015-05-27T01:22:42-05:00" title="May 27, 2015 at 1:22 am">
+								May 27, 2015 at 1:22 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>The above &#8216;Warn Users of Unsaved Changes with jQuery&#8217; it was very usefull for my project. But i have one problem in this concept. when i click the save button the warning &#8216;message are you sure want to leave this page.&#8217; will show. how can i resolve without showing he alert message. pld give me a solution. thank u&#8230;&#8230;&#8230;&#8230;</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-461174" class="comment odd alt thread-even depth-1">
+			<article id="div-comment-461174" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/c6e7463366dfb93308f926fee57893d1d3114f0edd15834e9647ca365b5966e6/index.html' srcset='/avatar/c6e7463366dfb93308f926fee57893d1d3114f0edd15834e9647ca365b5966e6/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Tarik</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-461174/index.html">
+														<time datetime="2015-09-22T05:31:17-05:00" title="September 22, 2015 at 5:31 am">
+								September 22, 2015 at 5:31 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>Thank you very much for this article.<br />
+I am completely new to MVC could you please show me where to put the script and how to use it.<br />
+And if you have small example of doing this i will be very thankful.<br />
+Again thank you very much please help me because i need this logic but i do not how to implement it.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-475410" class="comment even thread-odd thread-alt depth-1">
+			<article id="div-comment-475410" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/8acd805bd5f5685add9fe131486f7ce5d87c1fa450561f05af3dac078721de64/index.html' srcset='/avatar/8acd805bd5f5685add9fe131486f7ce5d87c1fa450561f05af3dac078721de64/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Progesh</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-475410/index.html">
+														<time datetime="2015-10-22T08:49:57-05:00" title="October 22, 2015 at 8:49 am">
+								October 22, 2015 at 8:49 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>This code will not work if i changed the value temporary and back to the same value. Still it show the confirm dialog. Can any one tell me how to do that</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-488474" class="comment odd alt thread-even depth-1">
+			<article id="div-comment-488474" class="comment-body">
+				<footer class="comment-meta">
+					<div class="comment-author vcard">
+						<img alt='' src='./avatar/82ae3be0e7370b1d10bae8bd8e5dc8a7dcaa7ee1cad6871e4deced55a6993d7a/index.html' srcset='/avatar/82ae3be0e7370b1d10bae8bd8e5dc8a7dcaa7ee1cad6871e4deced55a6993d7a/index.html' class='avatar avatar-60 photo' height='60' width='60' loading='lazy' decoding='async'/><b class="fn">Dalee</b> <span class="screen-reader-text says">says:</span>					</div><!-- .comment-author -->
+
+					<div class="comment-metadata">
+						<a href="./2013/08/19/warn-users-of-unsaved-changes-with-jquery/#comment-488474/index.html">
+														<time datetime="2016-01-08T07:38:14-06:00" title="January 8, 2016 at 7:38 am">
+								January 8, 2016 at 7:38 am							</time>
+						</a>
+											</div><!-- .comment-metadata -->
+
+					
+					
+				</footer><!-- .comment-meta -->
+
+				<div class="comment-content">
+					<p>To fix the Same button error message, just add $(&#8216;.changed-input&#8217;).removeClass(&#8216;changed-input&#8217;); to your submit procedure. If you don&#8217;t have one, attach it to your Save button.</p>
+				</div><!-- .comment-content -->
+
+			</article><!-- .comment-body -->
+
+					</li><!-- #comment-## -->
+		<li id="comment-489670" class="pingback even thread-odd thread-alt depth-1">
+			<div class="comment-body">
+				Pingback: <a href="./2016/01/26/code-snippet-of-the-day-alert-users-to-changes/index.html" class="url" rel="ugc external nofollow">Code snippet of the day &#8211; Alert users to changes | aaroncoates.com</a> 			</div>
+		</li><!-- #comment-## -->
+		<li id="comment-491258" class="pingback odd alt thread-even depth-1">
+			<div class="comment-body">
+				Pingback: <a href="./2016/01/26/code-snippet-of-the-day-alert-users-to-changes/index.html" class="url" rel="ugc external nofollow">Code snippet of the day &#8211; Alert users to changes &#8211; aaroncoates.com</a> 			</div>
+		</li><!-- #comment-## -->
+		</ol><!-- .comment-list -->
+					<p class="no-comments">
+				Comments are closed.			</p>
+			</div><!-- #comments -->
+
+		</main><!-- #main -->
+	</div><!-- #primary -->
+
+
+	</div><!-- #content -->
+
+	<footer id="colophon" class="site-footer">
+		
+	<aside class="widget-area" role="complementary" aria-label="Footer">
+							<div class="widget-column footer-widget-1">
+					<section id="text-5" class="widget widget_text"><h2 class="widget-title">About Cory</h2>			<div class="textwidget"><p>
+<img src="./www.bitnative.com/wp-content/uploads/2012/04/cory-house.jpg" width="100" height="100" alt="Cory House" style="float:left; margin-right:10px;" title="Cory House" data-recalc-dims="1"><strong>Cory House</strong> is a React and JavaScript specialist. Cory is principal consultant at <a href="./a>. I'm a <a href="./profile/author/cory-house/index.html">Pluralsight author</a>, a <a href="./en-us/mvp/Cory%20House-5000840/index.html">Microsoft MVP</a>, and an <a href="./presentations">international speaker</a>. I believe in clean code, test-driven development, and responsive web UIs. I'm a retired wedding singer, lousy golfer, and lover of fine automobiles.
+</p>
+
+<p>
+<a href="./profile/author/cory-house/index.html"><img src="./images/ps-logo.png" alt="Pluralsight Author Page" style="width: 175px"><br/>
+<a href="./training/Authors/Details/cory-house/index.html">My Pluralsight Courses</a>
+</p>
+
+<p style="margin-top: 20px">
+<a href="./en-us/mvp/Cory%20House-5000840/index.html" alt="Microsoft MVP Logo"><img src="./images/mvp.jpg" style="width: 175px" /></a>
+<p></div>
+		</section>					</div>
+					</aside><!-- .widget-area -->
+
+
+		<div class="site-info">
+										<a class="site-name" href="./index.html" rel="home">Cory House</a>,
+						&copy; 2010 - 2020 Bitnative LLC
+								</div><!-- .site-info -->
+	</footer><!-- #colophon -->
+
+</div><!-- #page -->
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/twentynineteen\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script   src="./p/jetpack/11.2.2/_inc/build/photon/photon.min.js" id="jetpack-photon-js"></script>
+<script   src="./wp-content/themes/twentynineteen/js/priority-menu.js" id="twentynineteen-priority-menu-js"></script>
+<script   src="./wp-content/themes/twentynineteen/js/touch-keyboard-navigation.js" id="twentynineteen-touch-navigation-js"></script>
+<script   src="./wp-content/themes/twentynineteen/prism.js" id="prism-js-js"></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	<script src='./e-202603.js' defer></script>
+<script>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:11.2.2',blog:'41843988',post:'915',tz:'-6',srv:'www.bitnative.com'} ]);
+	_stq.push([ 'clickTrackerInit', '41843988', '915' ]);
+</script>
+
+</body>
+</html>

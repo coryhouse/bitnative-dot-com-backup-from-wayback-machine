@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="/rss/1.0/modules/content/index.html"
+	xmlns:dc="/dc/elements/1.1/index.html"
+	xmlns:atom="/2005/Atom/index.html"
+	xmlns:sy="/rss/1.0/modules/syndication/index.html"
+	
+	>
+<channel>
+	<title>Comments on: React’s JSX: The Other Side of the Coin</title>
+	<atom:link href="./2015/09/01/reacts-jsx-the-other-side-of-the-coin/feed/index.html" rel="self" type="application/rss+xml" />
+	<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/</link>
+	<description>Rethinking Software</description>
+	<lastBuildDate>Tue, 19 Jul 2016 19:31:23 +0000</lastBuildDate>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=4.6.1</generator>
+	<item>
+		<title>By: Cory House</title>
+		<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/#comment-458292</link>
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Wed, 16 Sep 2015 19:59:35 +0000</pubDate>
+		<guid isPermaLink="false">http://www.bitnative.com/?p=2796#comment-458292</guid>
+		<description><![CDATA[Note that I said *effectively*. data-bind, ng-repeat, etc are merely a proxy to JS calls. They&#039;re a DSL that calls JS behind the scenes. In the case of data-bind=&quot;if..&quot; that&#039;s particularly evident.]]></description>
+		<content:encoded><![CDATA[<p>Note that I said *effectively*. data-bind, ng-repeat, etc are merely a proxy to JS calls. They&#8217;re a DSL that calls JS behind the scenes. In the case of data-bind=&#8221;if..&#8221; that&#8217;s particularly evident.</p>
+]]></content:encoded>
+	</item>
+	<item>
+		<title>By: Mike</title>
+		<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/#comment-458231</link>
+		<dc:creator><![CDATA[Mike]]></dc:creator>
+		<pubDate>Wed, 16 Sep 2015 17:31:15 +0000</pubDate>
+		<guid isPermaLink="false">http://www.bitnative.com/?p=2796#comment-458231</guid>
+		<description><![CDATA[React is trying to buy everyone into the idea that the typical MVVM simple separation for example is bad and instead mixing and learning (yet another API) from some company is a good thing, just because it&#039;s Facebook.]]></description>
+		<content:encoded><![CDATA[<p>React is trying to buy everyone into the idea that the typical MVVM simple separation for example is bad and instead mixing and learning (yet another API) from some company is a good thing, just because it&#8217;s Facebook.</p>
+]]></content:encoded>
+	</item>
+	<item>
+		<title>By: Mike</title>
+		<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/#comment-458230</link>
+		<dc:creator><![CDATA[Mike]]></dc:creator>
+		<pubDate>Wed, 16 Sep 2015 17:28:50 +0000</pubDate>
+		<guid isPermaLink="false">http://www.bitnative.com/?p=2796#comment-458230</guid>
+		<description><![CDATA[Right here: data-bind=”foreach: users”
+
+No, that&#039;s not Javascript. 
+Sure, to make it work there&#039;s some Javascript under the hood as you already described.
+But the point is your allegation was
+&quot;We’re effectively putting JavaScript in our HTML”
+which is not correct.
+
+We&#039;re not breaking any separation of concerns pattern, things stay nicely decoupled as they should.
+
+And about your other example:
+
+that&#039;s a bad example. Yes, (unfortunately) Knockout let&#039;s you do that, but you shouldn&#039;t abuse it, instead use some properties in the view-model and bind to those.]]></description>
+		<content:encoded><![CDATA[<p>Right here: data-bind=”foreach: users”</p>
+<p>No, that&#8217;s not Javascript.<br />
+Sure, to make it work there&#8217;s some Javascript under the hood as you already described.<br />
+But the point is your allegation was<br />
+&#8220;We’re effectively putting JavaScript in our HTML”<br />
+which is not correct.</p>
+<p>We&#8217;re not breaking any separation of concerns pattern, things stay nicely decoupled as they should.</p>
+<p>And about your other example:</p>
+<p>that&#8217;s a bad example. Yes, (unfortunately) Knockout let&#8217;s you do that, but you shouldn&#8217;t abuse it, instead use some properties in the view-model and bind to those.</p>
+]]></content:encoded>
+	</item>
+	<item>
+		<title>By: Cory House</title>
+		<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/#comment-456325</link>
+		<dc:creator><![CDATA[Cory House]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2015 21:50:56 +0000</pubDate>
+		<guid isPermaLink="false">http://www.bitnative.com/?p=2796#comment-456325</guid>
+		<description><![CDATA[&quot;where’s the Javascript in the Knockout example?&quot;
+
+Right here: data-bind=”foreach: users”
+
+Yes, data- is an HTML5 standard, but it&#039;s the content inside that matters in this discussion. This line is simply a DSL that ends up running a loop in JS. Knockout&#039;s JS looks for the foreach keyword in the data-bind, then runs JS looping logic on the users array. So it&#039;s merely a thin abstraction layer over JS. Same story with Angular and Ember.
+
+Regarding &quot;Client-side frameworks shouldn’t require you to learn a proprietary syntax for declaring loops and conditionals.&quot;:
+
+Consider a simple conditional.
+
+KO requires this:
+&#060;div data-bind=&quot;if: conditionalHere&quot;&#062;
+
+In React you simply use JS:
+if (conditional)
+
+I find the latter preferable because it&#039;s plain JS. I can use all the power of JS instead of a the proprietary DSL that Angular, KO, and Ember offer.
+
+&quot;JSX is is doomed&quot;
+
+As fast as JS moves, everything we&#039;re using today is ultimately doomed. :) 
+
+That said, I&#039;ve built significant apps in KO, Angular, and React. You can certainly build great apps in each. But I currently find working in React most enjoyable and productive. The excellent error messaging and simple API make it easy to compose complex apps. And I believe the pattern of &quot;HTML&quot; in JS is preferable to &quot;JS&quot; in HTML for the reasons I outlined in the article. I agree that web components are an interesting tech (which is why I published a Pluralsight course on them) and I&#039;m excited to see what the future holds.]]></description>
+		<content:encoded><![CDATA[<p>&#8220;where’s the Javascript in the Knockout example?&#8221;</p>
+<p>Right here: data-bind=”foreach: users”</p>
+<p>Yes, data- is an HTML5 standard, but it&#8217;s the content inside that matters in this discussion. This line is simply a DSL that ends up running a loop in JS. Knockout&#8217;s JS looks for the foreach keyword in the data-bind, then runs JS looping logic on the users array. So it&#8217;s merely a thin abstraction layer over JS. Same story with Angular and Ember.</p>
+<p>Regarding &#8220;Client-side frameworks shouldn’t require you to learn a proprietary syntax for declaring loops and conditionals.&#8221;:</p>
+<p>Consider a simple conditional.</p>
+<p>KO requires this:<br />
+&lt;div data-bind=&#8221;if: conditionalHere&#8221;&gt;</p>
+<p>In React you simply use JS:<br />
+if (conditional)</p>
+<p>I find the latter preferable because it&#8217;s plain JS. I can use all the power of JS instead of a the proprietary DSL that Angular, KO, and Ember offer.</p>
+<p>&#8220;JSX is is doomed&#8221;</p>
+<p>As fast as JS moves, everything we&#8217;re using today is ultimately doomed. 🙂 </p>
+<p>That said, I&#8217;ve built significant apps in KO, Angular, and React. You can certainly build great apps in each. But I currently find working in React most enjoyable and productive. The excellent error messaging and simple API make it easy to compose complex apps. And I believe the pattern of &#8220;HTML&#8221; in JS is preferable to &#8220;JS&#8221; in HTML for the reasons I outlined in the article. I agree that web components are an interesting tech (which is why I published a Pluralsight course on them) and I&#8217;m excited to see what the future holds.</p>
+]]></content:encoded>
+	</item>
+	<item>
+		<title>By: Mike</title>
+		<link>http://www.bitnative.com/2015/09/01/reacts-jsx-the-other-side-of-the-coin/#comment-456090</link>
+		<dc:creator><![CDATA[Mike]]></dc:creator>
+		<pubDate>Sat, 12 Sep 2015 10:47:14 +0000</pubDate>
+		<guid isPermaLink="false">http://www.bitnative.com/?p=2796#comment-456090</guid>
+		<description><![CDATA[JSX evolutionary? 
+Back to server generated UI?  Back to writing UI by code?
+No, thank you. Definitely devolution.
+
+The whole reasoning behind the JSX is flawed.
+
+In your article, you gave the example &quot;of iterating over an array in a few popular frameworks&quot; and come up wit conclusion that:
+&quot;We’re effectively putting JavaScript in our HTML&quot;
+
+First of all, where&#039;s the Javascript in the Knockout example?
+data-bind=”foreach: users”
+That&#039;s an HTML5 custom attribute. It&#039;s made specifically for the purpose of allowing &quot;proprietary information to be exchanged between the HTML and its DOM representation that may be used by scripts&quot; (from Mozilla&#039;s MDN).
+
+Second, with Knockout framework, who is forcing you to put JavaScript in your HTML? 
+You should never do that because you&#039;re breaking the MVVM concept.
+Some say &quot;oh, but in real world there&#039;s no other way sometimes&quot;. No, there is, look to custom bindings in Knockout for example. 
+Alternatively, Knockout also offers inline syntax similar to your Ember example, but that should not be abused and be avoided, it&#039;s not the preferred or right way. 
+
+Back to your example, with creating items based on iterating on a list of items in the model: the for-each in Knockout is a smart way to create and add HTML elements to a parent element. 
+It&#039;s an interesting pattern and it&#039;s a solution for the today&#039;s lack of web components. Ideally, there should be an items control where you can set an item template and the model&#039;s property of an observable collection of items.
+
+About another thing you say:
+&quot;Client-side frameworks shouldn’t require you to learn a proprietary syntax for declaring loops and conditionals.&quot;
+
+Seriously, are you comparing JSX syntax, API, server setup and flow, with, for example, Knockout?
+You must be kidding me.
+
+But besides all these, the most important thing we should all realize and understand is that the lack of creating and standardization of new and better ways to develop web apps is the culprit.
+
+Can the majority agree that data binding is (absolutely) necessary?
+Can we agree that we need custom web components?
+Can we agree that we need controls like a flexbox or grid? 
+With just the bare HTML and JS and without frameworks we would be coding like in the 90&#039;s.
+Why can&#039;t web adopt and standardize faster ways which in other development technologies exist for more than a decade?
+
+There are several signs things are apparently starting to move in the right direction: web components, polymer, Microsoft apparently started to adopt standards more with IE10, IE11, Edge, etc.
+
+JSX is is doomed and will fail while other frameworks like Knockout for example will continue to stay relevant because of the obvious differences in the way they work.]]></description>
+		<content:encoded><![CDATA[<p>JSX evolutionary?<br />
+Back to server generated UI?  Back to writing UI by code?<br />
+No, thank you. Definitely devolution.</p>
+<p>The whole reasoning behind the JSX is flawed.</p>
+<p>In your article, you gave the example &#8220;of iterating over an array in a few popular frameworks&#8221; and come up wit conclusion that:<br />
+&#8220;We’re effectively putting JavaScript in our HTML&#8221;</p>
+<p>First of all, where&#8217;s the Javascript in the Knockout example?<br />
+data-bind=”foreach: users”<br />
+That&#8217;s an HTML5 custom attribute. It&#8217;s made specifically for the purpose of allowing &#8220;proprietary information to be exchanged between the HTML and its DOM representation that may be used by scripts&#8221; (from Mozilla&#8217;s MDN).</p>
+<p>Second, with Knockout framework, who is forcing you to put JavaScript in your HTML?<br />
+You should never do that because you&#8217;re breaking the MVVM concept.<br />
+Some say &#8220;oh, but in real world there&#8217;s no other way sometimes&#8221;. No, there is, look to custom bindings in Knockout for example.<br />
+Alternatively, Knockout also offers inline syntax similar to your Ember example, but that should not be abused and be avoided, it&#8217;s not the preferred or right way. </p>
+<p>Back to your example, with creating items based on iterating on a list of items in the model: the for-each in Knockout is a smart way to create and add HTML elements to a parent element.<br />
+It&#8217;s an interesting pattern and it&#8217;s a solution for the today&#8217;s lack of web components. Ideally, there should be an items control where you can set an item template and the model&#8217;s property of an observable collection of items.</p>
+<p>About another thing you say:<br />
+&#8220;Client-side frameworks shouldn’t require you to learn a proprietary syntax for declaring loops and conditionals.&#8221;</p>
+<p>Seriously, are you comparing JSX syntax, API, server setup and flow, with, for example, Knockout?<br />
+You must be kidding me.</p>
+<p>But besides all these, the most important thing we should all realize and understand is that the lack of creating and standardization of new and better ways to develop web apps is the culprit.</p>
+<p>Can the majority agree that data binding is (absolutely) necessary?<br />
+Can we agree that we need custom web components?<br />
+Can we agree that we need controls like a flexbox or grid?<br />
+With just the bare HTML and JS and without frameworks we would be coding like in the 90&#8217;s.<br />
+Why can&#8217;t web adopt and standardize faster ways which in other development technologies exist for more than a decade?</p>
+<p>There are several signs things are apparently starting to move in the right direction: web components, polymer, Microsoft apparently started to adopt standards more with IE10, IE11, Edge, etc.</p>
+<p>JSX is is doomed and will fail while other frameworks like Knockout for example will continue to stay relevant because of the obvious differences in the way they work.</p>
+]]></content:encoded>
+	</item>
+</channel>
+</rss>
